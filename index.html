@@ -47,7 +47,6 @@
       font-family: 'Cormorant Garamond', Georgia, serif;
     }
 
-    /* Top Sticky Header */
     .topbar {
       position: sticky;
       top: 0;
@@ -132,14 +131,12 @@
       color: var(--ink-muted);
     }
 
-    /* Container */
     .container {
       max-width: 980px;
       margin: 0 auto;
       padding: 18px 16px;
     }
 
-    /* Hero Banner */
     .hero {
       background: linear-gradient(135deg, #4B121B 0%, #6E1E2A 58%, #852A38 100%);
       color: #FFFDF9;
@@ -147,8 +144,6 @@
       padding: 22px 20px;
       margin-bottom: 18px;
       box-shadow: var(--shadow-md);
-      position: relative;
-      overflow: hidden;
     }
 
     .hero-badge {
@@ -174,7 +169,7 @@
     .hero p {
       font-size: 14px;
       color: rgba(255, 253, 249, 0.88);
-      max-width: 650px;
+      max-width: 680px;
     }
 
     .palate-pill-row {
@@ -185,7 +180,7 @@
     }
 
     .palate-pill {
-      background: rgba(255, 255, 255, 0.14);
+      background: rgba(255, 255, 255, 0.16);
       color: #fff;
       font-size: 12px;
       font-weight: 500;
@@ -193,7 +188,6 @@
       border-radius: 999px;
     }
 
-    /* Interactive Control Deck (Tile Selectors on Main Screen) */
     .control-deck {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -236,7 +230,6 @@
       margin-bottom: 8px;
     }
 
-    /* Bulletproof Choice Tiles */
     .tile-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
@@ -267,7 +260,6 @@
       transition: border-color 0.14s ease, background-color 0.14s ease, box-shadow 0.14s ease;
     }
 
-    /* Ensure taps on child text always bubble cleanly and never confuse targets */
     .choice-tile * {
       pointer-events: none;
     }
@@ -329,7 +321,6 @@
       line-height: 1.35;
     }
 
-    /* Stats & Search Bar */
     .toolbar {
       display: flex;
       flex-wrap: wrap;
@@ -366,7 +357,7 @@
 
     .search-box {
       flex: 1 1 220px;
-      max-width: 320px;
+      max-width: 340px;
       position: relative;
     }
 
@@ -386,7 +377,6 @@
       border-color: var(--bordeaux);
     }
 
-    /* Progress Strip */
     .progress-card {
       background: var(--surface-warm);
       border: 1px solid var(--border);
@@ -416,7 +406,6 @@
       transition: width 0.25s ease;
     }
 
-    /* Route Cards */
     .zone-divider {
       display: flex;
       align-items: center;
@@ -448,7 +437,6 @@
       border-radius: var(--radius);
       padding: 16px;
       box-shadow: var(--shadow-sm);
-      transition: border-color 0.15s ease;
     }
 
     .booth-card.tasted {
@@ -594,7 +582,6 @@
       background: #FFFEFC;
     }
 
-    /* Logistics Box */
     .logistics-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
@@ -764,6 +751,15 @@
       gap: 10px;
     }
 
+    .live-match-pill {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--sage);
+      background: var(--sage-soft);
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
     @media (max-width: 540px) {
       .hero h1 { font-size: 25px; }
       .booth-name { font-size: 19px; }
@@ -779,15 +775,18 @@
       <div class="modal-head">
         <div class="step-indicator">
           <span id="step-counter" style="font-size:12px;font-weight:700;color:var(--gold);text-transform:uppercase;letter-spacing:0.06em;">Step 1 of 4 · Flavor Profile</span>
-          <div class="step-dots">
-            <span class="step-dot active" data-dot="1"></span>
-            <span class="step-dot" data-dot="2"></span>
-            <span class="step-dot" data-dot="3"></span>
-            <span class="step-dot" data-dot="4"></span>
+          <div style="display:flex;align-items:center;gap:10px;">
+            <span id="modal-live-count" class="live-match-pill">39 booths available</span>
+            <div class="step-dots">
+              <span class="step-dot active" data-dot="1"></span>
+              <span class="step-dot" data-dot="2"></span>
+              <span class="step-dot" data-dot="3"></span>
+              <span class="step-dot" data-dot="4"></span>
+            </div>
           </div>
         </div>
-        <h2 id="modal-step-title">What flavor profile & wine styles do you love?</h2>
-        <p id="modal-step-sub">Select one or more profiles below, or describe your ideal glass in your own words.</p>
+        <h2 id="modal-step-title">What flavor profile, grape, or spirit do you love?</h2>
+        <p id="modal-step-sub">Tap one or more tiles below, or type a specific drink (e.g. “armagnac”, “chablis”, “jammy red fruit”).</p>
       </div>
 
       <div class="modal-body">
@@ -836,28 +835,29 @@
 
             <button type="button" class="choice-tile" data-group="styles" data-value="sparkling" aria-pressed="false">
               <div class="tile-top">
-                <span class="tile-title">Sparkling &amp; Crémants</span>
+                <span class="tile-title">Sparkling, Champagne &amp; Crémants</span>
                 <span class="tile-check">✓</span>
               </div>
-              <span class="tile-desc">Fine mousse, orchard fruit &amp; festive toastiness (Vouvray, Jura, Loire).</span>
+              <span class="tile-desc">Champagne 1er Cru, Vouvray Pétillant, Crémant de Loire &amp; Crémant du Jura.</span>
             </button>
 
             <button type="button" class="choice-tile" data-group="styles" data-value="sweet_spirits" aria-pressed="false">
               <div class="tile-top">
-                <span class="tile-title">Sweet, Oxidative &amp; Spirits</span>
+                <span class="tile-title">Armagnac, Cognac &amp; Sweet Wines</span>
                 <span class="tile-check">✓</span>
               </div>
-              <span class="tile-desc">Loupiac, Vin Jaune, Rasteau VDN, Pineau &amp; artisanal Armagnac.</span>
+              <span class="tile-desc">Bas-Armagnac, Cognac, Pineau des Charentes, Loupiac, Vin Jaune &amp; Rasteau VDN.</span>
             </button>
           </div>
 
           <div class="custom-flavor-wrap">
-            <label for="custom-flavor-input">Describe specific aromas, texture, or grapes (optional)</label>
-            <textarea id="custom-flavor-input" placeholder="E.g., Red wine with lots of jammy, red fruit flavors on the nose and palate, medium-bodied and richly textured..."></textarea>
+            <label for="custom-flavor-input">Specific drink, grape, or tasting notes (strictly filters results)</label>
+            <textarea id="custom-flavor-input" placeholder="E.g., armagnac — or: red wine with lots of jammy red fruit, medium-bodied and richly textured..."></textarea>
             <div class="preset-chip-row">
-              <button type="button" class="preset-chip" data-preset="Red wine with lots of jammy red fruit on the nose and palate, medium-bodied and richly textured">+ Jammy red fruit &amp; velvety</button>
-              <button type="button" class="preset-chip" data-preset="Crisp mineral white with high acidity and zero oak">+ Crisp mineral white</button>
-              <button type="button" class="preset-chip" data-preset="Silky old-vine Grenache and Gamay">+ Old-vine Grenache &amp; Gamay</button>
+              <button type="button" class="preset-chip" data-preset="armagnac">Armagnac only</button>
+              <button type="button" class="preset-chip" data-preset="cognac">Cognac &amp; Pineau</button>
+              <button type="button" class="preset-chip" data-preset="champagne">Champagne</button>
+              <button type="button" class="preset-chip" data-preset="jammy red fruit velvety">Jammy red fruit &amp; velvety</button>
             </div>
           </div>
         </div>
@@ -875,26 +875,26 @@
 
             <button type="button" class="choice-tile" data-group="balance" data-value="classics" aria-pressed="false">
               <div class="tile-top">
-                <span class="tile-title">Mostly Benchmark Classics</span>
+                <span class="tile-title">Benchmark Classics Only</span>
                 <span class="tile-check">✓</span>
               </div>
-              <span class="tile-desc">Focus on Châteauneuf-du-Pape, Saint-Émilion, Burgundy &amp; Cru Beaujolais.</span>
+              <span class="tile-desc">Iconic appellations: Châteauneuf-du-Pape, Saint-Émilion, Burgundy, Champagne.</span>
             </button>
 
             <button type="button" class="choice-tile" data-group="balance" data-value="discoveries" aria-pressed="false">
               <div class="tile-top">
-                <span class="tile-title">Mostly Hidden Discoveries</span>
+                <span class="tile-title">Hidden Discoveries Only</span>
                 <span class="tile-check">✓</span>
               </div>
-              <span class="tile-desc">Corsican Niellucciu, Languedoc, Jura, Savoie, Cahors &amp; Loire.</span>
+              <span class="tile-desc">Bas-Armagnac, Corsica, Languedoc, Jura, Cahors &amp; artisan Loire estates.</span>
             </button>
 
             <button type="button" class="choice-tile" data-group="balance" data-value="surprise" aria-pressed="false">
               <div class="tile-top">
-                <span class="tile-title">No Preference / Surprise Me</span>
+                <span class="tile-title">No Preference / All Matches</span>
                 <span class="tile-check">✓</span>
               </div>
-              <span class="tile-desc">Rank strictly by pure flavor-profile match across all 14 French regions.</span>
+              <span class="tile-desc">Include all matching producers ranked purely by flavor fit.</span>
             </button>
           </div>
         </div>
@@ -907,7 +907,7 @@
                 <span class="tile-title">No Strict Filter — Flavor First</span>
                 <span class="tile-check">✓</span>
               </div>
-              <span class="tile-desc">Show the best-tasting matches regardless of certification or price.</span>
+              <span class="tile-desc">Show all matching tastings regardless of certification or bottle price.</span>
             </button>
 
             <button type="button" class="choice-tile" data-group="filters" data-value="bio_biodyn" aria-pressed="false">
@@ -915,7 +915,7 @@
                 <span class="tile-title">Organic (Bio) &amp; Biodynamic</span>
                 <span class="tile-check">✓</span>
               </div>
-              <span class="tile-desc">Prioritize certified Bio and Demeter/Biodyvin estates.</span>
+              <span class="tile-desc">Strictly filter to certified Bio and Demeter/Biodyvin estates.</span>
             </button>
 
             <button type="button" class="choice-tile" data-group="filters" data-value="medals_2026" aria-pressed="false">
@@ -923,7 +923,7 @@
                 <span class="tile-title">2026 Concours Medal Winners</span>
                 <span class="tile-check">✓</span>
               </div>
-              <span class="tile-desc">Highlight domaines awarded Gold or Silver at the 2026 blind tasting.</span>
+              <span class="tile-desc">Strictly filter to domaines awarded medals at the 2026 blind tasting.</span>
             </button>
 
             <button type="button" class="choice-tile" data-group="filters" data-value="under_15" aria-pressed="false">
@@ -931,7 +931,7 @@
                 <span class="tile-title">Everyday Value (Under €15)</span>
                 <span class="tile-check">✓</span>
               </div>
-              <span class="tile-desc">Direct-from-winemaker cellar prices ideal for case buying.</span>
+              <span class="tile-desc">Direct-from-winemaker cellar prices under €15 per bottle.</span>
             </button>
 
             <button type="button" class="choice-tile" data-group="filters" data-value="15_to_25" aria-pressed="false">
@@ -939,15 +939,15 @@
                 <span class="tile-title">Dinner Party Sweet Spot (€15–€25)</span>
                 <span class="tile-check">✓</span>
               </div>
-              <span class="tile-desc">Cru-level complexity and plush texture at winery pricing.</span>
+              <span class="tile-desc">Cru-level complexity and plush texture at €15–€25 winery pricing.</span>
             </button>
 
             <button type="button" class="choice-tile" data-group="filters" data-value="over_25" aria-pressed="false">
               <div class="tile-top">
-                <span class="tile-title">Cellar &amp; Gift Bottles (€25+)</span>
+                <span class="tile-title">Cellar, Spirits &amp; Gift Bottles (€25+)</span>
                 <span class="tile-check">✓</span>
               </div>
-              <span class="tile-desc">Flagship Châteauneuf-du-Pape, Premier Cru &amp; age-worthy cuvées.</span>
+              <span class="tile-desc">Hors d'Âge Armagnac, Grande Champagne Cognac, Châteauneuf &amp; 1er Cru.</span>
             </button>
           </div>
         </div>
@@ -957,7 +957,7 @@
           <div class="tile-grid-wide">
             <button type="button" class="choice-tile" data-group="pace" data-value="focused" aria-pressed="false">
               <div class="tile-top">
-                <span class="tile-title">Focused Tasting (8 Stops)</span>
+                <span class="tile-title">Focused Tasting (Up to 8 Stops)</span>
                 <span class="tile-check">✓</span>
               </div>
               <span class="tile-desc">2–3 hours · Highest-conviction matches only, zero palate fatigue.</span>
@@ -965,15 +965,15 @@
 
             <button type="button" class="choice-tile" data-group="pace" data-value="balanced" aria-pressed="false">
               <div class="tile-top">
-                <span class="tile-title">Balanced Route (14 Stops)</span>
+                <span class="tile-title">Balanced Route (Up to 14 Stops)</span>
                 <span class="tile-check">✓</span>
               </div>
-              <span class="tile-desc">Half-day · Sequential Aisle C → Q route with Allée J trolley hub.</span>
+              <span class="tile-desc">Half-day · Sequential Aisle A → Q route with Allée J trolley hub.</span>
             </button>
 
             <button type="button" class="choice-tile" data-group="pace" data-value="deep_dive" aria-pressed="false">
               <div class="tile-top">
-                <span class="tile-title">Deep Dive Exploration (20 Stops)</span>
+                <span class="tile-title">Deep Dive Exploration (Up to 20 Stops)</span>
                 <span class="tile-check">✓</span>
               </div>
               <span class="tile-desc">Full day · Comprehensive tour across every matching aisle.</span>
@@ -999,7 +999,10 @@
         <span class="brand-kicker">48e Salon · Dec 10–13, 2026</span>
         <span class="brand-title serif">Vignerons Indépendants Paris</span>
       </div>
-      <button type="button" id="open-quiz-btn" class="btn btn-primary">✦ Edit Flavor Profile</button>
+      <div style="display:flex;gap:8px;align-items:center;">
+        <button type="button" id="reset-all-btn" class="btn btn-outline">Reset</button>
+        <button type="button" id="open-quiz-btn" class="btn btn-primary">✦ Flavor Profile</button>
+      </div>
     </div>
   </header>
 
@@ -1012,7 +1015,7 @@
       <div id="active-palate-pills" class="palate-pill-row"></div>
     </section>
 
-    <!-- LIVE INTERACTIVE TILE CONTROLS (SWITCH BACK & FORTH ANYTIME) -->
+    <!-- LIVE INTERACTIVE TILE CONTROLS -->
     <section class="control-deck" aria-label="Quick Route Customizer">
       <div class="deck-header">
         <span class="deck-title">Live Route Controls — Tap Any Tile to Switch</span>
@@ -1020,11 +1023,11 @@
       </div>
 
       <div class="deck-group">
-        <span class="deck-label">1. Visit Pace &amp; Route Length</span>
+        <span class="deck-label">1. Visit Pace &amp; Max Stops</span>
         <div class="tile-grid">
           <button type="button" class="choice-tile" data-group="pace" data-value="focused" aria-pressed="false">
             <div class="tile-top">
-              <span class="tile-title">Focused (8 Stops)</span>
+              <span class="tile-title">Focused (Up to 8)</span>
               <span class="tile-check">✓</span>
             </div>
             <span class="tile-desc">2–3 hrs · Top matches</span>
@@ -1032,15 +1035,15 @@
 
           <button type="button" class="choice-tile" data-group="pace" data-value="balanced" aria-pressed="false">
             <div class="tile-top">
-              <span class="tile-title">Balanced (14 Stops)</span>
+              <span class="tile-title">Balanced (Up to 14)</span>
               <span class="tile-check">✓</span>
             </div>
-            <span class="tile-desc">Half-day · Aisle C → Q</span>
+            <span class="tile-desc">Half-day · Aisle A → Q</span>
           </button>
 
           <button type="button" class="choice-tile" data-group="pace" data-value="deep_dive" aria-pressed="false">
             <div class="tile-top">
-              <span class="tile-title">Deep Dive (20 Stops)</span>
+              <span class="tile-title">Deep Dive (Up to 20)</span>
               <span class="tile-check">✓</span>
             </div>
             <span class="tile-desc">Full day · Wide tour</span>
@@ -1077,7 +1080,7 @@
 
           <button type="button" class="choice-tile" data-group="balance" data-value="surprise" aria-pressed="false">
             <div class="tile-top">
-              <span class="tile-title">Surprise Me</span>
+              <span class="tile-title">All Matches</span>
               <span class="tile-check">✓</span>
             </div>
             <span class="tile-desc">Pure flavor match</span>
@@ -1103,10 +1106,10 @@
         <button type="button" class="view-tab active" data-view="route">Planned Route</button>
         <button type="button" class="view-tab" data-view="tasted">Tasted</button>
         <button type="button" class="view-tab" data-view="starred">To Buy ★</button>
-        <button type="button" class="view-tab" data-view="all">All 32 Curated</button>
+        <button type="button" class="view-tab" data-view="all">All 39 Curated</button>
       </div>
       <div class="search-box">
-        <input type="search" id="search-input" placeholder="Search winery, stand (e.g. J 20), grape..." />
+        <input type="search" id="search-input" placeholder="Filter by Armagnac, Cognac, stand (H 27)..." />
       </div>
     </div>
 
@@ -1134,26 +1137,26 @@
     (function () {
       'use strict';
 
-      const STORAGE_KEY = 'salon_vignerons_2026_state_v3';
+      const STORAGE_KEY = 'salon_vignerons_2026_state_v4';
 
       // Verified 2026 Paris Porte de Versailles (Pavillon 7-2) Exhibitors
       const EXHIBITORS = [
         {
-          id: 'beaurenard',
-          name: 'Domaine de Beaurenard',
-          stand: 'C 16',
-          aisle: 'C',
-          num: 16,
-          region: 'Vallée du Rhône',
-          appellations: 'Châteauneuf-du-Pape, Rasteau, Côtes du Rhône',
-          styles: ['jammy_red', 'bold_red', 'rich_white', 'sweet_spirits'],
+          id: 'gaudrelle',
+          name: 'Château Gaudrelle',
+          stand: 'A 50',
+          aisle: 'A',
+          num: 50,
+          region: 'Val de Loire',
+          appellations: 'Vouvray Pétillant, Vouvray Sec & Moelleux',
+          styles: ['sparkling', 'crisp_white', 'sweet_spirits'],
           tier: 'classic',
           bio: 'Biodynamie · Bio',
-          medals: false,
-          price: 'over_25',
-          taste: 'Châteauneuf-du-Pape & Rasteau rouge (13-grape Grenache-led blend)',
-          why: 'Benchmark 8-generation estate overflowing with ripe strawberry jam, red cherry, and a plush, velvety finish.',
-          keywords: 'jammy red fruit strawberry cherry velvety medium rich grenache chateauneuf rasteau'
+          medals: true,
+          price: '15_to_25',
+          taste: 'Vouvray Pétillant Brut & Chenin Blanc',
+          why: '2026 Concours medalist crafting laser-focused biodynamic Chenin Blanc with fine bubbles and quince notes.',
+          keywords: 'vouvray chenin sparkling crisp mineral sweet moelleux medal white'
         },
         {
           id: 'chateau-lamartine',
@@ -1170,7 +1173,58 @@
           price: '15_to_25',
           taste: 'Cahors Cuvée Particulière & Expression (Malbec)',
           why: 'Silky, dark-berried Malbec with violet aromatics and polished, non-astringent tannins.',
-          keywords: 'malbec dark plum blackberry violet structured'
+          keywords: 'malbec dark plum blackberry violet structured bold red cahors'
+        },
+        {
+          id: 'chateau-garreau',
+          name: 'Château Garreau',
+          stand: 'B 44',
+          aisle: 'B',
+          num: 44,
+          region: 'Sud-Ouest — Bas-Armagnac',
+          appellations: 'A.O.C Bas-Armagnac, A.O.C Floc de Gascogne',
+          styles: ['sweet_spirits'],
+          tier: 'discovery',
+          bio: 'HVE',
+          medals: true,
+          price: 'over_25',
+          taste: 'Bas-Armagnac Hors d’Âge & Millésimes (raised in underground sables fauves cellars)',
+          why: 'Historic Labastide-d’Armagnac estate famed for fruit-driven Bas-Armagnac eaux-de-vie aged in underground chais.',
+          keywords: 'armagnac bas-armagnac eau-de-vie brandy spirits floc de gascogne hors d age'
+        },
+        {
+          id: 'domaine-thorin',
+          name: 'Domaine Thorin',
+          stand: 'C 15',
+          aisle: 'C',
+          num: 15,
+          region: 'Cognac — Charentes',
+          appellations: 'A.O.C Cognac Grande Champagne, A.O.C Pineau des Charentes',
+          styles: ['sweet_spirits'],
+          tier: 'classic',
+          bio: 'HVE',
+          medals: true,
+          price: 'over_25',
+          taste: 'Cognac Grande Champagne XO & Aged Pineau des Charentes',
+          why: 'Segonzac Premier Cru Cognac house aging rancio-rich eaux-de-vie in century-old chais.',
+          keywords: 'cognac grande champagne pineau des charentes brandy spirits xo'
+        },
+        {
+          id: 'beaurenard',
+          name: 'Domaine de Beaurenard',
+          stand: 'C 16',
+          aisle: 'C',
+          num: 16,
+          region: 'Vallée du Rhône',
+          appellations: 'Châteauneuf-du-Pape, Rasteau, Côtes du Rhône',
+          styles: ['jammy_red', 'bold_red', 'rich_white', 'sweet_spirits'],
+          tier: 'classic',
+          bio: 'Biodynamie · Bio',
+          medals: false,
+          price: 'over_25',
+          taste: 'Châteauneuf-du-Pape & Rasteau rouge (13-grape Grenache-led blend)',
+          why: 'Benchmark 8-generation estate overflowing with ripe strawberry jam, red cherry, and a plush, velvety finish.',
+          keywords: 'jammy red fruit strawberry cherry velvety medium rich grenache chateauneuf rasteau vdn'
         },
         {
           id: 'arlay',
@@ -1186,8 +1240,8 @@
           medals: false,
           price: 'over_25',
           taste: 'Côtes du Jura Pinot Noir/Trousseau & Vin Jaune',
-          why: 'Historic Jura estate offering delicate spiced red berries and benchmark oxidative whites.',
-          keywords: 'jura trousseau pinot noir vin jaune oxidative'
+          why: 'Historic Jura estate offering delicate spiced red berries and benchmark oxidative Vin Jaune.',
+          keywords: 'jura trousseau pinot noir vin jaune macvin oxidative'
         },
         {
           id: 'bunan',
@@ -1204,7 +1258,24 @@
           price: '15_to_25',
           taste: 'Bandol Rouge Moulin des Costes (Mourvèdre & Grenache)',
           why: 'Sun-ripened red and black fruit layered with Mediterranean garrigue and supple depth.',
-          keywords: 'bandol mourvedre grenache provence rich red'
+          keywords: 'bandol mourvedre grenache provence rich bold red'
+        },
+        {
+          id: 'maison-begaud',
+          name: 'Maison Begaud',
+          stand: 'E 15',
+          aisle: 'E',
+          num: 15,
+          region: 'Cognac — Charentes',
+          appellations: 'A.O.C Cognac Fins Bois, A.O.C Pineau des Charentes, Liqueurs',
+          styles: ['sweet_spirits'],
+          tier: 'discovery',
+          bio: 'HVE',
+          medals: false,
+          price: 'over_25',
+          taste: 'Cognac Fins Bois Vieille Réserve & Pineau des Charentes',
+          why: 'Artisanal Charentes distiller crafting aromatic Cognac Fins Bois, aged Pineau, and house liqueurs.',
+          keywords: 'cognac fins bois pineau des charentes brandy spirits liqueurs'
         },
         {
           id: 'grace-fonrazade',
@@ -1221,7 +1292,7 @@
           price: '15_to_25',
           taste: 'Saint-Émilion Grand Cru & Castillon Côtes de Bordeaux',
           why: 'Merlot-dominant Right Bank Bordeaux bursting with generous red plum, cherry jam, and a round, supple mid-palate.',
-          keywords: 'jammy red fruit plum cherry merlot saint emilion supple medium rich'
+          keywords: 'jammy red fruit plum cherry merlot saint emilion supple medium rich bordeaux'
         },
         {
           id: 'breton',
@@ -1238,7 +1309,7 @@
           price: '15_to_25',
           taste: 'Bourgueil Trinch! & Les Perrières (Cabernet Franc)',
           why: 'Iconic organic Loire producer whose ripe Cabernet Franc delivers crushed raspberry, redcurrant, and a silky texture.',
-          keywords: 'jammy red fruit raspberry redcurrant silky cabernet franc bourgueil medium'
+          keywords: 'jammy red fruit raspberry redcurrant silky cabernet franc bourgueil medium loire'
         },
         {
           id: 'dutertre',
@@ -1255,24 +1326,7 @@
           price: 'under_15',
           taste: 'Crémant de Loire Brut & Touraine Sauvignon',
           why: 'Crisp, lively Loire bubbles and zesty Sauvignon Blanc at unbeatable direct-cellar value.',
-          keywords: 'sparkling cremant crisp mineral sauvignon'
-        },
-        {
-          id: 'gaudrelle',
-          name: 'Château Gaudrelle',
-          stand: 'A 50',
-          aisle: 'A',
-          num: 50,
-          region: 'Val de Loire',
-          appellations: 'Vouvray Pétillant, Vouvray Sec & Moelleux',
-          styles: ['sparkling', 'crisp_white', 'sweet_spirits'],
-          tier: 'classic',
-          bio: 'Biodynamie · Bio',
-          medals: true,
-          price: '15_to_25',
-          taste: 'Vouvray Pétillant Brut & Chenin Blanc',
-          why: '2026 Concours medalist crafting laser-focused biodynamic Chenin Blanc with fine bubbles and quince notes.',
-          keywords: 'vouvray chenin sparkling crisp medal'
+          keywords: 'sparkling cremant crisp mineral sauvignon loire touraine white'
         },
         {
           id: 'la-pinte',
@@ -1289,7 +1343,24 @@
           price: '15_to_25',
           taste: 'Arbois Pupillin Poulsard & Crémant du Jura',
           why: 'Translucent, wildly aromatic Poulsard overflowing with fresh wild strawberry and silky finesse.',
-          keywords: 'poulsard strawberry light silky jura arbois'
+          keywords: 'poulsard strawberry light silky jura arbois cremant'
+        },
+        {
+          id: 'la-bertrande',
+          name: 'Château La Bertrande',
+          stand: 'G 66',
+          aisle: 'G',
+          num: 66,
+          region: 'Bordeaux',
+          appellations: 'Loupiac, Cadillac Côtes de Bordeaux',
+          styles: ['sweet_spirits', 'bold_red'],
+          tier: 'discovery',
+          bio: 'HVE',
+          medals: false,
+          price: '15_to_25',
+          taste: 'Loupiac (Botrytized Sémillon) & Cadillac Rouge',
+          why: 'Golden honeyed apricot and candied citrus across the river from Sauternes at a fraction of the price.',
+          keywords: 'loupiac sweet semillon dessert wine sauternes'
         },
         {
           id: 'berthet-rayne',
@@ -1306,7 +1377,7 @@
           price: '15_to_25',
           taste: 'Cairanne Rouge & Côtes du Rhône Villages',
           why: 'Sun-drenched Cairanne loaded with sweet red berry compote, gentle spice, and a plush, richly textured palate.',
-          keywords: 'jammy red fruit berry compote plush medium rich cairanne grenache'
+          keywords: 'jammy red fruit berry compote plush medium rich cairanne grenache rhone'
         },
         {
           id: 'eminades',
@@ -1323,7 +1394,7 @@
           price: '15_to_25',
           taste: 'Saint-Chinian Vieilles Vignes (Grenache, Syrah, Carignan, Cinsault)',
           why: 'Biodynamic Mediterranean blend pairing vivid red-berry aromatics with a remarkably supple, velvety mouthfeel.',
-          keywords: 'jammy red fruit berry velvety supple medium rich saint chinian grenache cinsault'
+          keywords: 'jammy red fruit berry velvety supple medium rich saint chinian grenache cinsault languedoc'
         },
         {
           id: 'valmer',
@@ -1340,7 +1411,7 @@
           price: '15_to_25',
           taste: 'Vouvray Brut & Vouvray Sec',
           why: 'Renaissance Loire estate offering pure, chalk-driven Chenin Blanc with crisp orchard fruit.',
-          keywords: 'vouvray chenin crisp sparkling'
+          keywords: 'vouvray chenin crisp sparkling loire white'
         },
         {
           id: 'olivette',
@@ -1357,7 +1428,7 @@
           price: '15_to_25',
           taste: 'Bandol Rouge (4x 2026 Concours Medalist)',
           why: 'Four-time 2026 medal winner delivering rich dark-red fruit, spice, and plush cellar-worthy depth.',
-          keywords: 'bandol medal red rich structured'
+          keywords: 'bandol medal red rich structured provence'
         },
         {
           id: 'trilles',
@@ -1375,6 +1446,40 @@
           taste: 'Côtes du Roussillon Villages Les Aspres & Grenache cuvées',
           why: 'Roussillon sunshine brings out lush, jammy red fruit right on the nose and carries it across a generous, round palate.',
           keywords: 'jammy red fruit lush round medium rich roussillon grenache value'
+        },
+        {
+          id: 'alambics-bas-armagnac',
+          name: 'Les Alambics du Bas-Armagnac',
+          stand: 'H 27',
+          aisle: 'H',
+          num: 27,
+          region: 'Sud-Ouest — Bas-Armagnac',
+          appellations: 'A.O.C Bas-Armagnac',
+          styles: ['sweet_spirits'],
+          tier: 'discovery',
+          bio: 'HVE',
+          medals: false,
+          price: 'over_25',
+          taste: 'Single-Vintage Bas-Armagnac (Estang, Gers)',
+          why: 'Dedicated Bas-Armagnac distiller (Auban family) pouring pure, expressive Gascon eaux-de-vie straight from the alembic.',
+          keywords: 'armagnac bas-armagnac eau-de-vie brandy spirits estang gers'
+        },
+        {
+          id: 'champagne-monmarthe',
+          name: 'Champagne Monmarthe',
+          stand: 'H 30',
+          aisle: 'H',
+          num: 30,
+          region: 'Champagne',
+          appellations: 'A.O.C Champagne 1er Cru, A.O.C Champagne',
+          styles: ['sparkling'],
+          tier: 'classic',
+          bio: 'HVE',
+          medals: false,
+          price: 'over_25',
+          taste: 'Champagne Premier Cru Brut, Extra Brut & Rosé (Ludes)',
+          why: 'Montagne de Reims Premier Cru grower Champagne with crisp chalky tension and brioche depth.',
+          keywords: 'champagne premier cru 1er cru sparkling brut extra brut rose effervescent'
         },
         {
           id: 'modat',
@@ -1408,7 +1513,7 @@
           price: 'over_25',
           taste: 'Puligny-Montrachet 1er Cru & Côte de Nuits Pinot Noir',
           why: 'Benchmark Côte d’Or precision with creamy white-peach texture and silky, red-fruited Pinot Noir.',
-          keywords: 'burgundy puligny montrachet pinot noir rich white silky'
+          keywords: 'burgundy bourgogne puligny montrachet pinot noir rich white silky'
         },
         {
           id: 'albin-jacumin',
@@ -1425,7 +1530,7 @@
           price: 'over_25',
           taste: 'Châteauneuf-du-Pape & Côtes du Rhône Rouge',
           why: 'Classic, generous Grenache-led cuvées loaded with red cherry, raspberry liqueur notes, and a velvety mouthfeel.',
-          keywords: 'jammy red fruit cherry raspberry velvety chateauneuf grenache'
+          keywords: 'jammy red fruit cherry raspberry velvety chateauneuf grenache rhone'
         },
         {
           id: 'des-fonds',
@@ -1442,7 +1547,41 @@
           price: 'under_15',
           taste: 'Fleurie, Moulin-à-Vent & Saint-Amour (40–120 yr old Gamay vines)',
           why: 'Granitic old-vine Gamay hitting the exact sweet spot: pure red-berry jam aromatics with a silky, richly textured medium body.',
-          keywords: 'jammy red fruit berry jam silky medium bodied richly textured gamay fleurie moulin a vent'
+          keywords: 'jammy red fruit berry jam silky medium bodied richly textured gamay fleurie moulin a vent beaujolais'
+        },
+        {
+          id: 'freres-laffitte',
+          name: 'Domaine des Frères Laffitte',
+          stand: 'J 44',
+          aisle: 'J',
+          num: 44,
+          region: 'Sud-Ouest — Bas-Armagnac',
+          appellations: 'A.O.C Bas-Armagnac, IGP Côtes de Gascogne',
+          styles: ['sweet_spirits'],
+          tier: 'discovery',
+          bio: 'HVE',
+          medals: false,
+          price: '15_to_25',
+          taste: 'Bas-Armagnac Réserve & Vintage Eaux-de-Vie (Ayzieu)',
+          why: 'Family Bas-Armagnac producer in Ayzieu offering warm vanilla, prune, and candied orange eaux-de-vie.',
+          keywords: 'armagnac bas-armagnac eau-de-vie brandy spirits gascogne ayzieu'
+        },
+        {
+          id: 'plantis-des-vallees',
+          name: 'Le Plantis des Vallées',
+          stand: 'J 49',
+          aisle: 'J',
+          num: 49,
+          region: 'Cognac — Charentes',
+          appellations: 'A.O.C Cognac, A.O.C Pineau des Charentes, Liqueurs',
+          styles: ['sweet_spirits'],
+          tier: 'discovery',
+          bio: 'HVE',
+          medals: false,
+          price: '15_to_25',
+          taste: 'Cognac VSOP / XO & Aged Pineau des Charentes (7th generation)',
+          why: 'Seven-generation family estate pouring artisanal Cognac, Pineau des Charentes, and botanical liqueurs.',
+          keywords: 'cognac pineau des charentes brandy spirits liqueurs'
         },
         {
           id: 'feuillat-juillot',
@@ -1459,7 +1598,7 @@
           price: '15_to_25',
           taste: 'Montagny 1er Cru Blanc (2026 Concours Medalist)',
           why: 'Organic Côte Chalonnaise Chardonnay combining vibrant minerality with a generous, silky mid-palate.',
-          keywords: 'montagny burgundy chardonnay rich white medal'
+          keywords: 'montagny burgundy bourgogne chardonnay rich white medal'
         },
         {
           id: 'grandes-costes',
@@ -1476,7 +1615,7 @@
           price: '15_to_25',
           taste: 'Pic Saint-Loup Rouge (2026 Concours Medalist)',
           why: 'From 10-to-70-year-old vines at the foot of Pic Saint-Loup, delivering wild strawberry, raspberry preserve, and polished velvet.',
-          keywords: 'jammy red fruit wild strawberry raspberry preserve velvety pic saint loup medal'
+          keywords: 'jammy red fruit wild strawberry raspberry preserve velvety pic saint loup medal languedoc'
         },
         {
           id: 'clos-signadore',
@@ -1493,7 +1632,7 @@
           price: '15_to_25',
           taste: 'Patrimonio Rouge (100% Organic Niellucciu)',
           why: 'Corsican Niellucciu offers intensely aromatic wild red berries and strawberry jam backed by a supple, richly textured palate.',
-          keywords: 'jammy red fruit wild red berries strawberry jam supple richly textured corsica patrimonio niellucciu'
+          keywords: 'jammy red fruit wild red berries strawberry jam supple richly textured corsica corse patrimonio niellucciu'
         },
         {
           id: 'colombier',
@@ -1510,7 +1649,7 @@
           price: '15_to_25',
           taste: 'Chablis & Chablis 1er Cru Fourchaume',
           why: 'Kimmeridgian limestone Chablis balancing oyster-shell salinity with lush, textured 1er Cru depth.',
-          keywords: 'chablis fourchaume crisp mineral chardonnay'
+          keywords: 'chablis fourchaume crisp mineral chardonnay white burgundy'
         },
         {
           id: 'poulvarel',
@@ -1578,7 +1717,7 @@
           price: '15_to_25',
           taste: 'Lirac La Dame Rousse / La Reine des Bois & Châteauneuf-du-Pape',
           why: 'Standout Southern Rhône icon famed for explosive red-berry jam aromas and opulent, velvety richness.',
-          keywords: 'jammy red fruit red berry jam opulent velvety richness lirac chateauneuf grenache'
+          keywords: 'jammy red fruit red berry jam opulent velvety richness lirac chateauneuf grenache rhone'
         },
         {
           id: 'landron',
@@ -1595,7 +1734,7 @@
           price: 'under_15',
           taste: 'Muscadet Sèvre et Maine Amphibolite & Le Fief du Breil',
           why: 'Benchmark biodynamic Melon de Bourgogne—electric citrus, wet stone, and creamy lees texture.',
-          keywords: 'muscadet crisp mineral citrus biodynamic'
+          keywords: 'muscadet crisp mineral citrus biodynamic white loire'
         },
         {
           id: 'wach',
@@ -1612,7 +1751,7 @@
           price: '15_to_25',
           taste: 'Riesling Grand Cru Wiebelsberg & Pinot Gris',
           why: 'Sandstone-grown biodynamic Riesling with razor-sharp citrus tension and expressive aromatic depth.',
-          keywords: 'alsace riesling grand cru crisp mineral'
+          keywords: 'alsace riesling grand cru crisp mineral pinot gris white'
         },
         {
           id: 'gourgazaud',
@@ -1629,7 +1768,7 @@
           price: 'under_15',
           taste: 'Minervois La Livinière Rouge (2026 Concours Medalist)',
           why: 'Plush Syrah/Mourvèdre blend brimming with ripe red and black berry compote and smooth, rounded tannins.',
-          keywords: 'jammy red fruit minervois la liviniere smooth rounded medal'
+          keywords: 'jammy red fruit minervois la liviniere smooth rounded medal languedoc'
         },
         {
           id: 'ville-rouge',
@@ -1646,7 +1785,7 @@
           price: '15_to_25',
           taste: 'Crozes-Hermitage Rouge & Saint-Joseph (Biodynamic Syrah)',
           why: 'Sébastien Girard’s biodynamic Crozes-Hermitage showcases juicy, vibrant red-berried Syrah with a supple, silky medium body.',
-          keywords: 'jammy red fruit juicy red berried syrah supple silky medium body crozes hermitage'
+          keywords: 'jammy red fruit juicy red berried syrah supple silky medium body crozes hermitage saint joseph rhone'
         },
         {
           id: 'combe-au-loup',
@@ -1663,24 +1802,7 @@
           price: 'under_15',
           taste: 'Minervois Rouge Vieilles Vignes',
           why: 'Organic old-vine Carignan and Grenache packed with juicy red fruit and a generous, velvety finish.',
-          keywords: 'jammy red fruit juicy velvety minervois grenache carignan'
-        },
-        {
-          id: 'la-bertrande',
-          name: 'Château La Bertrande',
-          stand: 'G 66',
-          aisle: 'G',
-          num: 66,
-          region: 'Bordeaux',
-          appellations: 'Loupiac, Cadillac Côtes de Bordeaux',
-          styles: ['sweet_spirits', 'bold_red'],
-          tier: 'discovery',
-          bio: 'HVE',
-          medals: false,
-          price: '15_to_25',
-          taste: 'Loupiac (Botrytized Sémillon) & Cadillac Rouge',
-          why: 'Golden honeyed apricot and candied citrus across the river from Sauternes at a fraction of the price.',
-          keywords: 'loupiac sweet semillon dessert wine'
+          keywords: 'jammy red fruit juicy velvety minervois grenache carignan languedoc'
         }
       ];
 
@@ -1690,8 +1812,8 @@
         bold_red: 'Bold & Structured Reds',
         crisp_white: 'Crisp Mineral Whites',
         rich_white: 'Rich Textured Whites',
-        sparkling: 'Sparkling & Crémants',
-        sweet_spirits: 'Sweet & Spirits'
+        sparkling: 'Sparkling & Champagne',
+        sweet_spirits: 'Armagnac, Cognac & Sweet'
       };
 
       const PACE_COUNTS = {
@@ -1703,8 +1825,8 @@
       const STEP_META = {
         1: {
           kicker: 'Step 1 of 4 · Flavor Profile',
-          title: 'What flavor profile & wine styles do you love?',
-          sub: 'Select one or more profiles below, or describe your ideal glass in your own words.'
+          title: 'What flavor profile, grape, or spirit do you love?',
+          sub: 'Tap one or more tiles below, or type a specific drink (e.g. “armagnac”, “chablis”, “jammy red fruit”).'
         },
         2: {
           kicker: 'Step 2 of 4 · Curation Style',
@@ -1723,36 +1845,46 @@
         }
       };
 
-      const defaultState = {
-        onboarded: false,
-        styles: ['jammy_red'],
-        customNotes: '',
-        balance: 'balanced',
-        filters: ['flavor_first'],
-        pace: 'balanced',
-        tasted: [],
-        starred: [],
-        notes: {},
-        activeView: 'route',
-        search: ''
-      };
+      const STOP_WORDS = new Set([
+        'the', 'and', 'for', 'with', 'lots', 'wine', 'wines', 'flavors', 'flavor',
+        'nose', 'palate', 'followed', 'more', 'same', 'bodied', 'body', 'medium',
+        'only', 'not', 'want', 'like', 'love', 'looking', 'some', 'any', 'from',
+        'that', 'this', 'very', 'into', 'are', 'but', 'all', 'good', 'best'
+      ]);
+
+      function makeDefaultState() {
+        return {
+          onboarded: false,
+          styles: [],
+          customNotes: '',
+          balance: 'balanced',
+          filters: ['flavor_first'],
+          pace: 'balanced',
+          tasted: [],
+          starred: [],
+          notes: {},
+          activeView: 'route',
+          search: ''
+        };
+      }
 
       function loadState() {
         try {
           const raw = localStorage.getItem(STORAGE_KEY);
-          if (!raw) return { ...defaultState };
+          if (!raw) return makeDefaultState();
           const parsed = JSON.parse(raw);
+          const base = makeDefaultState();
           return {
-            ...defaultState,
+            ...base,
             ...parsed,
-            styles: Array.isArray(parsed.styles) && parsed.styles.length ? parsed.styles : ['jammy_red'],
+            styles: Array.isArray(parsed.styles) ? parsed.styles : [],
             filters: Array.isArray(parsed.filters) && parsed.filters.length ? parsed.filters : ['flavor_first'],
             tasted: Array.isArray(parsed.tasted) ? parsed.tasted : [],
             starred: Array.isArray(parsed.starred) ? parsed.starred : [],
             notes: parsed.notes && typeof parsed.notes === 'object' ? parsed.notes : {}
           };
         } catch (e) {
-          return { ...defaultState };
+          return makeDefaultState();
         }
       }
 
@@ -1763,11 +1895,10 @@
         try {
           localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
         } catch (e) {
-          // Ignore storage quota errors in private mode
+          // Ignore storage errors in private browsing
         }
       }
 
-      // Sync EVERY .choice-tile across both the Onboarding Modal and Main Control Deck
       function syncAllTiles() {
         const tiles = document.querySelectorAll('.choice-tile');
         tiles.forEach((tile) => {
@@ -1805,9 +1936,7 @@
         } else if (group === 'styles') {
           const idx = state.styles.indexOf(value);
           if (idx >= 0) {
-            if (state.styles.length > 1) {
-              state.styles.splice(idx, 1);
-            }
+            state.styles.splice(idx, 1);
           } else {
             state.styles.push(value);
           }
@@ -1833,51 +1962,99 @@
         renderApp();
       }
 
-      function scoreExhibitor(ex) {
-        let score = 0;
+      function extractQueryTokens(rawText) {
+        return (rawText || '')
+          .toLowerCase()
+          .trim()
+          .split(/[^a-zàâäéèêëîïôöùûüç0-9-]+/)
+          .filter((t) => t.length >= 3 && !STOP_WORDS.has(t));
+      }
 
-        // 1. Style match (strongest weight)
-        const matchingStyles = ex.styles.filter((s) => state.styles.includes(s));
-        score += matchingStyles.length * 40;
+      function evaluateExhibitor(ex) {
+        const haystack = (
+          ex.name + ' ' +
+          ex.region + ' ' +
+          ex.appellations + ' ' +
+          ex.taste + ' ' +
+          ex.why + ' ' +
+          ex.keywords
+        ).toLowerCase();
 
-        // 2. Custom free-text keyword match
-        const query = (state.customNotes || '').toLowerCase().trim();
-        if (query) {
-          const tokens = query.split(/[^a-zàâäéèêëîïôöùûüç0-9]+/).filter((t) => t.length > 2);
-          const haystack = (ex.keywords + ' ' + ex.why + ' ' + ex.taste + ' ' + ex.appellations).toLowerCase();
+        // 1. Strict Style Tile Filtering (if any style tiles are selected)
+        if (state.styles.length > 0) {
+          const styleMatches = ex.styles.filter((s) => state.styles.includes(s));
+          if (styleMatches.length === 0) {
+            return { matched: false, score: 0 };
+          }
+        }
+
+        // 2. Strict Custom Keyword Filtering (e.g. "armagnac" -> ONLY armagnac matches)
+        const tokens = extractQueryTokens(state.customNotes);
+        let tokenHits = 0;
+        if (tokens.length > 0) {
           tokens.forEach((tok) => {
-            if (haystack.includes(tok)) score += 12;
+            if (tok === 'champagne' && !tokens.includes('cognac')) {
+              // Avoid matching "Cognac Grande Champagne" when user asks for sparkling Champagne
+              if (ex.region.toLowerCase() === 'champagne' || ex.styles.includes('sparkling') && haystack.includes('champagne')) {
+                tokenHits += 1;
+              }
+            } else if (haystack.includes(tok)) {
+              tokenHits += 1;
+            }
           });
+          const requiredHits = tokens.length <= 2 ? tokens.length : Math.min(2, tokens.length);
+          if (tokenHits < requiredHits) {
+            return { matched: false, score: 0 };
+          }
         }
 
-        // 3. Classics vs Discoveries preference
-        if (state.balance === 'classics' && ex.tier === 'classic') score += 18;
-        if (state.balance === 'discoveries' && ex.tier === 'discovery') score += 18;
-        if (state.balance === 'balanced') score += 8;
+        // 3. Strict Balance Tier Filter when Classics-only or Discoveries-only is chosen
+        if (state.balance === 'classics' && ex.tier !== 'classic') {
+          return { matched: false, score: 0 };
+        }
+        if (state.balance === 'discoveries' && ex.tier !== 'discovery') {
+          return { matched: false, score: 0 };
+        }
 
-        // 4. Farming, Medals, Budget filters
+        // 4. Strict Farming, Medals, and Budget Filters (when not "flavor_first")
         if (!state.filters.includes('flavor_first')) {
-          if (state.filters.includes('bio_biodyn') && ex.bio.includes('Bio')) score += 22;
-          if (state.filters.includes('medals_2026') && ex.medals) score += 22;
-          if (state.filters.includes('under_15') && ex.price === 'under_15') score += 20;
-          if (state.filters.includes('15_to_25') && ex.price === '15_to_25') score += 20;
-          if (state.filters.includes('over_25') && ex.price === 'over_25') score += 20;
+          if (state.filters.includes('bio_biodyn') && !ex.bio.includes('Bio')) {
+            return { matched: false, score: 0 };
+          }
+          if (state.filters.includes('medals_2026') && !ex.medals) {
+            return { matched: false, score: 0 };
+          }
+          const priceFilters = state.filters.filter((f) => ['under_15', '15_to_25', 'over_25'].includes(f));
+          if (priceFilters.length > 0 && !priceFilters.includes(ex.price)) {
+            return { matched: false, score: 0 };
+          }
         }
 
-        return score;
+        // Compute ranking score among strictly valid matches
+        let score = 10;
+        score += ex.styles.filter((s) => state.styles.includes(s)).length * 40;
+        score += tokenHits * 30;
+        if (ex.medals) score += 5;
+
+        return { matched: true, score };
+      }
+
+      function getAllMatchingExhibitors() {
+        return EXHIBITORS
+          .map((ex) => {
+            const res = evaluateExhibitor(ex);
+            return { ...ex, _matched: res.matched, _score: res.score };
+          })
+          .filter((ex) => ex._matched)
+          .sort((a, b) => b._score - a._score || a.aisle.localeCompare(b.aisle) || a.num - b.num);
       }
 
       function getPlannedRoute() {
         const limit = PACE_COUNTS[state.pace] || 14;
+        const ranked = getAllMatchingExhibitors();
 
-        // Rank by score first, with deterministic tie-breaker
-        const ranked = [...EXHIBITORS]
-          .map((ex) => ({ ...ex, _score: scoreExhibitor(ex) }))
-          .sort((a, b) => b._score - a._score || a.aisle.localeCompare(b.aisle) || a.num - b.num);
-
-        // If balanced 50/50, interleave classics and discoveries from top matches
         let selected;
-        if (state.balance === 'balanced') {
+        if (state.balance === 'balanced' && ranked.length > limit) {
           const classics = ranked.filter((e) => e.tier === 'classic');
           const discoveries = ranked.filter((e) => e.tier === 'discovery');
           const half = Math.ceil(limit / 2);
@@ -1893,7 +2070,7 @@
           selected = ranked.slice(0, limit);
         }
 
-        // Order geographically Aisle A -> Q, ascending booth number so user walks cleanly
+        // Sort sequentially Aisle A -> Q, ascending booth number
         return selected.sort((a, b) => a.aisle.localeCompare(b.aisle) || a.num - b.num);
       }
 
@@ -1913,21 +2090,33 @@
       }
 
       function renderApp() {
+        const allMatches = getAllMatchingExhibitors();
         const route = getPlannedRoute();
         const routeIds = new Set(route.map((r) => r.id));
+
+        const modalLiveCount = document.getElementById('modal-live-count');
+        if (modalLiveCount) {
+          modalLiveCount.textContent = `${allMatches.length} matching booth${allMatches.length === 1 ? '' : 's'}`;
+        }
 
         // Update top pills & summary
         const pillsEl = document.getElementById('active-palate-pills');
         const pills = state.styles.map((s) => STYLE_LABELS[s] || s);
-        const paceLabel = state.pace === 'focused' ? 'Focused (8 Stops)' : state.pace === 'deep_dive' ? 'Deep Dive (20 Stops)' : 'Balanced (14 Stops)';
-        const balLabel = state.balance === 'classics' ? 'Classics' : state.balance === 'discoveries' ? 'Discoveries' : state.balance === 'surprise' ? 'Surprise Mix' : '50/50 Mix';
+        if (state.customNotes.trim()) {
+          pills.push(`“${state.customNotes.trim()}”`);
+        }
+        if (pills.length === 0) {
+          pills.push('All Styles');
+        }
+        const paceLabel = state.pace === 'focused' ? 'Focused (Max 8)' : state.pace === 'deep_dive' ? 'Deep Dive (Max 20)' : 'Balanced (Max 14)';
+        const balLabel = state.balance === 'classics' ? 'Classics' : state.balance === 'discoveries' ? 'Discoveries' : state.balance === 'surprise' ? 'All Matches' : '50/50 Mix';
         pills.push(paceLabel, balLabel);
         pillsEl.innerHTML = pills.map((p) => `<span class="palate-pill">${escapeHtml(p)}</span>`).join('');
 
-        document.getElementById('route-count-badge').textContent = `${route.length} Booths Planned`;
-        document.getElementById('hero-summary-text').textContent = state.customNotes
-          ? `Tailored for: “${state.customNotes}” — ordered sequentially by aisle so you never zigzag.`
-          : `Ordered sequentially by aisle across Pavillon 7-2 so you taste light-to-rich without backtracking.`;
+        document.getElementById('route-count-badge').textContent = `${route.length} Booth${route.length === 1 ? '' : 's'} Planned (${allMatches.length} Total Matches)`;
+        document.getElementById('hero-summary-text').textContent = state.customNotes.trim()
+          ? `Showing strictly matching booths for “${state.customNotes.trim()}” — ordered sequentially by aisle.`
+          : `Ordered sequentially by aisle across Pavillon 7-2 so you walk cleanly from Aisle A to Q.`;
 
         // Update progress bar
         const tastedInRoute = route.filter((r) => state.tasted.includes(r.id)).length;
@@ -1936,7 +2125,7 @@
         document.getElementById('star-count-label').textContent = `· ${state.starred.length} saved to buy`;
         document.getElementById('progress-bar-fill').style.width = `${pct}%`;
 
-        // Filter list according to active view & search
+        // Filter list according to active view & live search bar
         let list;
         if (state.activeView === 'route') {
           list = route;
@@ -1959,7 +2148,7 @@
 
         const container = document.getElementById('booth-container');
         if (list.length === 0) {
-          container.innerHTML = `<div class="booth-card"><p style="color:var(--ink-muted);font-size:14px;">No booths match this filter yet. Switch back to <strong>Planned Route</strong> or clear your search.</p></div>`;
+          container.innerHTML = `<div class="booth-card"><p style="color:var(--ink-muted);font-size:14px;">No booths match that exact combination. Tap <strong>Reset</strong> or adjust your Flavor Profile filters.</p></div>`;
           return;
         }
 
@@ -2049,7 +2238,6 @@
         renderApp();
       }
 
-      // Single Delegated Click Handler for ALL Tiles & Buttons
       document.addEventListener('click', (e) => {
         const tile = e.target.closest('.choice-tile');
         if (tile) {
@@ -2061,10 +2249,8 @@
         const preset = e.target.closest('.preset-chip');
         if (preset) {
           const text = preset.getAttribute('data-preset') || '';
+          state.styles = [];
           state.customNotes = text;
-          if (!state.styles.includes('jammy_red') && text.toLowerCase().includes('jammy')) {
-            state.styles = ['jammy_red'];
-          }
           saveState();
           syncAllTiles();
           renderApp();
@@ -2100,7 +2286,6 @@
         }
       });
 
-      // Custom flavor textarea & per-booth notes
       document.addEventListener('input', (e) => {
         if (e.target && e.target.id === 'custom-flavor-input') {
           state.customNotes = e.target.value;
@@ -2120,7 +2305,6 @@
         }
       });
 
-      // Modal Navigation Buttons
       document.getElementById('modal-prev-btn').addEventListener('click', () => {
         if (currentStep > 1) setWizardStep(currentStep - 1);
       });
@@ -2141,11 +2325,23 @@
         openOnboarding(1);
       });
 
-      // Initialize App
+      document.getElementById('reset-all-btn').addEventListener('click', () => {
+        const preservedTasted = state.tasted;
+        const preservedStarred = state.starred;
+        const preservedNotes = state.notes;
+        state = makeDefaultState();
+        state.tasted = preservedTasted;
+        state.starred = preservedStarred;
+        state.notes = preservedNotes;
+        saveState();
+        document.getElementById('search-input').value = '';
+        openOnboarding(1);
+        renderApp();
+      });
+
       syncAllTiles();
       renderApp();
 
-      // Always show the 4-Step Flavor Profile Onboarding on first visit
       if (!state.onboarded) {
         openOnboarding(1);
       } else {
