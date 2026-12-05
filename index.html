@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fr">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Salon des Vignerons Indépendants 2026 — Salon Visit &amp; Cocktail Route Optimizer</title>
+  <title>Salon des Vignerons Indépendants 2026 — Optimiseur de Visite &amp; Parcours Cocktails</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -87,10 +87,36 @@
       margin-top: 8px;
       color: rgba(255, 253, 249, 0.88);
       font-size: 14px;
-      max-width: 780px;
+      max-width: 820px;
     }
 
     .hero-actions { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+
+    .lang-switcher {
+      display: inline-flex;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      border-radius: 999px;
+      padding: 3px;
+    }
+
+    .lang-btn {
+      border: none;
+      background: transparent;
+      color: #FFFDF9;
+      font-family: var(--font-sans);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+
+    .lang-btn.active {
+      background: #F3D59B;
+      color: #2D0B14;
+    }
 
     .btn-primary {
       background: #F3D59B;
@@ -217,7 +243,6 @@
     .option-pill.rose-pill.active { background: var(--rose-ink); border-color: var(--rose-ink); color: #FFFFFF; }
     .option-pill.cocktail.active { background: var(--cocktail); border-color: var(--cocktail); color: #FFFFFF; }
 
-    /* Stage 2 Contextual Fine-Tuning Panel */
     .refine-panel {
       background: var(--bg-subtle);
       border: 1px solid var(--border-mid);
@@ -380,7 +405,7 @@
       color: var(--ink-primary);
       background: var(--bg-canvas);
       cursor: pointer;
-      min-width: 145px;
+      min-width: 155px;
     }
 
     .chip-row {
@@ -759,189 +784,192 @@
     <div class="hero-inner">
       <div class="hero-top">
         <div>
-          <div class="eyebrow">Salon des Vignerons Indépendants • Paris Porte de Versailles 2026</div>
-          <h1>Salon Visit &amp; Cocktail Route Optimizer</h1>
-          <p class="hero-subtitle">
-            Plan a smooth, zero-backtrack visit across all 654 verified exhibitors at Paris Porte de Versailles 2026. Start with broad bottle categories, fine-tune styles or mixology ingredients, and sequence your aisle route without backtracking.
+          <div class="eyebrow" id="heroEyebrow">Salon des Vignerons Indépendants • Paris Porte de Versailles 2026</div>
+          <h1 id="heroTitle">Optimiseur de Visite &amp; Parcours Cocktails</h1>
+          <p class="hero-subtitle" id="heroSubtitle">
+            Planifiez une visite fluide et sans allers-retours parmi les 654 exposants vérifiés à Paris Porte de Versailles 2026. Commencez par de grandes familles de bouteilles, affinez les styles ou les ingrédients mixologie, puis parcourez les allées dans l’ordre.
           </p>
         </div>
         <div class="hero-actions">
-          <button type="button" class="btn-primary" id="focusConciergeBtn">Optimize Your Visit</button>
+          <div class="lang-switcher" role="group" aria-label="Langue / Language">
+            <button type="button" class="lang-btn active" id="langFrBtn" data-lang="fr">FR</button>
+            <button type="button" class="lang-btn" id="langEnBtn" data-lang="en">EN</button>
+          </div>
+          <button type="button" class="btn-primary" id="focusConciergeBtn">Optimiser votre visite</button>
         </div>
       </div>
 
       <div class="stats-strip">
         <div class="stat-card">
           <div class="stat-value" id="statTotal">0</div>
-          <div class="stat-label">Exhibitors in Directory</div>
+          <div class="stat-label" id="statTotalLabel">Exposants au catalogue</div>
         </div>
         <div class="stat-card">
           <div class="stat-value" id="statShortlist">0</div>
-          <div class="stat-label">Planned Route Stops</div>
+          <div class="stat-label" id="statShortlistLabel">Étapes du parcours</div>
         </div>
         <div class="stat-card">
           <div class="stat-value" id="statCocktail">0</div>
-          <div class="stat-label">Cocktail Spirits &amp; Bases</div>
+          <div class="stat-label" id="statCocktailLabel">Spiritueux &amp; bases cocktails</div>
         </div>
       </div>
     </div>
   </header>
 
   <main class="container">
-    <section class="concierge-card" id="conciergeSection" aria-label="Salon Visit Optimizer">
+    <section class="concierge-card" id="conciergeSection" aria-labelledby="conciergeTitle">
       <div class="concierge-head">
         <div>
-          <h2 class="concierge-title">Stage 1 &amp; 2: Pick broad categories, then fine-tune</h2>
-          <p class="concierge-sub">Choose what you’re in the mood for first—contextual fine-tuning options appear automatically for the categories you select.</p>
+          <h2 class="concierge-title" id="conciergeTitle">Étapes 1 &amp; 2 : Choisissez vos envies, puis affinez</h2>
+          <p class="concierge-sub" id="conciergeSub">Sélectionnez d’abord vos grandes familles — les options d’affinage apparaissent automatiquement pour chaque catégorie choisie.</p>
         </div>
-        <span id="timeEstimateBadge" class="stand-badge">~90 min · Up to 8 booths</span>
+        <span id="timeEstimateBadge" class="stand-badge">~90 min · Jusqu’à 8 stands</span>
       </div>
 
       <div class="concierge-grid">
         <div class="field-block">
-          <label>1. What are you in the mood for?</label>
+          <label id="labelCraving">1. Quelle famille de bouteilles vous attire ?</label>
           <div class="pill-group" id="cravingPills">
-            <button type="button" class="option-pill" data-craving="red">Reds</button>
-            <button type="button" class="option-pill" data-craving="white">Whites</button>
-            <button type="button" class="option-pill rose-pill" data-craving="rose">Rosé &amp; Clairet</button>
-            <button type="button" class="option-pill" data-craving="sparkling">Champagne &amp; Bubbles</button>
-            <button type="button" class="option-pill" data-craving="sweet">Sweet &amp; Fortified</button>
-            <button type="button" class="option-pill cocktail" data-craving="spirits">Spirits, Liqueurs &amp; Bases</button>
+            <button type="button" class="option-pill" data-craving="red">Rouges</button>
+            <button type="button" class="option-pill" data-craving="white">Blancs</button>
+            <button type="button" class="option-pill rose-pill" data-craving="rose">Rosés &amp; Clairets</button>
+            <button type="button" class="option-pill" data-craving="sparkling">Champagnes &amp; Bulles</button>
+            <button type="button" class="option-pill" data-craving="sweet">Doux &amp; Mutés</button>
+            <button type="button" class="option-pill cocktail" data-craving="spirits">Spiritueux, Liqueurs &amp; Bases</button>
           </div>
         </div>
 
         <div class="field-block">
-          <label>2. How much time / how many stops?</label>
+          <label id="labelBudget">2. Temps disponible / nombre d’étapes</label>
           <div class="pill-group" id="timePills">
-            <button type="button" class="option-pill" data-budget="6">~1 hr (6 stops)</button>
-            <button type="button" class="option-pill active" data-budget="8">~1.5 hrs (8 stops)</button>
-            <button type="button" class="option-pill" data-budget="14">~2.5 hrs (14 stops)</button>
-            <button type="button" class="option-pill" data-budget="20">Half-Day+ (20 stops)</button>
+            <button type="button" class="option-pill" data-budget="6">~1 h (6 étapes)</button>
+            <button type="button" class="option-pill active" data-budget="8">~1 h 30 (8 étapes)</button>
+            <button type="button" class="option-pill" data-budget="14">~2 h 30 (14 étapes)</button>
+            <button type="button" class="option-pill" data-budget="20">Demi-journée+ (20 étapes)</button>
           </div>
         </div>
 
         <div class="field-block">
-          <label>3. Visit focus</label>
+          <label id="labelVibe">3. Cap de la visite</label>
           <div class="pill-group" id="vibePills">
-            <button type="button" class="option-pill" data-vibe="mixology">Home Cocktail Bar / Gifting</button>
-            <button type="button" class="option-pill" data-vibe="bio">Organic (BIO) Focus</button>
-            <button type="button" class="option-pill" data-vibe="new">1er Salon Discoveries</button>
+            <button type="button" class="option-pill" data-vibe="mixology">Bar à cocktails / Cadeaux</button>
+            <button type="button" class="option-pill" data-vibe="bio">Focus Bio</button>
+            <button type="button" class="option-pill" data-vibe="new">Nouveautés 1er Salon</button>
           </div>
         </div>
       </div>
 
-      <!-- Stage 2: Contextual Fine-Tuning Panel -->
       <div class="refine-panel" id="refinePanel" aria-live="polite">
         <div class="refine-header">
-          <span class="refine-title">2. Fine-tune your selection</span>
-          <span class="refine-hint" id="refineHint">Optional: narrow styles or mixology ingredients within your active categories.</span>
+          <span class="refine-title" id="refineTitle">2. Affinez votre sélection</span>
+          <span class="refine-hint" id="refineHint">Facultatif : ciblez un profil ou un ingrédient cocktail au sein de vos catégories actives.</span>
         </div>
         <div class="refine-groups" id="refineGroups"></div>
       </div>
 
       <div class="concierge-footer">
         <div class="pill-group" id="modePills">
-          <button type="button" class="option-pill active" id="modeShortlistBtn">Planned Aisle Route</button>
-          <button type="button" class="option-pill" id="modeAllBtn">All Matching Booths</button>
+          <button type="button" class="option-pill active" id="modeShortlistBtn">Parcours par allée</button>
+          <button type="button" class="option-pill" id="modeAllBtn">Tous les stands correspondants</button>
         </div>
         <div style="display:flex;gap:8px;flex-wrap:wrap;">
-          <button type="button" class="btn-secondary" style="color:var(--ink-secondary);border-color:var(--border-mid);background:var(--bg-canvas);" id="clearCravingsBtn">Clear Mood &amp; Fine-Tuning</button>
+          <button type="button" class="btn-secondary" style="color:var(--ink-secondary);border-color:var(--border-mid);background:var(--bg-canvas);" id="clearCravingsBtn">Effacer envies &amp; affinages</button>
         </div>
       </div>
     </section>
 
     <div class="route-summary-banner" id="routeSummaryBanner">
       <div>
-        <strong id="routeBannerTitle">Planned Aisle Route</strong>
-        <div class="cocktail-banner-sub" id="routeBannerDesc">Sequenced by aisle to minimize backtracking across the salon floor.</div>
+        <strong id="routeBannerTitle">Parcours par allée</strong>
+        <div class="cocktail-banner-sub" id="routeBannerDesc">Ordonné par allée et numéro de stand afin de limiter les allers-retours dans le salon.</div>
         <div class="cocktail-banner-sub" style="font-weight:600;color:var(--wine);margin-top:4px;" id="routeAisleSpan"></div>
       </div>
       <div class="progress-inline">
-        <span id="visitProgressText">0 of 0 stops visited</span>
+        <span id="visitProgressText">0 étape visitée sur 0</span>
         <div class="progress-track">
           <div class="progress-fill" id="visitProgressFill"></div>
         </div>
       </div>
     </div>
 
-    <section class="controls-panel" aria-label="Search and Filter Controls">
+    <section class="controls-panel" aria-label="Recherche et filtres">
       <div class="search-row">
         <div class="search-box">
           <input
             type="search"
             id="searchInput"
-            placeholder="Search producer, stand (e.g. K 23, A 35), appellation, cognac, armagnac, cassis..."
+            placeholder="Rechercher un domaine, stand (ex. K 23, A 35), appellation, cognac, armagnac, cassis..."
             autocomplete="off"
           />
-          <button type="button" class="clear-search-btn" id="clearSearchBtn" title="Clear search">&times;</button>
+          <button type="button" class="clear-search-btn" id="clearSearchBtn" title="Effacer la recherche">&times;</button>
         </div>
 
         <div class="filter-selects">
-          <select id="regionSelect" aria-label="Filter by Region">
-            <option value="">All Regions</option>
+          <select id="regionSelect" aria-label="Filtrer par région">
+            <option value="">Toutes les régions</option>
           </select>
 
-          <select id="aisleSelect" aria-label="Filter by Aisle">
-            <option value="">All Aisles</option>
+          <select id="aisleSelect" aria-label="Filtrer par allée">
+            <option value="">Toutes les allées</option>
           </select>
 
-          <select id="sortSelect" aria-label="Sort Exhibitors">
-            <option value="route">Sort: Aisle Route Order</option>
-            <option value="stand">Sort: Stand / Aisle</option>
-            <option value="name-asc">Sort: Name (A–Z)</option>
-            <option value="name-desc">Sort: Name (Z–A)</option>
-            <option value="region">Sort: Region</option>
+          <select id="sortSelect" aria-label="Trier les exposants">
+            <option value="route">Tri : Ordre du parcours</option>
+            <option value="stand">Tri : Stand / Allée</option>
+            <option value="name-asc">Tri : Nom (A–Z)</option>
+            <option value="name-desc">Tri : Nom (Z–A)</option>
+            <option value="region">Tri : Région</option>
           </select>
         </div>
       </div>
 
       <div class="chip-row">
-        <span class="chip-label">Quick Filters:</span>
-        <button type="button" class="filter-chip" data-filter="new">1er Salon (New)</button>
+        <span class="chip-label" id="quickFiltersLabel">Filtres rapides :</span>
+        <button type="button" class="filter-chip" data-filter="new">1er Salon (Nouveau)</button>
         <button type="button" class="filter-chip" data-filter="bio">Vin Biologique</button>
-        <button type="button" class="filter-chip" data-filter="hve">HVE Level 3</button>
-        <button type="button" class="filter-chip cocktail-chip" data-filter="cocktail">Cocktail Ingredients &amp; Bases</button>
-        <button type="button" class="reset-btn" id="resetFiltersBtn">Reset All</button>
+        <button type="button" class="filter-chip" data-filter="hve">HVE Niveau 3</button>
+        <button type="button" class="filter-chip cocktail-chip" data-filter="cocktail">Ingrédients &amp; bases cocktails</button>
+        <button type="button" class="reset-btn" id="resetFiltersBtn">Tout réinitialiser</button>
       </div>
     </section>
 
     <div class="cocktail-banner" id="cocktailBanner">
       <div>
-        <div class="cocktail-banner-title">Cocktail &amp; Mixology Ingredient Filter</div>
-        <div class="cocktail-banner-sub">
-          Filter stands offering French spirits, liqueurs, crèmes, aromatized/fortified wines, and sparkling cocktail bases:
+        <div class="cocktail-banner-title" id="cocktailBannerTitle">Filtre ingrédients &amp; bases cocktails</div>
+        <div class="cocktail-banner-sub" id="cocktailBannerSub">
+          Ciblez les stands proposant spiritueux français, liqueurs, crèmes, vins doux/mutés et bulles pour vos cocktails :
         </div>
       </div>
       <div class="cocktail-subchips" id="cocktailSubchips"></div>
     </div>
 
     <div class="results-bar">
-      <div class="results-count" id="resultsCount">Showing <strong>0</strong> exhibitors</div>
-      <div class="view-switcher" role="group" aria-label="View Mode">
-        <button type="button" class="view-btn active" id="gridViewBtn">Cards</button>
-        <button type="button" class="view-btn" id="tableViewBtn">Table</button>
+      <div class="results-count" id="resultsCount">Affichage de <strong>0</strong> exposants</div>
+      <div class="view-switcher" role="group" aria-label="Mode d’affichage">
+        <button type="button" class="view-btn active" id="gridViewBtn">Cartes</button>
+        <button type="button" class="view-btn" id="tableViewBtn">Tableau</button>
       </div>
     </div>
 
     <div id="gridContainer" class="exhibitors-grid"></div>
     <div id="tableContainer" class="table-wrap" style="display: none;"></div>
     <div id="emptyState" class="empty-state" style="display: none;">
-      <h3>No matching exhibitors found</h3>
-      <p style="color: var(--ink-secondary); margin-top: 6px;">Try clearing your search, adjusting your cravings or fine-tuning pills, or resetting active filters.</p>
+      <h3 id="emptyTitle">Aucun exposant ne correspond à ces critères</h3>
+      <p id="emptyDesc" style="color: var(--ink-secondary); margin-top: 6px;">Essayez d’effacer votre recherche, d’ajuster vos envies ou affinages, ou de réinitialiser les filtres actifs.</p>
     </div>
 
-    <section class="logistics-strip" aria-label="Salon Visit Tips">
+    <section class="logistics-strip" aria-label="Conseils de visite">
       <div class="logistics-box">
-        <h3>Walk Aisle-by-Aisle</h3>
-        <p>Your planned route orders booths sequentially by aisle letter and stand number so you cover neighboring stands in one pass.</p>
+        <h3 id="tip1Title">Avancez allée par allée</h3>
+        <p id="tip1Desc">Votre parcours classe les stands par lettre d’allée et numéro afin d’enchaîner les voisins en un seul passage.</p>
       </div>
       <div class="logistics-box">
-        <h3>Pace Your Palate &amp; Cart</h3>
-        <p>Use the time-budget pills to cap stops before palate fatigue sets in, and mark booths Visited or Saved as you go.</p>
+        <h3 id="tip2Title">Ménagez votre palais et votre sac</h3>
+        <p id="tip2Desc">Utilisez le budget temps pour limiter le nombre d’étapes avant la fatigue gustative, et marquez les stands Visités ou Enregistrés.</p>
       </div>
       <div class="logistics-box">
-        <h3>Cocktail Bar &amp; Gifting</h3>
-        <p>Combine spirits, liqueurs, crèmes, Pineau/Floc/Macvin/Ratafia, and spritz bases to build a custom cocktail haul.</p>
+        <h3 id="tip3Title">Bar maison &amp; idées cadeaux</h3>
+        <p id="tip3Desc">Combinez spiritueux, liqueurs, crèmes, Pineau, Floc, Macvin, Ratafia et bases effervescentes pour composer votre sélection.</p>
       </div>
     </section>
   </main>
@@ -953,13 +981,13 @@
           <div class="region-line" id="modalRegion"></div>
           <h2 id="modalTitle" style="font-family: var(--font-display); font-size: 28px; margin-top: 2px;"></h2>
         </div>
-        <button type="button" class="modal-close" id="closeModalBtn" aria-label="Close modal">&times;</button>
+        <button type="button" class="modal-close" id="closeModalBtn" aria-label="Fermer la fenêtre">&times;</button>
       </div>
       <div class="badges-row" id="modalBadges"></div>
       <div class="modal-meta" id="modalMeta"></div>
       <div style="margin-top: 14px;">
-        <label for="modalNoteInput" style="display:block;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:0.04em;color:var(--ink-secondary);">Personal Visit / Cocktail Note</label>
-        <input type="text" id="modalNoteInput" class="note-box" placeholder="Add a tasting note, bottle count, or cocktail pairing idea..." />
+        <label for="modalNoteInput" id="modalNoteLabel" style="display:block;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:0.04em;color:var(--ink-secondary);">Note de dégustation ou idée cocktail</label>
+        <input type="text" id="modalNoteInput" class="note-box" placeholder="Ajoutez une note de dégustation, un nombre de bouteilles ou une idée cocktail..." />
       </div>
     </div>
   </div>
@@ -978,65 +1006,351 @@
       "Bubbles & Spritz Bases"
     ];
 
-    const CATEGORY_LABELS = {
-      red: "Reds",
-      white: "Whites",
-      rose: "Rosé & Clairet",
-      sparkling: "Champagne & Bubbles",
-      sweet: "Sweet & Fortified",
-      spirits: "Spirits, Liqueurs & Bases"
+    const I18N = {
+      fr: {
+        pageTitle: "Salon des Vignerons Indépendants 2026 — Optimiseur de Visite & Parcours Cocktails",
+        heroEyebrow: "Salon des Vignerons Indépendants • Paris Porte de Versailles 2026",
+        heroTitle: "Optimiseur de Visite & Parcours Cocktails",
+        heroSubtitle: "Planifiez une visite fluide et sans allers-retours parmi les 654 exposants vérifiés à Paris Porte de Versailles 2026. Commencez par de grandes familles de bouteilles, affinez les styles ou les ingrédients mixologie, puis parcourez les allées dans l’ordre.",
+        focusConciergeBtn: "Optimiser votre visite",
+        statTotalLabel: "Exposants au catalogue",
+        statShortlistLabel: "Étapes du parcours",
+        statCocktailLabel: "Spiritueux & bases cocktails",
+        conciergeTitle: "Étapes 1 & 2 : Choisissez vos envies, puis affinez",
+        conciergeSub: "Sélectionnez d’abord vos grandes familles — les options d’affinage apparaissent automatiquement pour chaque catégorie choisie.",
+        labelCraving: "1. Quelle famille de bouteilles vous attire ?",
+        labelBudget: "2. Temps disponible / nombre d’étapes",
+        labelVibe: "3. Cap de la visite",
+        labelRefineSection: "2. Affinez votre sélection",
+        refineHint: "Facultatif : ciblez un profil ou un ingrédient cocktail au sein de vos catégories actives.",
+        refineGroupSuffix: "Affinage",
+        modeShortlistBtn: "Parcours par allée",
+        modeAllBtn: "Tous les stands correspondants",
+        clearCravingsBtn: "Effacer envies & affinages",
+        routeBannerDesc: "Ordonné par allée et numéro de stand afin de limiter les allers-retours dans le salon.",
+        allBannerDesc: "Tous les exposants correspondant à vos filtres, votre recherche, vos envies et vos affinages.",
+        routeAislePrefix: "Séquence d’allées : ",
+        allAislePrefix: "Allées concernées : ",
+        searchPlaceholder: "Rechercher un domaine, stand (ex. K 23, A 35), appellation, cognac, armagnac, cassis...",
+        clearSearchTitle: "Effacer la recherche",
+        allRegions: "Toutes les régions",
+        allAisles: "Toutes les allées",
+        aisleOptionPrefix: "Allée ",
+        sortRoute: "Tri : Ordre du parcours",
+        sortStand: "Tri : Stand / Allée",
+        sortNameAsc: "Tri : Nom (A–Z)",
+        sortNameDesc: "Tri : Nom (Z–A)",
+        sortRegion: "Tri : Région",
+        quickFiltersLabel: "Filtres rapides :",
+        filterNew: "1er Salon (Nouveau)",
+        filterBio: "Vin Biologique",
+        filterHve: "HVE Niveau 3",
+        filterCocktail: "Ingrédients & bases cocktails",
+        resetFiltersBtn: "Tout réinitialiser",
+        cocktailBannerTitle: "Filtre ingrédients & bases cocktails",
+        cocktailBannerSub: "Ciblez les stands proposant spiritueux français, liqueurs, crèmes, vins doux/mutés et bulles pour vos cocktails :",
+        viewGrid: "Cartes",
+        viewTable: "Tableau",
+        emptyTitle: "Aucun exposant ne correspond à ces critères",
+        emptyDesc: "Essayez d’effacer votre recherche, d’ajuster vos envies ou affinages, ou de réinitialiser les filtres actifs.",
+        tip1Title: "Avancez allée par allée",
+        tip1Desc: "Votre parcours classe les stands par lettre d’allée et numéro afin d’enchaîner les voisins en un seul passage.",
+        tip2Title: "Ménagez votre palais et votre sac",
+        tip2Desc: "Utilisez le budget temps pour limiter le nombre d’étapes avant la fatigue gustative, et marquez les stands Visités ou Enregistrés.",
+        tip3Title: "Bar maison & idées cadeaux",
+        tip3Desc: "Combinez spiritueux, liqueurs, crèmes, Pineau, Floc, Macvin, Ratafia et bases effervescentes pour composer votre sélection.",
+        stopPrefix: "Étape n°",
+        aisleLabel: "Allée",
+        standLabel: "Stand",
+        defaultMatchReason: "Sélectionné pour un parcours équilibré dans les allées",
+        savedReason: "Enregistré dans votre sélection",
+        vibeMixologyReason: "Mixologie / cadeaux",
+        vibeBioReason: "Certifié BIO",
+        vibeNewReason: "Nouveauté 1er Salon",
+        visitedBtn: "✓ Visité",
+        markVisitedBtn: "Marquer visité",
+        savedBtn: "★ Enregistré",
+        saveBtn: "+ Enregistrer",
+        detailsLink: "Détails & notes →",
+        tableStop: "Étape",
+        tableStand: "Stand",
+        tableProducer: "Producteur",
+        tableRegion: "Région",
+        tableAppellations: "Appellations & spiritueux",
+        tableHighlights: "Repères",
+        tableActions: "Actions",
+        tableVisitedShort: "✓ Visité",
+        tableVisitShort: "Visité",
+        tableDetailsShort: "Détails",
+        closeModalLabel: "Fermer la fenêtre",
+        modalNoteLabel: "Note de dégustation ou idée cocktail",
+        modalNotePlaceholder: "Ajoutez une note de dégustation, un nombre de bouteilles ou une idée cocktail...",
+        modalMatchedCategories: "Catégories correspondantes",
+        modalAppellations: "Appellations & spiritueux",
+        modalCocktailCategories: "Familles cocktails",
+        modalWineOnly: "Focus vins tranquilles ou effervescents",
+        modalStatus: "Statut",
+        statusVisited: "Visité",
+        statusNotVisited: "Non visité",
+        statusSaved: "Enregistré dans la sélection",
+        statusUnsaved: "Non enregistré",
+        badgeNew: "1er Salon",
+        badgeNewLong: "1er Salon (Nouveau)",
+        badgeBioLong: "Vin Biologique (BIO)",
+        badgeHveLong: "HVE Niveau 3",
+        badgeRose: "Rosé / Clairet",
+        categories: {
+          red: "Rouges",
+          white: "Blancs",
+          rose: "Rosés & Clairets",
+          sparkling: "Champagnes & Bulles",
+          sweet: "Doux & Mutés",
+          spirits: "Spiritueux, Liqueurs & Bases"
+        },
+        cocktailTags: {
+          "Cognac & Pineau": "Cognac & Pineau",
+          "Armagnac & Floc": "Armagnac & Floc",
+          "Calvados & Pommeau": "Calvados & Pommeau",
+          "Ratafia & Macvin": "Ratafia & Macvin",
+          "Liqueurs & Crèmes": "Liqueurs & Crèmes",
+          "Eaux-de-Vie, Marc & Fine": "Eaux-de-Vie, Marc & Fine",
+          "Cartagène & VDN": "Cartagène & VDN",
+          "Bubbles & Spritz Bases": "Bulles & Bases Spritz"
+        },
+        budgets: {
+          "6": "~1 h (6 étapes)",
+          "8": "~1 h 30 (8 étapes)",
+          "14": "~2 h 30 (14 étapes)",
+          "20": "Demi-journée+ (20 étapes)"
+        },
+        vibes: {
+          mixology: "Bar à cocktails / Cadeaux",
+          bio: "Focus Bio",
+          new: "Nouveautés 1er Salon"
+        },
+        refinements: {
+          red_structured: "Structurés & de garde",
+          red_fruity: "Souples & fruités",
+          red_south_rhone: "Rhône, Languedoc & Sud",
+          red_loire_burgundy: "Loire, Bourgogne & Beaujolais",
+          white_crisp: "Vifs, minéraux & secs",
+          white_aromatic: "Aromatiques & amples",
+          white_alsace_loire: "Blancs d’Alsace & de Loire",
+          white_burgundy_jura: "Blancs de Bourgogne, Jura & Savoie",
+          rose_dry_provence: "Rosés secs & Provence / Var",
+          rose_clairet_bordeaux: "Clairets & Bordeaux / Sud-Ouest",
+          rose_loire_other: "Rosés de Loire & autres régions",
+          spark_champagne: "Champagne",
+          spark_cremant: "Crémant",
+          spark_ancestrale_mousseux: "Méthode ancestrale, pétillant & mousseux",
+          sweet_botrytis_late: "Liquoreux & vendanges tardives (Sauternes, Layon, VT)",
+          sweet_fortified_vdn: "VDN, Pineau, Floc, Macvin & Ratafia"
+        },
+        formatTimeBadge: (mins, budget) => `~${mins} min · Jusqu’à ${budget} stands`,
+        formatRouteTitle: (count, total) => `Parcours par allée (${count} stand${count > 1 ? "s" : ""} sur ${total} correspondant${total > 1 ? "s" : ""})`,
+        formatAllTitle: (count) => `Tous les stands correspondants (${count} exposant${count > 1 ? "s" : ""})`,
+        formatProgress: (visited, total) => `${visited} étape${visited > 1 ? "s" : ""} visitée${visited > 1 ? "s" : ""} sur ${total}`,
+        formatResultsCount: (shown, total) => `Affichage de <strong>${shown}</strong> exposant${shown > 1 ? "s" : ""} sur <strong>${total}</strong> correspondant${total > 1 ? "s" : ""}`
+      },
+      en: {
+        pageTitle: "Salon des Vignerons Indépendants 2026 — Salon Visit & Cocktail Route Optimizer",
+        heroEyebrow: "Salon des Vignerons Indépendants • Paris Porte de Versailles 2026",
+        heroTitle: "Salon Visit & Cocktail Route Optimizer",
+        heroSubtitle: "Plan a smooth, zero-backtrack visit across all 654 verified exhibitors at Paris Porte de Versailles 2026. Start with broad bottle categories, fine-tune styles or mixology ingredients, and sequence your aisle route without backtracking.",
+        focusConciergeBtn: "Optimize Your Visit",
+        statTotalLabel: "Exhibitors in Directory",
+        statShortlistLabel: "Planned Route Stops",
+        statCocktailLabel: "Cocktail Spirits & Bases",
+        conciergeTitle: "Stage 1 & 2: Pick broad categories, then fine-tune",
+        conciergeSub: "Choose what you’re in the mood for first—contextual fine-tuning options appear automatically for the categories you select.",
+        labelCraving: "1. What are you in the mood for?",
+        labelBudget: "2. How much time / how many stops?",
+        labelVibe: "3. Visit focus",
+        labelRefineSection: "2. Fine-tune your selection",
+        refineHint: "Optional: narrow styles or mixology ingredients within your active categories.",
+        refineGroupSuffix: "refinements",
+        modeShortlistBtn: "Planned Aisle Route",
+        modeAllBtn: "All Matching Booths",
+        clearCravingsBtn: "Clear Mood & Fine-Tuning",
+        routeBannerDesc: "Sequenced by aisle to minimize backtracking across the salon floor.",
+        allBannerDesc: "Showing every exhibitor matching your current filters, search, and category/fine-tuning selections.",
+        routeAislePrefix: "Aisle sequence: ",
+        allAislePrefix: "Aisles covered: ",
+        searchPlaceholder: "Search producer, stand (e.g. K 23, A 35), appellation, cognac, armagnac, cassis...",
+        clearSearchTitle: "Clear search",
+        allRegions: "All Regions",
+        allAisles: "All Aisles",
+        aisleOptionPrefix: "Aisle ",
+        sortRoute: "Sort: Aisle Route Order",
+        sortStand: "Sort: Stand / Aisle",
+        sortNameAsc: "Sort: Name (A–Z)",
+        sortNameDesc: "Sort: Name (Z–A)",
+        sortRegion: "Sort: Region",
+        quickFiltersLabel: "Quick Filters:",
+        filterNew: "1er Salon (New)",
+        filterBio: "Vin Biologique",
+        filterHve: "HVE Level 3",
+        filterCocktail: "Cocktail Ingredients & Bases",
+        resetFiltersBtn: "Reset All",
+        cocktailBannerTitle: "Cocktail & Mixology Ingredient Filter",
+        cocktailBannerSub: "Filter stands offering French spirits, liqueurs, crèmes, aromatized/fortified wines, and sparkling cocktail bases:",
+        viewGrid: "Cards",
+        viewTable: "Table",
+        emptyTitle: "No matching exhibitors found",
+        emptyDesc: "Try clearing your search, adjusting your cravings or fine-tuning pills, or resetting active filters.",
+        tip1Title: "Walk Aisle-by-Aisle",
+        tip1Desc: "Your planned route orders booths sequentially by aisle letter and stand number so you cover neighboring stands in one pass.",
+        tip2Title: "Pace Your Palate & Cart",
+        tip2Desc: "Use the time-budget pills to cap stops before palate fatigue sets in, and mark booths Visited or Saved as you go.",
+        tip3Title: "Cocktail Bar & Gifting",
+        tip3Desc: "Combine spirits, liqueurs, crèmes, Pineau/Floc/Macvin/Ratafia, and spritz bases to build a custom cocktail haul.",
+        stopPrefix: "Stop #",
+        aisleLabel: "Aisle",
+        standLabel: "Stand",
+        defaultMatchReason: "Curated for a balanced salon floor pass",
+        savedReason: "Saved in your shortlist",
+        vibeMixologyReason: "Mixology / gifting",
+        vibeBioReason: "Certified BIO",
+        vibeNewReason: "1er Salon newcomer",
+        visitedBtn: "✓ Visited",
+        markVisitedBtn: "Mark Visited",
+        savedBtn: "★ Saved",
+        saveBtn: "+ Save",
+        detailsLink: "Details & Notes →",
+        tableStop: "Stop",
+        tableStand: "Stand",
+        tableProducer: "Producer",
+        tableRegion: "Region",
+        tableAppellations: "Appellations & Spirits",
+        tableHighlights: "Highlights",
+        tableActions: "Actions",
+        tableVisitedShort: "✓ Visited",
+        tableVisitShort: "Visited",
+        tableDetailsShort: "Details",
+        closeModalLabel: "Close modal",
+        modalNoteLabel: "Personal Visit / Cocktail Note",
+        modalNotePlaceholder: "Add a tasting note, bottle count, or cocktail pairing idea...",
+        modalMatchedCategories: "Matched Categories",
+        modalAppellations: "Appellations & Spirits",
+        modalCocktailCategories: "Cocktail Categories",
+        modalWineOnly: "Still / Sparkling Wine Focus",
+        modalStatus: "Status",
+        statusVisited: "Visited",
+        statusNotVisited: "Not yet visited",
+        statusSaved: "Saved to Shortlist",
+        statusUnsaved: "Unsaved",
+        badgeNew: "1er Salon",
+        badgeNewLong: "1er Salon (New)",
+        badgeBioLong: "Vin Biologique (BIO)",
+        badgeHveLong: "HVE Level 3",
+        badgeRose: "Rosé / Clairet",
+        categories: {
+          red: "Reds",
+          white: "Whites",
+          rose: "Rosé & Clairet",
+          sparkling: "Champagne & Bubbles",
+          sweet: "Sweet & Fortified",
+          spirits: "Spirits, Liqueurs & Bases"
+        },
+        cocktailTags: {
+          "Cognac & Pineau": "Cognac & Pineau",
+          "Armagnac & Floc": "Armagnac & Floc",
+          "Calvados & Pommeau": "Calvados & Pommeau",
+          "Ratafia & Macvin": "Ratafia & Macvin",
+          "Liqueurs & Crèmes": "Liqueurs & Crèmes",
+          "Eaux-de-Vie, Marc & Fine": "Eaux-de-Vie, Marc & Fine",
+          "Cartagène & VDN": "Cartagène & VDN",
+          "Bubbles & Spritz Bases": "Bubbles & Spritz Bases"
+        },
+        budgets: {
+          "6": "~1 hr (6 stops)",
+          "8": "~1.5 hrs (8 stops)",
+          "14": "~2.5 hrs (14 stops)",
+          "20": "Half-Day+ (20 stops)"
+        },
+        vibes: {
+          mixology: "Home Cocktail Bar / Gifting",
+          bio: "Organic (BIO) Focus",
+          new: "1er Salon Discoveries"
+        },
+        refinements: {
+          red_structured: "Structured & Cellar-Worthy",
+          red_fruity: "Supple & Fruit-Forward",
+          red_south_rhone: "Rhône, Languedoc & South",
+          red_loire_burgundy: "Loire, Burgundy & Beaujolais",
+          white_crisp: "Crisp, Mineral & Dry",
+          white_aromatic: "Aromatic & Textured",
+          white_alsace_loire: "Alsace & Loire Whites",
+          white_burgundy_jura: "Burgundy & Jura/Savoie Whites",
+          rose_dry_provence: "Dry Rosé & Provence/Var",
+          rose_clairet_bordeaux: "Clairet & Bordeaux/Southwest",
+          rose_loire_other: "Loire & Regional Rosés",
+          spark_champagne: "Champagne",
+          spark_cremant: "Crémant",
+          spark_ancestrale_mousseux: "Méthode Ancestrale, Pétillant & Mousseux",
+          sweet_botrytis_late: "Botrytis & Late Harvest (Sauternes, Layon, VT)",
+          sweet_fortified_vdn: "VDN, Pineau, Floc, Macvin & Ratafia"
+        },
+        formatTimeBadge: (mins, budget) => `~${mins} min · Up to ${budget} booths`,
+        formatRouteTitle: (count, total) => `Planned Aisle Route (${count} of ${total} matching booths)`,
+        formatAllTitle: (count) => `All Matching Booths (${count} exhibitors)`,
+        formatProgress: (visited, total) => `${visited} of ${total} stops visited`,
+        formatResultsCount: (shown, total) => `Showing <strong>${shown}</strong> of <strong>${total}</strong> matching exhibitors`
+      }
     };
 
     const REFINE_OPTIONS = {
       red: [
-        { id: "red_structured", label: "Structured & Cellar-Worthy" },
-        { id: "red_fruity", label: "Supple & Fruit-Forward" },
-        { id: "red_south_rhone", label: "Rhône, Languedoc & South" },
-        { id: "red_loire_burgundy", label: "Loire, Burgundy & Beaujolais" }
+        { id: "red_structured" },
+        { id: "red_fruity" },
+        { id: "red_south_rhone" },
+        { id: "red_loire_burgundy" }
       ],
       white: [
-        { id: "white_crisp", label: "Crisp, Mineral & Dry" },
-        { id: "white_aromatic", label: "Aromatic & Textured" },
-        { id: "white_alsace_loire", label: "Alsace & Loire Whites" },
-        { id: "white_burgundy_jura", label: "Burgundy & Jura/Savoie Whites" }
+        { id: "white_crisp" },
+        { id: "white_aromatic" },
+        { id: "white_alsace_loire" },
+        { id: "white_burgundy_jura" }
       ],
       rose: [
-        { id: "rose_dry_provence", label: "Dry Rosé & Provence/Var" },
-        { id: "rose_clairet_bordeaux", label: "Clairet & Bordeaux/Southwest" },
-        { id: "rose_loire_other", label: "Loire & Regional Rosés" }
+        { id: "rose_dry_provence" },
+        { id: "rose_clairet_bordeaux" },
+        { id: "rose_loire_other" }
       ],
       sparkling: [
-        { id: "spark_champagne", label: "Champagne" },
-        { id: "spark_cremant", label: "Crémant" },
-        { id: "spark_ancestrale_mousseux", label: "Méthode Ancestrale, Pétillant & Mousseux" }
+        { id: "spark_champagne" },
+        { id: "spark_cremant" },
+        { id: "spark_ancestrale_mousseux" }
       ],
       sweet: [
-        { id: "sweet_botrytis_late", label: "Botrytis & Late Harvest (Sauternes, Layon, VT)" },
-        { id: "sweet_fortified_vdn", label: "VDN, Pineau, Floc, Macvin & Ratafia" }
+        { id: "sweet_botrytis_late" },
+        { id: "sweet_fortified_vdn" }
       ],
-      spirits: COCKTAIL_CATEGORIES.map(cat => ({ id: "spirits_tag:" + cat, label: cat, isCocktailTag: true, tag: cat }))
+      spirits: COCKTAIL_CATEGORIES.map(cat => ({ id: "spirits_tag:" + cat, isCocktailTag: true, tag: cat }))
     };
 
-    const STORAGE_KEY = "salon_vignerons_2026_state_v2";
+    const STORAGE_KEY = "salon_vignerons_2026_state_v3";
 
     function loadSavedState() {
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
-        if (!raw) return { visited: [], saved: [], notes: {} };
+        if (!raw) return { lang: "fr", visited: [], saved: [], notes: {} };
         const parsed = JSON.parse(raw);
         return {
+          lang: parsed.lang === "en" ? "en" : "fr",
           visited: Array.isArray(parsed.visited) ? parsed.visited : [],
           saved: Array.isArray(parsed.saved) ? parsed.saved : [],
           notes: parsed.notes && typeof parsed.notes === "object" ? parsed.notes : {}
         };
       } catch {
-        return { visited: [], saved: [], notes: {} };
+        return { lang: "fr", visited: [], saved: [], notes: {} };
       }
     }
 
     const persisted = loadSavedState();
 
     const state = {
+      lang: persisted.lang || "fr",
       search: "",
       region: "",
       aisle: "",
@@ -1055,9 +1369,27 @@
       activeModalId: null
     };
 
+    function t() {
+      return I18N[state.lang] || I18N.fr;
+    }
+
+    function getCategoryLabel(cat) {
+      return (t().categories && t().categories[cat]) || cat;
+    }
+
+    function getCocktailTagLabel(tag) {
+      return (t().cocktailTags && t().cocktailTags[tag]) || tag;
+    }
+
+    function getRefinementLabel(opt) {
+      if (opt.isCocktailTag) return getCocktailTagLabel(opt.tag);
+      return (t().refinements && t().refinements[opt.id]) || opt.id;
+    }
+
     function persistState() {
       try {
         localStorage.setItem(STORAGE_KEY, JSON.stringify({
+          lang: state.lang,
           visited: Array.from(state.visited),
           saved: Array.from(state.saved),
           notes: state.notes
@@ -1066,15 +1398,14 @@
     }
 
     function compareStand(a, b) {
-      const aisleCmp = (a.aisle || "").localeCompare(b.aisle || "", "fr");
+      const aisleCmp = (a.aisle || "").localeCompare(b.aisle || "", state.lang);
       if (aisleCmp !== 0) return aisleCmp;
       const numA = parseInt(a.standNum, 10);
       const numB = parseInt(b.standNum, 10);
       if (!Number.isNaN(numA) && !Number.isNaN(numB) && numA !== numB) return numA - numB;
-      return (a.stand || "").localeCompare(b.stand || "", "fr");
+      return (a.stand || "").localeCompare(b.stand || "", state.lang);
     }
 
-    // Fixed appellation & style matching across all 654 exhibitors
     function getExhibitorCategories(ex) {
       const apps = Array.isArray(ex.appellations) ? ex.appellations : [];
       const appsJoined = apps.join(" ").toLowerCase();
@@ -1175,15 +1506,10 @@
       return Array.from(cats);
     }
 
-    function matchesCraving(ex, craving) {
-      return getExhibitorCategories(ex).includes(craving);
-    }
-
-    // Stage 2 fine-tuning matcher: returns true if exhibitor satisfies active refinements for a given category
     function matchesRefinementForCategory(ex, category) {
       const opts = REFINE_OPTIONS[category] || [];
       const activeForCat = opts.filter(o => state.refinements.has(o.id));
-      if (activeForCat.length === 0) return true; // No sub-refinement chosen for this category
+      if (activeForCat.length === 0) return true;
 
       const appsJoined = (ex.appellations || []).join(" ").toLowerCase();
       const cTags = ex.cocktailTags || [];
@@ -1272,12 +1598,13 @@
         const pillsHtml = opts.map(opt => {
           const isActive = state.refinements.has(opt.id);
           const extraClass = opt.isCocktailTag ? "cocktail-sub" : "";
-          return `<button type="button" class="refine-pill ${extraClass} ${isActive ? "active" : ""}" data-refine-id="${escapeHtml(opt.id)}" data-category="${escapeHtml(cat)}">${escapeHtml(opt.label)}</button>`;
+          const label = getRefinementLabel(opt);
+          return `<button type="button" class="refine-pill ${extraClass} ${isActive ? "active" : ""}" data-refine-id="${escapeHtml(opt.id)}" data-category="${escapeHtml(cat)}">${escapeHtml(label)}</button>`;
         }).join("");
 
         return `
           <div>
-            <span class="refine-block-label">${escapeHtml(CATEGORY_LABELS[cat] || cat)} refinements</span>
+            <span class="refine-block-label">${escapeHtml(getCategoryLabel(cat))} — ${escapeHtml(t().refineGroupSuffix)}</span>
             <div class="pill-group">${pillsHtml}</div>
           </div>
         `;
@@ -1291,7 +1618,6 @@
           } else {
             state.refinements.add(id);
           }
-          // Keep cocktail filter & subchip synced when spirits tag refinement is toggled
           const activeSpiritsTags = Array.from(state.refinements)
             .filter(r => r.startsWith("spirits_tag:"))
             .map(r => r.replace("spirits_tag:", ""));
@@ -1308,41 +1634,50 @@
       });
     }
 
+    function matchesSingleRefinement(ex, opt) {
+      const prev = new Set(state.refinements);
+      state.refinements = new Set([opt.id]);
+      const ok = matchesRefinementForCategory(ex, opt.id.startsWith("spirits_tag:") ? "spirits" : opt.id.split("_")[0]);
+      state.refinements = prev;
+      return ok;
+    }
+
     function scoreExhibitor(ex) {
       let score = 0;
       const reasons = [];
       const cTags = ex.cocktailTags || [];
       const exCats = getExhibitorCategories(ex);
+      const loc = t();
 
       if (state.saved.has(ex.id)) {
         score += 35;
-        reasons.push("Saved in your shortlist");
+        reasons.push(loc.savedReason);
       }
 
       if (state.vibe === "mixology" && cTags.length > 0) {
         score += 30;
-        reasons.push("Mixology / gifting (" + cTags[0] + ")");
+        reasons.push(`${loc.vibeMixologyReason} (${getCocktailTagLabel(cTags[0])})`);
       }
       if (state.vibe === "bio" && ex.bio) {
         score += 22;
-        reasons.push("Certified BIO");
+        reasons.push(loc.vibeBioReason);
       }
       if (state.vibe === "new" && ex.isNew) {
         score += 24;
-        reasons.push("1er Salon newcomer");
+        reasons.push(loc.vibeNewReason);
       }
 
       for (const c of state.cravings) {
         if (exCats.includes(c)) {
           score += 20;
-          const catLabel = CATEGORY_LABELS[c] || c;
+          const catLabel = getCategoryLabel(c);
           const matchedRefs = (REFINE_OPTIONS[c] || [])
             .filter(opt => state.refinements.has(opt.id) && matchesSingleRefinement(ex, opt))
-            .map(opt => opt.label);
+            .map(opt => getRefinementLabel(opt));
           if (matchedRefs.length > 0) {
-            reasons.push(`${catLabel}: ${matchedRefs.join(", ")}`);
+            reasons.push(`${catLabel} : ${matchedRefs.join(", ")}`);
           } else if (c === "spirits" && cTags.length > 0) {
-            reasons.push(`${catLabel} (${cTags.join(", ")})`);
+            reasons.push(`${catLabel} (${cTags.map(tag => getCocktailTagLabel(tag)).join(", ")})`);
           } else {
             reasons.push(catLabel);
           }
@@ -1356,40 +1691,39 @@
       return { score, reasons: Array.from(new Set(reasons)) };
     }
 
-    function matchesSingleRefinement(ex, opt) {
-      const prev = new Set(state.refinements);
-      state.refinements = new Set([opt.id]);
-      const ok = matchesRefinementForCategory(ex, opt.id.startsWith("spirits_tag:") ? "spirits" : opt.id.split("_")[0]);
-      state.refinements = prev;
-      return ok;
-    }
-
     function populateDropdowns() {
-      const regions = Array.from(new Set(INITIAL_EXHIBITORS.map(e => e.region).filter(Boolean))).sort((a, b) => a.localeCompare(b, "fr"));
+      const regions = Array.from(new Set(INITIAL_EXHIBITORS.map(e => e.region).filter(Boolean))).sort((a, b) => a.localeCompare(b, state.lang));
       const regionSelect = document.getElementById("regionSelect");
+      const currentRegion = state.region;
+      regionSelect.innerHTML = `<option value="">${escapeHtml(t().allRegions)}</option>`;
       regions.forEach(r => {
         const opt = document.createElement("option");
         opt.value = r;
         opt.textContent = r;
+        if (r === currentRegion) opt.selected = true;
         regionSelect.appendChild(opt);
       });
 
-      const aisles = Array.from(new Set(INITIAL_EXHIBITORS.map(e => e.aisle).filter(Boolean))).sort((a, b) => a.localeCompare(b, "fr"));
+      const aisles = Array.from(new Set(INITIAL_EXHIBITORS.map(e => e.aisle).filter(Boolean))).sort((a, b) => a.localeCompare(b, state.lang));
       const aisleSelect = document.getElementById("aisleSelect");
+      const currentAisle = state.aisle;
+      aisleSelect.innerHTML = `<option value="">${escapeHtml(t().allAisles)}</option>`;
       aisles.forEach(a => {
         const opt = document.createElement("option");
         opt.value = a;
-        opt.textContent = "Aisle " + a;
+        opt.textContent = t().aisleOptionPrefix + a;
+        if (a === currentAisle) opt.selected = true;
         aisleSelect.appendChild(opt);
       });
 
       const subchipsContainer = document.getElementById("cocktailSubchips");
+      subchipsContainer.innerHTML = "";
       COCKTAIL_CATEGORIES.forEach(cat => {
         const btn = document.createElement("button");
         btn.type = "button";
         btn.className = "subchip";
         btn.dataset.tag = cat;
-        btn.textContent = cat;
+        btn.textContent = getCocktailTagLabel(cat);
         btn.addEventListener("click", () => {
           state.cocktailTag = state.cocktailTag === cat ? "" : cat;
           if (state.cocktailTag) {
@@ -1408,6 +1742,102 @@
         });
         subchipsContainer.appendChild(btn);
       });
+      syncFilterChipUI();
+    }
+
+    function applyLanguageUI() {
+      const loc = t();
+      document.documentElement.lang = state.lang;
+      document.title = loc.pageTitle;
+
+      document.getElementById("langFrBtn").classList.toggle("active", state.lang === "fr");
+      document.getElementById("langEnBtn").classList.toggle("active", state.lang === "en");
+
+      document.getElementById("heroEyebrow").textContent = loc.heroEyebrow;
+      document.getElementById("heroTitle").textContent = loc.heroTitle;
+      document.getElementById("heroSubtitle").textContent = loc.heroSubtitle;
+      document.getElementById("focusConciergeBtn").textContent = loc.focusConciergeBtn;
+
+      document.getElementById("statTotalLabel").textContent = loc.statTotalLabel;
+      document.getElementById("statShortlistLabel").textContent = loc.statShortlistLabel;
+      document.getElementById("statCocktailLabel").textContent = loc.statCocktailLabel;
+
+      document.getElementById("conciergeTitle").textContent = loc.conciergeTitle;
+      document.getElementById("conciergeSub").textContent = loc.conciergeSub;
+      document.getElementById("labelCraving").textContent = loc.labelCraving;
+      document.getElementById("labelBudget").textContent = loc.labelBudget;
+      document.getElementById("labelVibe").textContent = loc.labelVibe;
+      document.getElementById("refineTitle").textContent = loc.labelRefineSection;
+      document.getElementById("refineHint").textContent = loc.refineHint;
+
+      document.querySelectorAll("#cravingPills .option-pill").forEach(btn => {
+        const key = btn.dataset.craving;
+        if (key && loc.categories[key]) btn.textContent = loc.categories[key];
+      });
+
+      document.querySelectorAll("#timePills .option-pill").forEach(btn => {
+        const key = btn.dataset.budget;
+        if (key && loc.budgets[key]) btn.textContent = loc.budgets[key];
+      });
+
+      document.querySelectorAll("#vibePills .option-pill").forEach(btn => {
+        const key = btn.dataset.vibe;
+        if (key && loc.vibes[key]) btn.textContent = loc.vibes[key];
+      });
+
+      document.getElementById("modeShortlistBtn").textContent = loc.modeShortlistBtn;
+      document.getElementById("modeAllBtn").textContent = loc.modeAllBtn;
+      document.getElementById("clearCravingsBtn").textContent = loc.clearCravingsBtn;
+
+      document.getElementById("searchInput").placeholder = loc.searchPlaceholder;
+      document.getElementById("clearSearchBtn").title = loc.clearSearchTitle;
+
+      const sortSelect = document.getElementById("sortSelect");
+      sortSelect.options[0].textContent = loc.sortRoute;
+      sortSelect.options[1].textContent = loc.sortStand;
+      sortSelect.options[2].textContent = loc.sortNameAsc;
+      sortSelect.options[3].textContent = loc.sortNameDesc;
+      sortSelect.options[4].textContent = loc.sortRegion;
+
+      document.getElementById("quickFiltersLabel").textContent = loc.quickFiltersLabel;
+      const chipMap = {
+        new: loc.filterNew,
+        bio: loc.filterBio,
+        hve: loc.filterHve,
+        cocktail: loc.filterCocktail
+      };
+      document.querySelectorAll(".filter-chip[data-filter]").forEach(btn => {
+        const fKey = btn.dataset.filter;
+        if (chipMap[fKey]) btn.textContent = chipMap[fKey];
+      });
+      document.getElementById("resetFiltersBtn").textContent = loc.resetFiltersBtn;
+
+      document.getElementById("cocktailBannerTitle").textContent = loc.cocktailBannerTitle;
+      document.getElementById("cocktailBannerSub").textContent = loc.cocktailBannerSub;
+
+      document.getElementById("gridViewBtn").textContent = loc.viewGrid;
+      document.getElementById("tableViewBtn").textContent = loc.viewTable;
+
+      document.getElementById("emptyTitle").textContent = loc.emptyTitle;
+      document.getElementById("emptyDesc").textContent = loc.emptyDesc;
+
+      document.getElementById("tip1Title").textContent = loc.tip1Title;
+      document.getElementById("tip1Desc").textContent = loc.tip1Desc;
+      document.getElementById("tip2Title").textContent = loc.tip2Title;
+      document.getElementById("tip2Desc").textContent = loc.tip2Desc;
+      document.getElementById("tip3Title").textContent = loc.tip3Title;
+      document.getElementById("tip3Desc").textContent = loc.tip3Desc;
+
+      document.getElementById("closeModalBtn").setAttribute("aria-label", loc.closeModalLabel);
+      document.getElementById("modalNoteLabel").textContent = loc.modalNoteLabel;
+      document.getElementById("modalNoteInput").placeholder = loc.modalNotePlaceholder;
+
+      populateDropdowns();
+      renderRefinementPanel();
+      render();
+      if (state.activeModalId != null) {
+        openDetailModal(state.activeModalId);
+      }
     }
 
     function syncCravingPillUI() {
@@ -1446,7 +1876,6 @@
           const matchingCats = state.cravings.filter(c => exCats.includes(c));
           if (matchingCats.length === 0) return false;
 
-          // If refinements are active for any selected category, exhibitor must match at least one active refinement in its matching category
           const hasAnyRefinement = Array.from(state.refinements).length > 0;
           if (hasAnyRefinement) {
             const refinedMatch = matchingCats.some(c => matchesRefinementForCategory(ex, c));
@@ -1455,12 +1884,14 @@
         }
 
         if (q) {
+          const localizedTags = (ex.cocktailTags || []).map(tag => getCocktailTagLabel(tag));
           const hay = [
             ex.name,
             ex.stand,
             ex.region,
             ...(ex.appellations || []),
-            ...(ex.cocktailTags || [])
+            ...(ex.cocktailTags || []),
+            ...localizedTags
           ].join(" ").toLowerCase();
           if (!hay.includes(q)) return false;
         }
@@ -1482,10 +1913,10 @@
 
       const sorted = [...selected].sort((a, b) => {
         if (state.sort === "route" || state.sort === "stand") return compareStand(a, b);
-        if (state.sort === "name-asc") return a.name.localeCompare(b.name, "fr");
-        if (state.sort === "name-desc") return b.name.localeCompare(a.name, "fr");
+        if (state.sort === "name-asc") return a.name.localeCompare(b.name, state.lang);
+        if (state.sort === "name-desc") return b.name.localeCompare(a.name, state.lang);
         if (state.sort === "region") {
-          const rc = (a.region || "").localeCompare(b.region || "", "fr");
+          const rc = (a.region || "").localeCompare(b.region || "", state.lang);
           return rc !== 0 ? rc : compareStand(a, b);
         }
         return compareStand(a, b);
@@ -1495,33 +1926,35 @@
     }
 
     function renderStats(routeItems) {
+      const loc = t();
       document.getElementById("statTotal").textContent = INITIAL_EXHIBITORS.length;
       document.getElementById("statShortlist").textContent = state.mode === "route" ? routeItems.length : state.saved.size;
       document.getElementById("statCocktail").textContent = INITIAL_EXHIBITORS.filter(e => e.cocktailTags && e.cocktailTags.length > 0).length;
 
       const mins = Math.round(state.budget * 11);
-      document.getElementById("timeEstimateBadge").textContent = `~${mins} min · Up to ${state.budget} booths`;
+      document.getElementById("timeEstimateBadge").textContent = loc.formatTimeBadge(mins, state.budget);
     }
 
     function renderRouteBanner(totalMatched, items) {
+      const loc = t();
       const aisles = Array.from(new Set(items.map(i => i.aisle).filter(Boolean)));
       const spanEl = document.getElementById("routeAisleSpan");
       const titleEl = document.getElementById("routeBannerTitle");
       const descEl = document.getElementById("routeBannerDesc");
 
       if (state.mode === "route") {
-        titleEl.textContent = `Planned Aisle Route (${items.length} of ${totalMatched} matching booths)`;
-        descEl.textContent = "Sequenced by aisle letter and stand number so you walk neighboring booths in one smooth pass.";
-        spanEl.textContent = aisles.length ? "Aisle sequence: " + aisles.join(" → ") : "";
+        titleEl.textContent = loc.formatRouteTitle(items.length, totalMatched);
+        descEl.textContent = loc.routeBannerDesc;
+        spanEl.textContent = aisles.length ? loc.routeAislePrefix + aisles.join(" → ") : "";
       } else {
-        titleEl.textContent = `All Matching Booths (${items.length} exhibitors)`;
-        descEl.textContent = "Showing every exhibitor matching your current filters, search, and category/fine-tuning selections.";
-        spanEl.textContent = aisles.length ? "Aisles covered: " + aisles.join(", ") : "";
+        titleEl.textContent = loc.formatAllTitle(items.length);
+        descEl.textContent = loc.allBannerDesc;
+        spanEl.textContent = aisles.length ? loc.allAislePrefix + aisles.join(", ") : "";
       }
 
       const visitedInList = items.filter(i => state.visited.has(i.id)).length;
       const denom = items.length || 1;
-      document.getElementById("visitProgressText").textContent = `${visitedInList} of ${items.length} stops visited`;
+      document.getElementById("visitProgressText").textContent = loc.formatProgress(visitedInList, items.length);
       document.getElementById("visitProgressFill").style.width = `${Math.round((visitedInList / denom) * 100)}%`;
     }
 
@@ -1534,17 +1967,18 @@
     }
 
     function renderGrid(items) {
+      const loc = t();
       const container = document.getElementById("gridContainer");
       container.innerHTML = items.map((ex, idx) => {
         const isVisited = state.visited.has(ex.id);
         const isSaved = state.saved.has(ex.id);
         const badges = [];
-        if (ex.isNew) badges.push('<span class="badge badge-new">1er Salon</span>');
+        if (ex.isNew) badges.push(`<span class="badge badge-new">${escapeHtml(loc.badgeNew)}</span>`);
         if (ex.bio) badges.push('<span class="badge badge-bio">BIO</span>');
         if (ex.hve) badges.push('<span class="badge badge-hve">HVE 3</span>');
-        if (getExhibitorCategories(ex).includes("rose")) badges.push('<span class="badge badge-rose">Rosé / Clairet</span>');
+        if (getExhibitorCategories(ex).includes("rose")) badges.push(`<span class="badge badge-rose">${escapeHtml(loc.badgeRose)}</span>`);
         (ex.cocktailTags || []).forEach(tag => {
-          badges.push(`<span class="badge badge-cocktail">${escapeHtml(tag)}</span>`);
+          badges.push(`<span class="badge badge-cocktail">${escapeHtml(getCocktailTagLabel(tag))}</span>`);
         });
 
         const appsHtml = (ex.appellations || []).slice(0, 4).map(a =>
@@ -1553,16 +1987,16 @@
 
         const reasonText = ex._reasons && ex._reasons.length
           ? ex._reasons.join(" · ")
-          : "Curated for a balanced salon floor pass";
+          : loc.defaultMatchReason;
 
         return `
           <article class="card ${isVisited ? "is-visited" : ""} ${isSaved ? "is-saved" : ""}">
             <div>
               <div class="card-header">
                 <div>
-                  ${state.mode === "route" ? `<span class="stop-tag">Stop #${idx + 1}</span>` : ""}
+                  ${state.mode === "route" ? `<span class="stop-tag">${escapeHtml(loc.stopPrefix)}${idx + 1}</span>` : ""}
                   <h3 class="exhibitor-name">${escapeHtml(ex.name)}</h3>
-                  <div class="region-line">${escapeHtml(ex.region)} · Aisle ${escapeHtml(ex.aisle)}</div>
+                  <div class="region-line">${escapeHtml(ex.region)} · ${escapeHtml(loc.aisleLabel)} ${escapeHtml(ex.aisle)}</div>
                 </div>
                 <span class="stand-badge">${escapeHtml(ex.stand)}</span>
               </div>
@@ -1577,13 +2011,13 @@
             <div class="card-footer">
               <div class="footer-actions">
                 <button type="button" class="mini-action ${isVisited ? "active-visited" : ""}" data-action="visited" data-id="${ex.id}">
-                  ${isVisited ? "✓ Visited" : "Mark Visited"}
+                  ${isVisited ? escapeHtml(loc.visitedBtn) : escapeHtml(loc.markVisitedBtn)}
                 </button>
                 <button type="button" class="mini-action ${isSaved ? "active-saved" : ""}" data-action="saved" data-id="${ex.id}">
-                  ${isSaved ? "★ Saved" : "+ Save"}
+                  ${isSaved ? escapeHtml(loc.savedBtn) : escapeHtml(loc.saveBtn)}
                 </button>
               </div>
-              <button type="button" class="detail-link" data-action="detail" data-id="${ex.id}">Details &amp; Notes →</button>
+              <button type="button" class="detail-link" data-action="detail" data-id="${ex.id}">${escapeHtml(loc.detailsLink)}</button>
             </div>
           </article>
         `;
@@ -1591,14 +2025,15 @@
     }
 
     function renderTable(items) {
+      const loc = t();
       const container = document.getElementById("tableContainer");
       const rows = items.map((ex, idx) => {
         const tags = [
-          ex.isNew ? "1er Salon" : "",
+          ex.isNew ? loc.badgeNew : "",
           ex.bio ? "BIO" : "",
           ex.hve ? "HVE 3" : "",
-          getExhibitorCategories(ex).includes("rose") ? "Rosé / Clairet" : "",
-          ...(ex.cocktailTags || [])
+          getExhibitorCategories(ex).includes("rose") ? loc.badgeRose : "",
+          ...(ex.cocktailTags || []).map(tag => getCocktailTagLabel(tag))
         ].filter(Boolean).join(", ");
 
         return `
@@ -1611,9 +2046,9 @@
             <td>${escapeHtml(tags)}</td>
             <td>
               <button type="button" class="mini-action ${state.visited.has(ex.id) ? "active-visited" : ""}" data-action="visited" data-id="${ex.id}">
-                ${state.visited.has(ex.id) ? "✓ Visited" : "Visited"}
+                ${state.visited.has(ex.id) ? escapeHtml(loc.tableVisitedShort) : escapeHtml(loc.tableVisitShort)}
               </button>
-              <button type="button" class="detail-link" data-action="detail" data-id="${ex.id}">Details</button>
+              <button type="button" class="detail-link" data-action="detail" data-id="${ex.id}">${escapeHtml(loc.tableDetailsShort)}</button>
             </td>
           </tr>
         `;
@@ -1623,13 +2058,13 @@
         <table>
           <thead>
             <tr>
-              <th>Stop</th>
-              <th>Stand</th>
-              <th>Producer</th>
-              <th>Region</th>
-              <th>Appellations &amp; Spirits</th>
-              <th>Highlights</th>
-              <th>Actions</th>
+              <th>${escapeHtml(loc.tableStop)}</th>
+              <th>${escapeHtml(loc.tableStand)}</th>
+              <th>${escapeHtml(loc.tableProducer)}</th>
+              <th>${escapeHtml(loc.tableRegion)}</th>
+              <th>${escapeHtml(loc.tableAppellations)}</th>
+              <th>${escapeHtml(loc.tableHighlights)}</th>
+              <th>${escapeHtml(loc.tableActions)}</th>
             </tr>
           </thead>
           <tbody>${rows}</tbody>
@@ -1638,12 +2073,13 @@
     }
 
     function render() {
+      const loc = t();
       const { totalMatched, items } = getFilteredAndRouted();
       renderStats(items);
       renderRouteBanner(totalMatched, items);
 
       document.getElementById("resultsCount").innerHTML =
-        `Showing <strong>${items.length}</strong> of <strong>${totalMatched}</strong> matching exhibitors`;
+        loc.formatResultsCount(items.length, totalMatched);
 
       const emptyEl = document.getElementById("emptyState");
       const gridEl = document.getElementById("gridContainer");
@@ -1669,33 +2105,39 @@
     }
 
     function openDetailModal(id) {
+      const loc = t();
       const ex = INITIAL_EXHIBITORS.find(e => e.id === Number(id));
       if (!ex) return;
       state.activeModalId = ex.id;
 
-      document.getElementById("modalRegion").textContent = `${ex.region} · Stand ${ex.stand} (Aisle ${ex.aisle})`;
+      document.getElementById("modalRegion").textContent = `${ex.region} · ${loc.standLabel} ${ex.stand} (${loc.aisleLabel} ${ex.aisle})`;
       document.getElementById("modalTitle").textContent = ex.name;
 
       const badges = [];
-      if (ex.isNew) badges.push('<span class="badge badge-new">1er Salon (New)</span>');
-      if (ex.bio) badges.push('<span class="badge badge-bio">Vin Biologique (BIO)</span>');
-      if (ex.hve) badges.push('<span class="badge badge-hve">HVE Level 3</span>');
-      if (getExhibitorCategories(ex).includes("rose")) badges.push('<span class="badge badge-rose">Rosé / Clairet</span>');
-      (ex.cocktailTags || []).forEach(t => badges.push(`<span class="badge badge-cocktail">${escapeHtml(t)}</span>`));
+      if (ex.isNew) badges.push(`<span class="badge badge-new">${escapeHtml(loc.badgeNewLong)}</span>`);
+      if (ex.bio) badges.push(`<span class="badge badge-bio">${escapeHtml(loc.badgeBioLong)}</span>`);
+      if (ex.hve) badges.push(`<span class="badge badge-hve">${escapeHtml(loc.badgeHveLong)}</span>`);
+      if (getExhibitorCategories(ex).includes("rose")) badges.push(`<span class="badge badge-rose">${escapeHtml(loc.badgeRose)}</span>`);
+      (ex.cocktailTags || []).forEach(tag => badges.push(`<span class="badge badge-cocktail">${escapeHtml(getCocktailTagLabel(tag))}</span>`));
       document.getElementById("modalBadges").innerHTML = badges.join("");
 
-      const catSummary = getExhibitorCategories(ex).map(c => CATEGORY_LABELS[c] || c).join(", ");
+      const catSummary = getExhibitorCategories(ex).map(c => getCategoryLabel(c)).join(", ");
+      const cocktailSummary = (ex.cocktailTags || []).length
+        ? (ex.cocktailTags || []).map(tag => getCocktailTagLabel(tag)).join(", ")
+        : loc.modalWineOnly;
+      const visitStatus = state.visited.has(ex.id) ? loc.statusVisited : loc.statusNotVisited;
+      const saveStatus = state.saved.has(ex.id) ? loc.statusSaved : loc.statusUnsaved;
+
       document.getElementById("modalMeta").innerHTML = `
-        <div><strong>Matched Categories:</strong> ${escapeHtml(catSummary)}</div>
-        <div><strong>Appellations &amp; Spirits:</strong> ${escapeHtml((ex.appellations || []).join(", ") || "—")}</div>
-        <div><strong>Cocktail Categories:</strong> ${escapeHtml((ex.cocktailTags || []).join(", ") || "Still / Sparkling Wine Focus")}</div>
-        <div><strong>Status:</strong> ${state.visited.has(ex.id) ? "Visited" : "Not yet visited"} · ${state.saved.has(ex.id) ? "Saved to Shortlist" : "Unsaved"}</div>
+        <div><strong>${escapeHtml(loc.modalMatchedCategories)} :</strong> ${escapeHtml(catSummary)}</div>
+        <div><strong>${escapeHtml(loc.modalAppellations)} :</strong> ${escapeHtml((ex.appellations || []).join(", ") || "—")}</div>
+        <div><strong>${escapeHtml(loc.modalCocktailCategories)} :</strong> ${escapeHtml(cocktailSummary)}</div>
+        <div><strong>${escapeHtml(loc.modalStatus)} :</strong> ${escapeHtml(visitStatus)} · ${escapeHtml(saveStatus)}</div>
       `;
 
       const noteInput = document.getElementById("modalNoteInput");
       noteInput.value = state.notes[ex.id] || "";
       document.getElementById("detailModal").classList.add("open");
-      noteInput.focus();
     }
 
     function closeDetailModal() {
@@ -1704,6 +2146,22 @@
     }
 
     function attachEvents() {
+      document.getElementById("langFrBtn").addEventListener("click", () => {
+        if (state.lang !== "fr") {
+          state.lang = "fr";
+          persistState();
+          applyLanguageUI();
+        }
+      });
+
+      document.getElementById("langEnBtn").addEventListener("click", () => {
+        if (state.lang !== "en") {
+          state.lang = "en";
+          persistState();
+          applyLanguageUI();
+        }
+      });
+
       const searchInput = document.getElementById("searchInput");
       const clearBtn = document.getElementById("clearSearchBtn");
 
@@ -1751,7 +2209,6 @@
           if (state.cravings.includes(craving)) {
             state.cravings = state.cravings.filter(c => c !== craving);
             btn.classList.remove("active");
-            // Remove refinements belonging to removed category
             const catOpts = (REFINE_OPTIONS[craving] || []).map(o => o.id);
             catOpts.forEach(id => state.refinements.delete(id));
           } else {
@@ -1888,10 +2345,8 @@
       });
     }
 
-    populateDropdowns();
     attachEvents();
-    renderRefinementPanel();
-    render();
+    applyLanguageUI();
   </script>
 </body>
 </html>
