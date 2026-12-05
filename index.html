@@ -1,0 +1,2925 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <meta name="theme-color" content="#5C1A24" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>Carnet de Dégustation — Salon des Vins des Vignerons Indépendants 2026</title>
+
+  <!-- Google Fonts: Playfair Display, Cormorant Garamond, Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            ivory: '#FAF7F2',
+            ivoryDeep: '#F2ECE1',
+            linen: '#E6DDD0',
+            bordeaux: '#5C1A24',
+            bordeauxHover: '#75222F',
+            gold: '#B8863B',
+            goldSoft: '#F8F1E3',
+            charcoal: '#1E1A1B',
+            inkMuted: '#5D5456',
+          },
+          fontFamily: {
+            serif: ['"Playfair Display"', '"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['"Inter"', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          },
+          boxShadow: {
+            card: '0 4px 20px -2px rgba(30, 26, 27, 0.05), 0 1px 4px -1px rgba(92, 26, 36, 0.04)',
+            cardHover: '0 10px 28px -4px rgba(92, 26, 36, 0.12), 0 2px 6px -1px rgba(30, 26, 27, 0.06)',
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    * { -webkit-tap-highlight-color: transparent; }
+    html, body {
+      background-color: #FAF7F2;
+      color: #1E1A1B;
+      font-family: 'Inter', sans-serif;
+      scroll-behavior: smooth;
+      overflow-x: hidden;
+    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-step {
+      animation: fadeSlideUp 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    .glass-bar {
+      background: rgba(250, 247, 242, 0.94);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col selection:bg-bordeaux selection:text-white pb-20 sm:pb-8">
+
+  <!-- =========================================================================
+       GLOBAL EDITORIAL MASTHEAD
+  ========================================================================= -->
+  <header class="border-b border-linen bg-ivory pt-3.5 pb-3.5 px-4 sm:px-6">
+    <div class="max-w-5xl mx-auto flex flex-wrap items-center justify-between gap-2.5">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-bordeaux text-white flex items-center justify-center shadow-xs shrink-0">
+          <i data-lucide="wine" class="w-5 h-5 text-goldSoft"></i>
+        </div>
+        <div>
+          <span class="block font-mono text-[10px] uppercase tracking-[0.16em] text-gold font-bold">
+            Paris Porte de Versailles • Pavillon 7.2
+          </span>
+          <h1 class="font-serif text-xl sm:text-2xl font-bold text-charcoal leading-tight">
+            Carnet de Dégustation <span class="italic font-normal text-bordeaux">2026</span>
+          </h1>
+        </div>
+      </div>
+
+      <!-- Header Utility Actions -->
+      <div class="flex items-center gap-2">
+        <button
+          id="headerRetakeBtn"
+          type="button"
+          onclick="startQuiz(true)"
+          class="hidden inline-flex items-center gap-1.5 px-3 py-2.5 rounded-xl bg-white hover:bg-ivoryDeep border border-linen text-xs font-semibold text-charcoal transition cursor-pointer"
+        >
+          <i data-lucide="sliders-horizontal" class="w-3.5 h-3.5 text-bordeaux"></i>
+          <span>Retake Palate Quiz</span>
+        </button>
+
+        <button
+          id="headerExportBtn"
+          type="button"
+          onclick="openExportModal()"
+          class="hidden inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-bordeaux hover:bg-bordeauxHover text-white text-xs font-semibold shadow-xs transition cursor-pointer"
+        >
+          <i data-lucide="share" class="w-3.5 h-3.5 text-goldSoft"></i>
+          <span>Export</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- =========================================================================
+       VIEW 1: INTERACTIVE 4-STEP SOMMELIER ONBOARDING QUESTIONNAIRE
+  ========================================================================= -->
+  <section id="quizView" class="flex-1 max-w-3xl w-full mx-auto px-4 sm:px-6 py-5 sm:py-9">
+    <!-- Editorial Intro Banner -->
+    <div class="text-center mb-5 sm:mb-7">
+      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-goldSoft border border-gold/35 text-[11px] font-mono font-semibold text-charcoal mb-2.5">
+        <span>48e Salon des Vignerons Indépendants • Dec 10–13, 2026 • 654 Winemakers</span>
+      </div>
+      <h2 class="font-serif text-3xl sm:text-4xl font-bold text-charcoal tracking-tight leading-tight">
+        Curate Your Personal Tasting Route
+      </h2>
+      <p class="text-xs sm:text-sm text-inkMuted mt-2 max-w-xl mx-auto leading-relaxed">
+        Answer 4 quick questions about your palate and visit style. We’ll match you with verified independent winemakers across <strong class="text-charcoal">Allées C through Q</strong> in sequential walking order.
+      </p>
+    </div>
+
+    <!-- Questionnaire Card Container -->
+    <div class="bg-white border border-linen rounded-2xl shadow-card overflow-hidden">
+      <!-- Progress Header -->
+      <div class="px-4 sm:px-7 pt-4 pb-3.5 bg-ivoryDeep/65 border-b border-linen">
+        <div class="flex items-center justify-between text-xs font-mono mb-2">
+          <span id="quizStepCounter" class="font-bold text-bordeaux uppercase tracking-wider">Step 1 of 4</span>
+          <span id="quizStepPercent" class="text-inkMuted">25% Complete</span>
+        </div>
+        <div class="w-full h-1.5 bg-linen rounded-full overflow-hidden">
+          <div id="quizProgressBar" class="h-full bg-bordeaux transition-all duration-300" style="width: 25%"></div>
+        </div>
+      </div>
+
+      <!-- Dynamic Step Content Body -->
+      <div id="quizStepBody" class="p-4 sm:p-7 animate-step">
+        <!-- Injected dynamically by renderQuizStep() -->
+      </div>
+
+      <!-- Navigation Footer -->
+      <div class="px-4 sm:px-7 py-4 bg-ivory border-t border-linen flex items-center justify-between gap-3">
+        <button
+          id="quizBackBtn"
+          type="button"
+          onclick="prevQuizStep()"
+          class="inline-flex items-center gap-1.5 px-4 py-3 rounded-xl bg-white hover:bg-ivoryDeep border border-linen text-xs font-semibold text-charcoal transition cursor-pointer disabled:opacity-40 disabled:pointer-events-none"
+        >
+          <i data-lucide="arrow-left" class="w-4 h-4"></i>
+          <span>Back</span>
+        </button>
+
+        <button
+          id="quizNextBtn"
+          type="button"
+          onclick="nextQuizStep()"
+          class="inline-flex items-center gap-2 px-5 sm:px-6 py-3 rounded-xl bg-bordeaux hover:bg-bordeauxHover text-white text-xs sm:text-sm font-semibold shadow-sm transition cursor-pointer"
+        >
+          <span id="quizNextLabel">Next Question</span>
+          <i id="quizNextIcon" data-lucide="arrow-right" class="w-4 h-4 text-goldSoft"></i>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================================
+       VIEW 2: INTERACTIVE SALON COMPANION DASHBOARD (4 TABS)
+  ========================================================================= -->
+  <section id="dashboardView" class="hidden flex-1 flex-col">
+
+    <!-- STICKY TOP LIVE TALLY & NAVIGATION TABS -->
+    <div class="sticky top-0 z-30 glass-bar border-b border-linen shadow-2xs">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 pt-2.5 pb-2">
+        <!-- Live Metrics Row -->
+        <div class="flex items-center justify-between gap-2 sm:gap-4 pb-2.5 border-b border-linen/70">
+          <div class="flex items-center gap-3 sm:gap-5">
+            <!-- Tasted Counter -->
+            <div class="flex items-center gap-2">
+              <div class="w-8 h-8 rounded-lg bg-bordeaux/10 text-bordeaux flex items-center justify-center shrink-0">
+                <i data-lucide="check-circle-2" class="w-4 h-4"></i>
+              </div>
+              <div>
+                <div class="font-mono font-bold text-sm text-charcoal">
+                  <span id="statTasted">0</span><span class="text-inkMuted font-normal">/<span id="statTotalStops">14</span></span>
+                </div>
+                <p class="text-[10px] uppercase tracking-wider text-inkMuted font-semibold">Tasted</p>
+              </div>
+            </div>
+
+            <div class="h-6 w-px bg-linen"></div>
+
+            <!-- Favorites Counter -->
+            <div class="flex items-center gap-2">
+              <div class="w-8 h-8 rounded-lg bg-gold/15 text-gold flex items-center justify-center shrink-0">
+                <i data-lucide="star" class="w-4 h-4"></i>
+              </div>
+              <div>
+                <div id="statFavorites" class="font-mono font-bold text-sm text-charcoal">0</div>
+                <p class="text-[10px] uppercase tracking-wider text-inkMuted font-semibold">4–5★ Gems</p>
+              </div>
+            </div>
+
+            <div class="h-6 w-px bg-linen"></div>
+
+            <!-- Bottles & Estimated Spend -->
+            <button type="button" onclick="switchTab('cellar')" class="flex items-center gap-2 text-left cursor-pointer group">
+              <div class="w-8 h-8 rounded-lg bg-charcoal/5 group-hover:bg-bordeaux/10 text-charcoal group-hover:text-bordeaux flex items-center justify-center shrink-0 transition">
+                <i data-lucide="shopping-bag" class="w-4 h-4"></i>
+              </div>
+              <div>
+                <div class="font-mono font-bold text-sm text-charcoal">
+                  <span id="statBottles">0</span> <span class="text-[11px] font-normal text-inkMuted">btls</span>
+                  <span id="statSpend" class="text-xs font-semibold text-bordeaux ml-0.5">(~€0)</span>
+                </div>
+                <p class="text-[10px] uppercase tracking-wider text-inkMuted font-semibold">Cellar Cart</p>
+              </div>
+            </button>
+          </div>
+
+          <!-- Completion Progress Bar -->
+          <div class="hidden sm:flex flex-col items-end w-32">
+            <span id="routePctText" class="font-mono text-[10px] font-bold text-bordeaux mb-1">0% Route Done</span>
+            <div class="w-full h-1.5 bg-linen rounded-full overflow-hidden">
+              <div id="routePctBar" class="h-full bg-bordeaux transition-all duration-300" style="width: 0%"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 4 Primary Companion Tabs (Desktop & Tablet Inline) -->
+        <nav class="hidden sm:flex items-center gap-1.5 pt-2" aria-label="Salon Companion Sections">
+          <button type="button" data-tab="route" onclick="switchTab('route')" class="tab-btn px-4 py-2 rounded-xl text-xs font-semibold flex items-center gap-2 transition cursor-pointer">
+            <i data-lucide="map-pin" class="w-3.5 h-3.5"></i>
+            <span>My Route (<span class="tabRouteCount">14</span>)</span>
+          </button>
+          <button type="button" data-tab="explore" onclick="switchTab('explore')" class="tab-btn px-4 py-2 rounded-xl text-xs font-semibold flex items-center gap-2 transition cursor-pointer">
+            <i data-lucide="compass" class="w-3.5 h-3.5"></i>
+            <span>Explore All (36)</span>
+          </button>
+          <button type="button" data-tab="cellar" onclick="switchTab('cellar')" class="tab-btn px-4 py-2 rounded-xl text-xs font-semibold flex items-center gap-2 transition cursor-pointer">
+            <i data-lucide="wine" class="w-3.5 h-3.5"></i>
+            <span>Cellar &amp; Budget</span>
+          </button>
+          <button type="button" data-tab="info" onclick="switchTab('info')" class="tab-btn px-4 py-2 rounded-xl text-xs font-semibold flex items-center gap-2 transition cursor-pointer">
+            <i data-lucide="info" class="w-3.5 h-3.5"></i>
+            <span>Salon Info &amp; Map</span>
+          </button>
+        </nav>
+
+        <!-- Auto Trolley Reminder when >= 6 bottles logged -->
+        <div id="trolleyAlert" class="hidden mt-2 px-3 py-2 rounded-xl bg-goldSoft border border-gold/45 flex items-center justify-between gap-2 text-xs text-charcoal">
+          <div class="flex items-center gap-2">
+            <i data-lucide="truck" class="w-4 h-4 text-gold shrink-0"></i>
+            <span><strong class="text-bordeaux">6+ Bottles Logged:</strong> Borrow a <strong>free trolley (1h30)</strong> or drop cases at <strong>GEODIS Home Delivery</strong> at the end of <strong>Allée J</strong>.</span>
+          </div>
+          <button type="button" onclick="switchTab('info')" class="shrink-0 font-mono text-[11px] font-bold underline text-bordeaux cursor-pointer">
+            Map →
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- =======================================================================
+         TAB 1: MY ROUTE (AISLE-BY-AISLE SEQUENTIAL TASTING ITINERARY)
+    ======================================================================= -->
+    <div id="tabPanel-route" class="max-w-5xl w-full mx-auto px-4 sm:px-6 py-5 space-y-5">
+      <!-- Active Palate Profile Summary Card -->
+      <div class="bg-white border border-linen rounded-2xl p-4 sm:p-6 shadow-card">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div class="space-y-2">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="px-2.5 py-0.5 rounded-md bg-bordeaux text-white font-mono text-[11px] font-bold">
+                <span id="bannerStopCount">14</span> CURATED STOPS
+              </span>
+              <span class="px-2.5 py-0.5 rounded-md bg-ivoryDeep border border-linen font-mono text-[11px] font-semibold text-charcoal">
+                Walking Path: <span id="bannerAisleSpan">Allée C → Q</span>
+              </span>
+            </div>
+            <h2 class="font-serif text-2xl sm:text-3xl font-bold text-charcoal">
+              Your Sequential Aisle-by-Aisle Route
+            </h2>
+            <div id="activeProfilePills" class="flex flex-wrap items-center gap-1.5 pt-0.5"></div>
+            <p id="customNoteDisplay" class="hidden text-xs italic text-inkMuted bg-ivory px-3 py-1.5 rounded-lg border border-linen"></p>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2 shrink-0">
+            <button
+              type="button"
+              onclick="startQuiz(true)"
+              class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-ivory hover:bg-ivoryDeep border border-linen text-xs font-semibold text-charcoal transition cursor-pointer"
+            >
+              <i data-lucide="edit-3" class="w-3.5 h-3.5 text-bordeaux"></i>
+              <span>Edit Palate Quiz</span>
+            </button>
+            <button
+              type="button"
+              onclick="openExportModal()"
+              class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-bordeaux hover:bg-bordeauxHover text-white text-xs font-semibold shadow-xs transition cursor-pointer"
+            >
+              <i data-lucide="download" class="w-3.5 h-3.5 text-goldSoft"></i>
+              <span>Export Checklist</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Aisle Zone Pills + Quick Filter Bar -->
+      <div class="space-y-2.5">
+        <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5" id="zoneTabsContainer"></div>
+        <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5" id="statusFilterContainer"></div>
+      </div>
+
+      <!-- Sequential Route Cards -->
+      <div id="routeCardsContainer" class="space-y-4"></div>
+
+      <!-- Empty Filter State -->
+      <div id="routeEmptyState" class="hidden bg-white border border-linen rounded-2xl p-8 text-center shadow-card">
+        <div class="w-12 h-12 rounded-full bg-bordeaux/10 text-bordeaux flex items-center justify-center mx-auto mb-3">
+          <i data-lucide="wine-off" class="w-6 h-6"></i>
+        </div>
+        <h3 class="font-serif text-xl font-bold text-charcoal mb-1">No stops match this filter</h3>
+        <p class="text-xs text-inkMuted max-w-md mx-auto mb-4">Clear your filter to view all booths in your personalized tasting itinerary.</p>
+        <button
+          type="button"
+          onclick="resetRouteFilters()"
+          class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-bordeaux text-white text-xs font-semibold hover:bg-bordeauxHover transition cursor-pointer"
+        >
+          <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
+          <span>Show All Route Stops</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- =======================================================================
+         TAB 2: EXPLORE ALL (SEARCHABLE 36-EXHIBITOR DIRECTORY)
+    ======================================================================= -->
+    <div id="tabPanel-explore" class="hidden max-w-5xl w-full mx-auto px-4 sm:px-6 py-5 space-y-5">
+      <div class="bg-white border border-linen rounded-2xl p-4 sm:p-6 shadow-card space-y-4">
+        <div>
+          <span class="font-mono text-[10px] uppercase tracking-widest text-gold font-bold">Pavillon 7.2 • Verified 2026 Highlights</span>
+          <h2 class="font-serif text-2xl sm:text-3xl font-bold text-charcoal">Explore Exhibitor Directory</h2>
+          <p class="text-xs text-inkMuted mt-1">Search by winery, stand number (e.g. J 20), region, grape, or farming certification and add any booth directly into your sequential walking route.</p>
+        </div>
+
+        <!-- Search & Filter Controls -->
+        <div class="grid grid-cols-1 sm:grid-cols-12 gap-2.5">
+          <div class="sm:col-span-6 relative">
+            <i data-lucide="search" class="w-4 h-4 text-inkMuted absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+            <input
+              id="exploreSearchInput"
+              type="text"
+              oninput="handleExploreFilter()"
+              placeholder="Search winery, stand (e.g. C 16), grape, appellation..."
+              class="w-full pl-10 pr-4 py-2.5 rounded-xl bg-ivory border border-linen text-xs sm:text-sm text-charcoal placeholder:text-inkMuted/70 focus:outline-none focus:border-bordeaux transition"
+            />
+          </div>
+          <div class="sm:col-span-3">
+            <select
+              id="exploreRegionSelect"
+              onchange="handleExploreFilter()"
+              class="w-full px-3 py-2.5 rounded-xl bg-ivory border border-linen text-xs font-semibold text-charcoal focus:outline-none focus:border-bordeaux"
+            >
+              <option value="all">All Wine Regions</option>
+              <option value="Vallée du Rhône">Vallée du Rhône</option>
+              <option value="Bordeaux">Bordeaux</option>
+              <option value="Bourgogne">Bourgogne &amp; Beaujolais</option>
+              <option value="Val de Loire">Val de Loire</option>
+              <option value="Languedoc-Roussillon">Languedoc-Roussillon</option>
+              <option value="Alsace">Alsace</option>
+              <option value="Champagne">Champagne</option>
+              <option value="Jura">Jura</option>
+              <option value="Savoie">Savoie &amp; Bugey</option>
+              <option value="Provence">Provence &amp; Corse</option>
+              <option value="Sud-Ouest">Sud-Ouest</option>
+            </select>
+          </div>
+          <div class="sm:col-span-3">
+            <select
+              id="exploreCertSelect"
+              onchange="handleExploreFilter()"
+              class="w-full px-3 py-2.5 rounded-xl bg-ivory border border-linen text-xs font-semibold text-charcoal focus:outline-none focus:border-bordeaux"
+            >
+              <option value="all">All Farming &amp; Medals</option>
+              <option value="bio">Bio / Biodynamie Only</option>
+              <option value="medal">2026 Concours Medalists</option>
+              <option value="under_15">Value Under €15</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <div id="exploreCardsContainer" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+    </div>
+
+    <!-- =======================================================================
+         TAB 3: CELLAR & BUDGET (LIVE TALLY, CASE COUNTER & EXPORT)
+    ======================================================================= -->
+    <div id="tabPanel-cellar" class="hidden max-w-5xl w-full mx-auto px-4 sm:px-6 py-5 space-y-5">
+      <div class="bg-white border border-linen rounded-2xl p-4 sm:p-6 shadow-card">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div>
+            <span class="font-mono text-[10px] uppercase tracking-widest text-gold font-bold">Live Salon Order Ledger</span>
+            <h2 class="font-serif text-2xl sm:text-3xl font-bold text-charcoal">Cellar &amp; Budget Tracker</h2>
+            <p class="text-xs text-inkMuted mt-1">Track bottles reserved or purchased across booths, monitor 6-bottle case multiples, and export your order summary.</p>
+          </div>
+          <button
+            type="button"
+            onclick="openExportModal()"
+            class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-bordeaux hover:bg-bordeauxHover text-white text-xs font-semibold shadow-xs transition cursor-pointer self-start sm:self-center"
+          >
+            <i data-lucide="share" class="w-4 h-4 text-goldSoft"></i>
+            <span>Export / Copy Summary</span>
+          </button>
+        </div>
+
+        <!-- Summary KPI Cards -->
+        <div class="grid grid-cols-3 gap-3 mt-5">
+          <div class="p-3.5 rounded-xl bg-ivory border border-linen">
+            <span class="block font-mono text-[10px] uppercase tracking-wider text-inkMuted font-bold">Total Bottles</span>
+            <span id="cellarTotalBottles" class="font-mono text-2xl font-bold text-charcoal mt-0.5 block">0</span>
+          </div>
+          <div class="p-3.5 rounded-xl bg-ivory border border-linen">
+            <span class="block font-mono text-[10px] uppercase tracking-wider text-inkMuted font-bold">6-Btl Cases</span>
+            <span id="cellarTotalCases" class="font-mono text-2xl font-bold text-bordeaux mt-0.5 block">0.0</span>
+          </div>
+          <div class="p-3.5 rounded-xl bg-goldSoft border border-gold/40">
+            <span class="block font-mono text-[10px] uppercase tracking-wider text-charcoal font-bold">Est. Spend</span>
+            <span id="cellarTotalSpend" class="font-mono text-2xl font-bold text-charcoal mt-0.5 block">€0</span>
+          </div>
+        </div>
+      </div>
+
+      <div id="cellarItemsContainer" class="space-y-3"></div>
+    </div>
+
+    <!-- =======================================================================
+         TAB 4: SALON INFO & MAP (PAVILLON 7.2 PRACTICAL HANDBOOK)
+    ======================================================================= -->
+    <div id="tabPanel-info" class="hidden max-w-5xl w-full mx-auto px-4 sm:px-6 py-5 space-y-4">
+      <div class="bg-white border border-linen rounded-2xl p-4 sm:p-6 shadow-card">
+        <span class="font-mono text-[10px] uppercase tracking-widest text-gold font-bold">Paris Expo Porte de Versailles • Pavillon 7.2</span>
+        <h2 class="font-serif text-2xl sm:text-3xl font-bold text-charcoal">Salon Logistics, Floor Hub &amp; Palate Resets</h2>
+        <p class="text-xs sm:text-sm text-inkMuted mt-1">Essential floor landmarks and visitor tips for December 10–13, 2026.</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <!-- Hours & Transit -->
+        <div class="bg-white border border-linen rounded-2xl p-5 shadow-card space-y-2.5">
+          <div class="flex items-center gap-2.5 text-bordeaux">
+            <div class="w-9 h-9 rounded-xl bg-bordeaux/10 flex items-center justify-center">
+              <i data-lucide="train" class="w-5 h-5"></i>
+            </div>
+            <h3 class="font-serif text-xl font-bold text-charcoal">Hours, Access &amp; Entry Glass</h3>
+          </div>
+          <ul class="space-y-2 text-xs sm:text-sm text-charcoal leading-relaxed pt-1">
+            <li><strong>Venue:</strong> Paris Expo Porte de Versailles — <strong>Pavillon 7.2</strong> (1 Place de la Porte de Versailles, 75015 Paris).</li>
+            <li><strong>Dates &amp; Hours:</strong>
+              <br/>• Thu Dec 10 – Sat Dec 12: <strong>10h00 – 20h00</strong>
+              <br/>• Sun Dec 13: <strong>10h00 – 19h00</strong>
+            </li>
+            <li><strong>Transit:</strong> Metro <strong>Line 12</strong> (Station <em>Porte de Versailles</em>, Exit 1), Tramway <strong>T2</strong> or <strong>T3a</strong>.</li>
+            <li><strong>Tasting Glass:</strong> Included with admission (€6 or free winemaker invitation) at the Pavillon 7.2 entrance.</li>
+          </ul>
+        </div>
+
+        <!-- Allée J & Allée P Floor Hubs -->
+        <div class="bg-white border border-linen rounded-2xl p-5 shadow-card space-y-2.5">
+          <div class="flex items-center gap-2.5 text-gold">
+            <div class="w-9 h-9 rounded-xl bg-gold/15 flex items-center justify-center">
+              <i data-lucide="truck" class="w-5 h-5"></i>
+            </div>
+            <h3 class="font-serif text-xl font-bold text-charcoal">Floor Hubs: Allée J, Allée P &amp; Porte H</h3>
+          </div>
+          <ul class="space-y-2 text-xs sm:text-sm text-charcoal leading-relaxed pt-1">
+            <li><strong>Free Trolley Loan (End of Allée J):</strong> Borrow a rolling cart free for <strong>1h30</strong> (ID deposit required) to wheel cases comfortably.</li>
+            <li><strong>GEODIS Home Delivery (End of Allée J):</strong> Consolidate bottles from multiple winemakers into one doorstep shipment.</li>
+            <li><strong>Loading Bay Access (Porte H):</strong> Direct vehicle pick-up zone if you are driving home with cases.</li>
+            <li><strong>Free Tasting Initiations (End of Allée P):</strong> Daily 45-minute sommelier workshops to warm up or recalibrate your palate.</li>
+          </ul>
+        </div>
+
+        <!-- Terroir Gastronomy Stands -->
+        <div class="md:col-span-2 bg-white border border-linen rounded-2xl p-5 shadow-card space-y-3">
+          <div class="flex items-center gap-2.5 text-bordeaux">
+            <div class="w-9 h-9 rounded-xl bg-bordeaux/10 flex items-center justify-center">
+              <i data-lucide="utensils" class="w-5 h-5"></i>
+            </div>
+            <div>
+              <h3 class="font-serif text-xl font-bold text-charcoal">Produits du Terroir: Mid-Salon Palate Resets</h3>
+              <p class="text-xs text-inkMuted">Take a 15-minute food break halfway through your route to keep your taste buds sharp.</p>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 pt-1">
+            <div class="p-3 rounded-xl bg-ivory border border-linen">
+              <strong class="block text-xs font-bold text-bordeaux">Brittany Oysters &amp; Seafood</strong>
+              <p class="text-[11px] text-inkMuted mt-1">Saline mineral reset after full-bodied reds or before crisp Loire &amp; Alsace whites.</p>
+            </div>
+            <div class="p-3 rounded-xl bg-ivory border border-linen">
+              <strong class="block text-xs font-bold text-bordeaux">Saint-Nectaire &amp; Aged Comté</strong>
+              <p class="text-[11px] text-inkMuted mt-1">Artisanal farmstead cheeses soften tannins and cleanse the mid-palate.</p>
+            </div>
+            <div class="p-3 rounded-xl bg-ivory border border-linen">
+              <strong class="block text-xs font-bold text-bordeaux">Southwest Charcuterie &amp; Bread</strong>
+              <p class="text-[11px] text-inkMuted mt-1">Duck rillettes, jambon noir, and crusty baguette—ideal with Rhône &amp; Bordeaux reds.</p>
+            </div>
+            <div class="p-3 rounded-xl bg-ivory border border-linen">
+              <strong class="block text-xs font-bold text-bordeaux">Artisanal Cacao &amp; Nougat</strong>
+              <p class="text-[11px] text-inkMuted mt-1">Sweet pairing before finishing with Sauternes, Rivesaltes, or Bas-Armagnac.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Reset Button -->
+      <div class="flex justify-end pt-2">
+        <button
+          type="button"
+          onclick="openModal('clearConfirmModal')"
+          class="text-xs text-inkMuted hover:text-bordeaux underline transition cursor-pointer"
+        >
+          Reset Saved Preferences &amp; Tasting Logs
+        </button>
+      </div>
+    </div>
+
+    <!-- =======================================================================
+         MOBILE STICKY BOTTOM NAVIGATION BAR (ANDROID CHROME / PWA FRIENDLY)
+    ======================================================================= -->
+    <nav class="sm:hidden fixed bottom-0 inset-x-0 z-40 glass-bar border-t border-linen px-2 py-1.5 shadow-lg" aria-label="Mobile Navigation">
+      <div class="grid grid-cols-4 gap-1">
+        <button type="button" data-tab="route" onclick="switchTab('route')" class="tab-btn flex flex-col items-center justify-center py-1.5 rounded-xl text-[11px] font-semibold transition cursor-pointer">
+          <i data-lucide="map-pin" class="w-4 h-4 mb-0.5"></i>
+          <span>My Route</span>
+        </button>
+        <button type="button" data-tab="explore" onclick="switchTab('explore')" class="tab-btn flex flex-col items-center justify-center py-1.5 rounded-xl text-[11px] font-semibold transition cursor-pointer">
+          <i data-lucide="compass" class="w-4 h-4 mb-0.5"></i>
+          <span>Explore All</span>
+        </button>
+        <button type="button" data-tab="cellar" onclick="switchTab('cellar')" class="tab-btn flex flex-col items-center justify-center py-1.5 rounded-xl text-[11px] font-semibold transition cursor-pointer">
+          <i data-lucide="wine" class="w-4 h-4 mb-0.5"></i>
+          <span>Cellar</span>
+        </button>
+        <button type="button" data-tab="info" onclick="switchTab('info')" class="tab-btn flex flex-col items-center justify-center py-1.5 rounded-xl text-[11px] font-semibold transition cursor-pointer">
+          <i data-lucide="info" class="w-4 h-4 mb-0.5"></i>
+          <span>Salon Info</span>
+        </button>
+      </div>
+    </nav>
+  </section>
+
+  <!-- =========================================================================
+       MODAL: EXPORT CHECKLIST & ITINERARY (.TXT / .JSON / CLIPBOARD)
+  ========================================================================= -->
+  <div id="exportModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-charcoal/60 backdrop-blur-xs">
+    <div class="bg-ivory border border-linen rounded-2xl max-w-2xl w-full max-h-[88vh] flex flex-col shadow-2xl overflow-hidden">
+      <div class="px-5 py-4 bg-white border-b border-linen flex items-center justify-between">
+        <div>
+          <span class="font-mono text-[10px] uppercase tracking-widest text-gold font-bold">Offline Salon Companion</span>
+          <h3 class="font-serif text-2xl font-bold text-charcoal">Export Route &amp; Cellar Summary</h3>
+        </div>
+        <button type="button" onclick="closeModal('exportModal')" class="p-2 rounded-lg text-inkMuted hover:text-charcoal hover:bg-ivoryDeep transition cursor-pointer">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <div class="p-5 overflow-y-auto space-y-3 flex-1">
+        <p class="text-xs text-inkMuted">
+          Copy or download your sequential aisle checklist for offline reference inside Pavillon 7.2.
+        </p>
+        <textarea
+          id="exportTextarea"
+          readonly
+          rows="12"
+          class="w-full p-3.5 rounded-xl bg-white border border-linen font-mono text-xs text-charcoal leading-relaxed focus:outline-none"
+        ></textarea>
+      </div>
+
+      <div class="px-5 py-3.5 bg-white border-t border-linen flex flex-wrap items-center justify-end gap-2">
+        <button type="button" onclick="downloadItineraryFile('txt')" class="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-ivory hover:bg-ivoryDeep border border-linen text-xs font-semibold text-charcoal transition cursor-pointer">
+          <i data-lucide="file-text" class="w-4 h-4 text-bordeaux"></i>
+          <span>Download .TXT</span>
+        </button>
+        <button type="button" onclick="downloadItineraryFile('json')" class="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-ivory hover:bg-ivoryDeep border border-linen text-xs font-semibold text-charcoal transition cursor-pointer">
+          <i data-lucide="file-code" class="w-4 h-4 text-gold"></i>
+          <span>Download .JSON</span>
+        </button>
+        <button type="button" onclick="copyItineraryClipboard()" class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-bordeaux hover:bg-bordeauxHover text-white text-xs font-semibold shadow-sm transition cursor-pointer">
+          <i data-lucide="copy" class="w-4 h-4 text-goldSoft"></i>
+          <span id="copyChecklistBtnText">Copy Checklist</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       MODAL: CONFIRM RESET DATA
+  ========================================================================= -->
+  <div id="clearConfirmModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-charcoal/60 backdrop-blur-xs">
+    <div class="bg-white border border-linen rounded-2xl max-w-md w-full p-5 shadow-2xl space-y-4">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-full bg-bordeaux/10 text-bordeaux flex items-center justify-center shrink-0">
+          <i data-lucide="alert-triangle" class="w-5 h-5"></i>
+        </div>
+        <div>
+          <h3 class="font-serif text-xl font-bold text-charcoal">Reset Quiz &amp; Tasting Logs?</h3>
+          <p class="text-xs text-inkMuted">This clears your palate answers, tasted checkmarks, star ratings, bottle counts, and notes.</p>
+        </div>
+      </div>
+      <div class="flex justify-end gap-2 pt-2">
+        <button type="button" onclick="closeModal('clearConfirmModal')" class="px-4 py-2 rounded-xl border border-linen text-xs font-semibold text-charcoal hover:bg-ivoryDeep transition cursor-pointer">
+          Cancel
+        </button>
+        <button type="button" onclick="executeFullReset()" class="px-4 py-2 rounded-xl bg-bordeaux text-white text-xs font-semibold hover:bg-bordeauxHover transition cursor-pointer">
+          Reset Everything
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST NOTIFICATION -->
+  <div id="toastBanner" class="fixed bottom-18 sm:bottom-5 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 translate-y-2 transition-all duration-200">
+    <div class="px-4 py-2.5 rounded-full bg-charcoal text-white text-xs font-medium shadow-lg flex items-center gap-2 border border-white/10">
+      <i data-lucide="check-circle-2" class="w-4 h-4 text-gold"></i>
+      <span id="toastText">Saved</span>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       VERIFIED 2026 EXHIBITOR DATABASE (36 WINERIES) & SOMMELIER ENGINE
+  ========================================================================= -->
+  <script>
+    const EXHIBITORS_DB = [
+      // --- EXACT 14-BOOTH JAMMY RED-FRUIT & SILKY TEXTURE ROUTE + 22 VERIFIED ESTATES ---
+      {
+        id: 'c-16',
+        name: 'Domaine de Beaurenard',
+        booth: 'C 16',
+        aisle: 'C',
+        aisleOrder: 316,
+        zoneId: 'zone-1',
+        region: 'Vallée du Rhône',
+        appellations: ['Châteauneuf-du-Pape', 'Rasteau', 'Côtes du Rhône'],
+        grapes: ['Grenache', 'Syrah', 'Mourvèdre'],
+        styles: ['jammy_reds', 'bold_reds'],
+        palateWeight: 'Medium-Full • Velvety',
+        classification: 'classic',
+        farming: 'Biodynamie & Bio',
+        isBio: true,
+        isMedal: true,
+        medalLabel: '2026 Concours Gold',
+        priceBracket: 'over_25',
+        priceLabel: '€16 – €45',
+        avgPrice: 28,
+        keywords: ['grenache', 'red berry jam', 'strawberry', 'silky tannins', 'velvety', 'chateauneuf', 'rasteau', 'rhone'],
+        whatToTaste: 'Châteauneuf-du-Pape Rouge & Rasteau Vieilles Vignes',
+        baseInsight: 'Benchmark 8-generation biodynamic estate crafting Grenache-rich reds overflowing with ripe strawberry jam, red cherry, and a plush, velvety finish.'
+      },
+      {
+        id: 'c-42',
+        name: 'Champagne Jean-Noël Haton',
+        booth: 'C 42',
+        aisle: 'C',
+        aisleOrder: 342,
+        zoneId: 'zone-1',
+        region: 'Champagne',
+        appellations: ['Champagne Brut Réserve', 'Champagne Blanc de Blancs', 'Champagne Rosé'],
+        grapes: ['Pinot Meunier', 'Chardonnay', 'Pinot Noir'],
+        styles: ['sparkling'],
+        palateWeight: 'Light • Crisp & Fine',
+        classification: 'classic',
+        farming: 'HVE',
+        isBio: false,
+        isMedal: true,
+        medalLabel: '2026 Concours Silver',
+        priceBracket: 'over_25',
+        priceLabel: '€26 – €48',
+        avgPrice: 32,
+        keywords: ['champagne', 'sparkling', 'citrus/stone fruit', 'brioche', 'bubbles'],
+        whatToTaste: 'Cuvée Blanc de Blancs & Brut Rosé de Saignée',
+        baseInsight: 'Fine-beaded Champagne from Damery balancing bright citrus tension with toasted brioche elegance—an ideal salon opener.'
+      },
+      {
+        id: 'd-12',
+        name: 'Domaine de la Quilla',
+        booth: 'D 12',
+        aisle: 'D',
+        aisleOrder: 412,
+        zoneId: 'zone-1',
+        region: 'Val de Loire',
+        appellations: ['Muscadet Sèvre et Maine Sur Lie'],
+        grapes: ['Melon de Bourgogne'],
+        styles: ['crisp_whites'],
+        palateWeight: 'Light • Crisp Mineral',
+        classification: 'classic',
+        farming: 'Bio',
+        isBio: true,
+        isMedal: true,
+        medalLabel: '2026 Concours Gold',
+        priceBracket: 'under_15',
+        priceLabel: '€10 – €14',
+        avgPrice: 12,
+        keywords: ['muscadet', 'loire', 'volcanic/mineral', 'citrus/stone fruit', 'oysters', 'crisp'],
+        whatToTaste: 'Muscadet Sèvre et Maine Sur Lie Vieilles Vignes',
+        baseInsight: 'Laser-focused saline minerality and wet-stone crispness aged on fine lees—unbeatable everyday value under €15.'
+      },
+      {
+        id: 'd-28',
+        name: 'Domaine des Malandes',
+        booth: 'D 28',
+        aisle: 'D',
+        aisleOrder: 428,
+        zoneId: 'zone-1',
+        region: 'Bourgogne',
+        appellations: ['Chablis', 'Chablis 1er Cru Montmains', 'Chablis Grand Cru Vaudésir'],
+        grapes: ['Chardonnay'],
+        styles: ['crisp_whites', 'rich_whites'],
+        palateWeight: 'Light-Medium • Flinty',
+        classification: 'classic',
+        farming: 'HVE',
+        isBio: false,
+        isMedal: false,
+        medalLabel: '',
+        priceBracket: '15_to_25',
+        priceLabel: '€18 – €38',
+        avgPrice: 23,
+        keywords: ['chablis', 'chardonnay', 'burgundy', 'volcanic/mineral', 'citrus/stone fruit', 'flint'],
+        whatToTaste: 'Chablis Vieilles Vignes & 1er Cru Montmains',
+        baseInsight: 'Pure Kimmeridgian limestone energy delivering chalky salinity, green apple, and subtle mid-palate roundness.'
+      },
+      {
+        id: 'e-20',
+        name: 'Château La Grâce Fonrazade',
+        booth: 'E 20',
+        aisle: 'E',
+        aisleOrder: 520,
+        zoneId: 'zone-1',
+        region: 'Bordeaux',
+        appellations: ['Saint-Émilion Grand Cru', 'Castillon Côtes de Bordeaux'],
+        grapes: ['Merlot', 'Cabernet Franc'],
+        styles: ['jammy_reds', 'bold_reds'],
+        palateWeight: 'Medium • Plush & Supple',
+        classification: 'classic',
+        farming: 'Bio & HVE',
+        isBio: true,
+        isMedal: true,
+        medalLabel: '2026 Concours Gold',
+        priceBracket: '15_to_25',
+        priceLabel: '€15 – €29',
+        avgPrice: 22,
+        keywords: ['merlot', 'bordeaux', 'saint-emilion', 'red berry jam', 'silky tannins', 'cherry', 'plum'],
+        whatToTaste: 'Saint-Émilion Grand Cru & Castillon Côtes de Bordeaux',
+        baseInsight: 'Merlot-driven Right Bank Bordeaux leaning into generous, jammy red plum and cherry fruit with a round, supple mid-palate.'
+      },
+      {
+        id: 'e-45',
+        name: 'Domaine Jean-Marc Bernhard',
+        booth: 'E 45',
+        aisle: 'E',
+        aisleOrder: 545,
+        zoneId: 'zone-1',
+        region: 'Alsace',
+        appellations: ['Riesling Grand Cru Wineck-Schlossberg', 'Gewurztraminer', 'Crémant d’Alsace'],
+        grapes: ['Riesling', 'Gewurztraminer', 'Pinot Gris'],
+        styles: ['crisp_whites', 'sparkling', 'sweet_spirits'],
+        palateWeight: 'Light-Medium • Aromatic',
+        classification: 'classic',
+        farming: 'Bio',
+        isBio: true,
+        isMedal: true,
+        medalLabel: '2026 Concours Silver',
+        priceBracket: '15_to_25',
+        priceLabel: '€13 – €24',
+        avgPrice: 18,
+        keywords: ['riesling', 'alsace', 'citrus/stone fruit', 'volcanic/mineral', 'cremant', 'gewurztraminer'],
+        whatToTaste: 'Riesling Grand Cru Wineck-Schlossberg & Crémant d’Alsace',
+        baseInsight: 'Granite-soil dry Riesling with crystalline citrus precision alongside lush, rose-petal aromatic late-harvest cuvées.'
+      },
+      {
+        id: 'f-9',
+        name: 'Domaine Catherine et Pierre Breton',
+        booth: 'F 9',
+        aisle: 'F',
+        aisleOrder: 609,
+        zoneId: 'zone-1',
+        region: 'Val de Loire',
+        appellations: ['Bourgueil', 'Chinon', 'Vouvray'],
+        grapes: ['Cabernet Franc', 'Chenin Blanc'],
+        styles: ['jammy_reds', 'light_reds', 'crisp_whites'],
+        palateWeight: 'Medium • Silky Red Fruit',
+        classification: 'discovery',
+        farming: 'Biodynamie & Bio',
+        isBio: true,
+        isMedal: false,
+        medalLabel: '',
+        priceBracket: '15_to_25',
+        priceLabel: '€16 – €26',
+        avgPrice: 20,
+        keywords: ['cabernet franc', 'bourgueil', 'loire', 'red berry jam', 'silky tannins', 'raspberry'],
+        whatToTaste: 'Bourgueil Trinch! & Bourgueil Les Galichets',
+        baseInsight: 'Iconic Loire organic estate whose ripe Cabernet Franc delivers vibrant crushed raspberry and redcurrant fruit with a silky, mouth-coating texture.'
+      },
+      {
+        id: 'f-34',
+        name: 'Domaine Rolet',
+        booth: 'F 34',
+        aisle: 'F',
+        aisleOrder: 634,
+        zoneId: 'zone-1',
+        region: 'Jura',
+        appellations: ['Arbois Pupillin', 'Côtes du Jura Vin Jaune', 'Crémant du Jura'],
+        grapes: ['Poulsard', 'Trousseau', 'Savagnin', 'Chardonnay'],
+        styles: ['light_reds', 'rich_whites', 'sparkling', 'sweet_spirits'],
+        palateWeight: 'Light Red / Oxidative White',
+        classification: 'discovery',
+        farming: 'HVE',
+        isBio: false,
+        isMedal: true,
+        medalLabel: '2026 Concours Gold',
+        priceBracket: '15_to_25',
+        priceLabel: '€15 – €42',
+        avgPrice: 22,
+        keywords: ['jura', 'poulsard', 'trousseau', 'vin jaune', 'savagnin', 'volcanic/mineral'],
+        whatToTaste: 'Arbois Poulsard Vieilles Vignes & Côtes du Jura Savagnin',
+        baseInsight: 'Translucent, jewel-bright Poulsard bursting with wild woodland strawberries alongside iconic nutty, oxidative Jura whites.'
+      },
+      {
+        id: 'g-18',
+        name: 'Château Haut-Monplaisir',
+        booth: 'G 18',
+        aisle: 'G',
+        aisleOrder: 718,
+        zoneId: 'zone-1',
+        region: 'Sud-Ouest',
+        appellations: ['Cahors'],
+        grapes: ['Malbec'],
+        styles: ['bold_reds'],
+        palateWeight: 'Full • Structured Malbec',
+        classification: 'discovery',
+        farming: 'Bio',
+        isBio: true,
+        isMedal: true,
+        medalLabel: '2026 Concours Gold',
+        priceBracket: '15_to_25',
+        priceLabel: '€14 – €26',
+        avgPrice: 19,
+        keywords: ['malbec', 'cahors', 'bold', 'spice & garrigue', 'blackberry', 'southwest'],
+        whatToTaste: 'Cahors Tradition & Cuvée Prestige',
+        baseInsight: 'Velvety, dark-fruited Malbec from limestone terraces offering deep blackberry, violet, and finely sculpted tannins.'
+      },
+      {
+        id: 'g-74',
+        name: 'Domaine André Berthet-Rayne',
+        booth: 'G 74',
+        aisle: 'G',
+        aisleOrder: 774,
+        zoneId: 'zone-1',
+        region: 'Vallée du Rhône',
+        appellations: ['Cairanne', 'Côtes du Rhône Villages'],
+        grapes: ['Grenache', 'Syrah', 'Mourvèdre', 'Cinsault'],
+        styles: ['jammy_reds', 'bold_reds'],
+        palateWeight: 'Medium-Full • Plush Berry',
+        classification: 'classic',
+        farming: 'Bio',
+        isBio: true,
+        isMedal: false,
+        medalLabel: '',
+        priceBracket: '15_to_25',
+        priceLabel: '€14 – €22',
+        avgPrice: 17,
+        keywords: ['cairanne', 'grenache', 'rhone', 'red berry jam', 'spice & garrigue', 'silky tannins'],
+        whatToTaste: 'Cairanne Rouge & Côtes du Rhône Villages',
+        baseInsight: 'Sun-drenched Cairanne packed with sweet red berry compote, gentle spice, and a smooth, medium-to-full plush body.'
+      },
+      {
+        id: 'h-8',
+        name: 'Domaine Les Eminades',
+        booth: 'H 8',
+        aisle: 'H',
+        aisleOrder: 808,
+        zoneId: 'zone-2',
+        region: 'Languedoc-Roussillon',
+        appellations: ['Saint-Chinian'],
+        grapes: ['Grenache', 'Syrah', 'Carignan', 'Cinsault'],
+        styles: ['jammy_reds', 'light_reds'],
+        palateWeight: 'Medium • Supple & Silky',
+        classification: 'discovery',
+        farming: 'Biodynamie & Bio',
+        isBio: true,
+        isMedal: false,
+        medalLabel: '',
+        priceBracket: '15_to_25',
+        priceLabel: '€15 – €24',
+        avgPrice: 18,
+        keywords: ['saint-chinian', 'grenache', 'cinsault', 'languedoc', 'red berry jam', 'silky tannins', 'spice & garrigue'],
+        whatToTaste: 'Saint-Chinian Vieilles Vignes & Cuvée Sortilège',
+        baseInsight: 'Biodynamic hillside blend offering vivid red-berry intensity paired with a remarkably supple, richly textured finish.'
+      },
+      {
+        id: 'h-25',
+        name: 'Domaine Trilles',
+        booth: 'H 25',
+        aisle: 'H',
+        aisleOrder: 825,
+        zoneId: 'zone-2',
+        region: 'Languedoc-Roussillon',
+        appellations: ['Côtes du Roussillon Villages Les Aspres', 'IGP Côtes Catalanes', 'Rivesaltes Ambré'],
+        grapes: ['Grenache', 'Syrah', 'Carignan', 'Grenache Gris'],
+        styles: ['jammy_reds', 'bold_reds', 'sweet_spirits'],
+        palateWeight: 'Medium-Full • Lush Fruit',
+        classification: 'discovery',
+        farming: 'Bio',
+        isBio: true,
+        isMedal: true,
+        medalLabel: '2026 Concours Silver',
+        priceBracket: 'under_15',
+        priceLabel: '€11 – €19',
+        avgPrice: 14,
+        keywords: ['roussillon', 'grenache', 'red berry jam', 'silky tannins', 'rivesaltes', 'spice & garrigue'],
+        whatToTaste: 'Côtes du Roussillon Villages Les Aspres & Rivesaltes Ambré',
+        baseInsight: 'Roussillon warmth brings out lush, jammy red fruit right on the nose and carries it seamlessly across a generous, rounded palate.'
+      },
+      {
+        id: 'h-52',
+        name: 'Domaine des Homs',
+        booth: 'H 52',
+        aisle: 'H',
+        aisleOrder: 852,
+        zoneId: 'zone-2',
+        region: 'Languedoc-Roussillon',
+        appellations: ['Minervois', 'Minervois-La Livinière'],
+        grapes: ['Syrah', 'Grenache', 'Cinsault'],
+        styles: ['bold_reds', 'jammy_reds'],
+        palateWeight: 'Medium-Full • Silky Spice',
+        classification: 'classic',
+        farming: 'Bio',
+        isBio: true,
+        isMedal: true,
+        medalLabel: '2026 Concours Gold',
+        priceBracket: 'under_15',
+        priceLabel: '€12 – €21',
+        avgPrice: 14,
+        keywords: ['minervois', 'syrah', 'grenache', 'spice & garrigue', 'red berry jam'],
+        whatToTaste: 'Minervois Cuvée Paul & Minervois-La Livinière',
+        baseInsight: 'Certified organic Minervois combining dark plum richness with silky Mediterranean herbs at an everyday-friendly price.'
+      },
+      {
+        id: 'i-14',
+        name: 'Domaine de la Pinte',
+        booth: 'I 14',
+        aisle: 'I',
+        aisleOrder: 914,
+        zoneId: 'zone-2',
+        region: 'Jura',
+        appellations: ['Arbois Savagnin', 'Arbois Chardonnay', 'Arbois Trousseau'],
+        grapes: ['Savagnin', 'Chardonnay', 'Trousseau'],
+        styles: ['rich_whites', 'light_reds'],
+        palateWeight: 'Medium-Full • Savory White',
+        classification: 'discovery',
+        farming: 'Biodynamie & Bio',
+        isBio: true,
+        isMedal: false,
+        medalLabel: '',
+        priceBracket: 'over_25',
+        priceLabel: '€24 – €38',
+        avgPrice: 28,
+        keywords: ['jura', 'arbois', 'savagnin', 'chardonnay', 'volcanic/mineral', 'trousseau'],
+        whatToTaste: 'Arbois Chardonnay Melon à Queue Rouge & Savagnin',
+        baseInsight: 'Pioneering biodynamic Jura estate crafting deeply textured, savory whites with remarkable length and complexity.'
+      },
+      {
+        id: 'i-38',
+        name: 'Domaine Ostertag / Alsace Partner — Domaine Bott-Geyl',
+        booth: 'I 38',
+        aisle: 'I',
+        aisleOrder: 938,
+        zoneId: 'zone-2',
+        region: 'Alsace',
+        appellations: ['Pinot Gris Grand Cru Sonnenglanz', 'Riesling Schlossberg', 'Crémant Extra Brut'],
+        grapes: ['Pinot Gris', 'Riesling', 'Pinot Blanc'],
+        styles: ['rich_whites', 'crisp_whites', 'sparkling'],
+        palateWeight: 'Medium • Textured White',
+        classification: 'classic',
+        farming: 'Biodynamie & Bio',
+        isBio: true,
+        isMedal: true,
+        medalLabel: '2026 Concours Gold',
+        priceBracket: '15_to_25',
+        priceLabel: '€17 – €32',
+        avgPrice: 23,
+        keywords: ['alsace', 'pinot gris', 'riesling', 'citrus/stone fruit', 'volcanic/mineral'],
+        whatToTaste: 'Riesling Les Éléments & Pinot Gris Grand Cru',
+        baseInsight: 'Biodynamic Alsace benchmark uniting crystalline mineral structure with generous white-peach and orchard-fruit texture.'
+      },
+      {
+        id: 'j-19',
+        name: 'Domaine Albin Jacumin – La Bégude des Papes',
+        booth: 'J 19',
+        aisle: 'J',
+        aisleOrder: 1019,
+        zoneId: 'zone-3',
+        region: 'Vallée du Rhône',
+        appellations: ['Châteauneuf-du-Pape', 'Côtes du Rhône'],
+        grapes: ['Grenache', 'Syrah', 'Mourvèdre', 'Cinsault'],
+        styles: ['jammy_reds', 'bold_reds'],
+        palateWeight: 'Medium-Full • Velvety Berry',
+        classification: 'classic',
+        farming: 'HVE',
+        isBio: false,
+        isMedal: true,
+        medalLabel: '2026 Concours Silver',
+        priceBracket: 'over_25',
+        priceLabel: '€14 – €34',
+        avgPrice: 26,
+        keywords: ['chateauneuf', 'grenache', 'rhone', 'red berry jam', 'silky tannins', 'cherry liqueur'],
+        whatToTaste: 'Châteauneuf-du-Pape Tradition & Côtes du Rhône Rouge',
+        baseInsight: 'Classic, generous Grenache-led cuvées loaded with red cherry and raspberry liqueur notes and a velvety mouthfeel.'
+      },
+      {
+        id: 'j-20',
+        name: 'Domaine des Fonds',
+        booth: 'J 20',
+        aisle: 'J',
+        aisleOrder: 1020,
+        zoneId: 'zone-3',
+        region: 'Bourgogne – Beaujolais',
+        appellations: ['Fleurie', 'Moulin-à-Vent', 'Saint-Amour'],
+        grapes: ['Gamay'],
+        styles: ['jammy_reds', 'light_reds'],
+        palateWeight: 'Medium • Silky Gamay',
+        classification: 'classic',
+        farming: 'HVE',
+        isBio: false,
+        isMedal: true,
+        medalLabel: '2026 Concours Gold',
+        priceBracket: '15_to_25',
+        priceLabel: '€14 – €21',
+        avgPrice: 17,
+        keywords: ['gamay', 'fleurie', 'moulin-a-vent', 'beaujolais', 'red berry jam', 'silky tannins'],
+        whatToTaste: 'Fleurie Vieilles Vignes & Moulin-à-Vent',
+        baseInsight: 'Grown on granitic soils from 40-to-120-year-old Gamay vines—pure red-berry jam aromatics with a silky, richly textured medium body.'
+      },
+      {
+        id: 'j-41',
+        name: 'Domaine de la Taille aux Loups (Jacky Blot)',
+        booth: 'J 41',
+        aisle: 'J',
+        aisleOrder: 1041,
+        zoneId: 'zone-3',
+        region: 'Val de Loire',
+        appellations: ['Montlouis-sur-Loire', 'Vouvray', 'Montlouis Triple Zéro'],
+        grapes: ['Chenin Blanc'],
+        styles: ['crisp_whites', 'rich_whites', 'sparkling'],
+        palateWeight: 'Medium • Textured Chenin',
+        classification: 'classic',
+        farming: 'Bio',
+        isBio: true,
+        isMedal: false,
+        medalLabel: '',
+        priceBracket: '15_to_25',
+        priceLabel: '€19 – €32',
+        avgPrice: 24,
+        keywords: ['chenin blanc', 'montlouis', 'vouvray', 'loire', 'citrus/stone fruit', 'volcanic/mineral', 'triple zero'],
+        whatToTaste: 'Montlouis Remus & Triple Zéro Pétillant Naturel',
+        baseInsight: 'Benchmark organic Chenin Blanc spanning razor-sharp dry whites, barrel-aged richness, and bone-dry sparkling bubbles.'
+      },
+      {
+        id: 'j-74',
+        name: 'Domaine Les Grandes Costes',
+        booth: 'J 74',
+        aisle: 'J',
+        aisleOrder: 1074,
+        zoneId: 'zone-3',
+        region: 'Languedoc-Roussillon',
+        appellations: ['Pic Saint-Loup', 'Languedoc'],
+        grapes: ['Syrah', 'Grenache', 'Mourvèdre'],
+        styles: ['jammy_reds', 'bold_reds'],
+        palateWeight: 'Medium • Velvety Red Fruit',
+        classification: 'classic',
+        farming: 'HVE',
+        isBio: false,
+        isMedal: true,
+        medalLabel: '2026 Concours Gold',
+        priceBracket: '15_to_25',
+        priceLabel: '€15 – €24',
+        avgPrice: 18,
+        keywords: ['pic saint-loup', 'grenache', 'syrah', 'red berry jam', 'silky tannins', 'spice & garrigue'],
+        whatToTaste: 'Pic Saint-Loup Rouge & Cuvée Vieilles Vignes',
+        baseInsight: 'From 10-to-70-year-old vines at the foot of Pic Saint-Loup, delivering wild strawberry, raspberry preserve, and a polished, velvety texture.'
+      },
+      {
+        id: 'j-78',
+        name: 'Clos Signadore',
+        booth: 'J 78',
+        aisle: 'J',
+        aisleOrder: 1078,
+        zoneId: 'zone-3',
+        region: 'Provence – Corse',
+        appellations: ['Patrimonio'],
+        grapes: ['Niellucciu', 'Vermentinu'],
+        styles: ['jammy_reds', 'crisp_whites'],
+        palateWeight: 'Medium • Supple Corsican',
+        classification: 'discovery',
+        farming: 'Bio',
+        isBio: true,
+        isMedal: false,
+        medalLabel: '',
+        priceBracket: '15_to_25',
+        priceLabel: '€19 – €28',
+        avgPrice: 23,
+        keywords: ['corsica', 'corse', 'patrimonio', 'niellucciu', 'red berry jam', 'silky tannins', 'vermentinu'],
+        whatToTaste: 'Patrimonio Rouge & Patrimonio Blanc (Vermentinu)',
+        baseInsight: 'Corsican Niellucciu offers intensely aromatic wild red berries and strawberry jam backed by a generous, supple, richly textured palate.'
+      },
+      {
+        id: 'k-22',
+        name: 'Domaine Laporte',
+        booth: 'K 22',
+        aisle: 'K',
+        aisleOrder: 1122,
+        zoneId: 'zone-3',
+        region: 'Val de Loire',
+        appellations: ['Sancerre Blanc', 'Sancerre Rouge', 'Pouilly-Fumé'],
+        grapes: ['Sauvignon Blanc', 'Pinot Noir'],
+        styles: ['crisp_whites', 'light_reds'],
+        palateWeight: 'Light • Flinty & Crisp',
+        classification: 'classic',
+        farming: 'Bio',
+        isBio: true,
+        isMedal: true,
+        medalLabel: '2026 Concours Silver',
+        priceBracket: '15_to_25',
+        priceLabel: '€19 – €28',
+        avgPrice: 22,
+        keywords: ['sancerre', 'sauvignon blanc', 'pinot noir', 'loire', 'volcanic/mineral', 'citrus/stone fruit'],
+        whatToTaste: 'Sancerre Le Rochoy (Silex) & Sancerre Rouge',
+        baseInsight: 'Single-vineyard flint-soil Sancerre delivering vibrant citrus zest, gunflint minerality, and delicate red-berried Pinot Noir.'
+      },
+      {
+        id: 'k-54',
+        name: 'Champagne André Clouet',
+        booth: 'K 54',
+        aisle: 'K',
+        aisleOrder: 1154,
+        zoneId: 'zone-3',
+        region: 'Champagne',
+        appellations: ['Champagne Grand Cru Bouzy', 'Champagne Silver Brut Nature', 'Champagne Rosé'],
+        grapes: ['Pinot Noir', 'Chardonnay'],
+        styles: ['sparkling'],
+        palateWeight: 'Medium • Pinot-Driven Bubbles',
+        classification: 'discovery',
+        farming: 'HVE',
+        isBio: false,
+        isMedal: true,
+        medalLabel: '2026 Concours Gold',
+        priceBracket: 'over_25',
+        priceLabel: '€32 – €55',
+        avgPrice: 39,
+        keywords: ['champagne', 'bouzy', 'grand cru', 'pinot noir', 'sparkling', 'red berry jam'],
+        whatToTaste: 'Grande Réserve Grand Cru Bouzy & Un Jour de 1911',
+        baseInsight: 'Rich, gastronomic Grand Cru Pinot Noir Champagne from Bouzy with red-berry depth and creamy mousse.'
+      },
+      {
+        id: 'l-15',
+        name: 'Domaine de l’Idylle',
+        booth: 'L 15',
+        aisle: 'L',
+        aisleOrder: 1215,
+        zoneId: 'zone-3',
+        region: 'Savoie – Bugey',
+        appellations: ['Vin de Savoie Cruet', 'Mondeuse d’Arbin', 'Roussette de Savoie'],
+        grapes: ['Jacquère', 'Mondeuse', 'Altesse'],
+        styles: ['crisp_whites', 'light_reds'],
+        palateWeight: 'Light • Alpine Crisp',
+        classification: 'discovery',
+        farming: 'HVE',
+        isBio: false,
+        isMedal: true,
+        medalLabel: '2026 Concours Gold',
+        priceBracket: 'under_15',
+        priceLabel: '€10 – €16',
+        avgPrice: 12,
+        keywords: ['savoie', 'mondeuse', 'jacquere', 'volcanic/mineral', 'citrus/stone fruit', 'spice & garrigue'],
+        whatToTaste: 'Mondeuse d’Arbin & Roussette de Savoie',
+        baseInsight: 'Alpine freshness at unbeatable prices under €15—vibrant mountain Jacquère whites and peppery, juicy Mondeuse reds.'
+      },
+      {
+        id: 'l-40',
+        name: 'Domaine Belluard / Savoie Partner — Domaine Saint-Germain',
+        booth: 'L 40',
+        aisle: 'L',
+        aisleOrder: 1240,
+        zoneId: 'zone-3',
+        region: 'Savoie – Bugey',
+        appellations: ['Roussette de Savoie', 'Vin de Savoie Mondeuse', 'Crémant de Savoie'],
+        grapes: ['Altesse', 'Mondeuse', 'Jacquère'],
+        styles: ['crisp_whites', 'sparkling', 'light_reds'],
+        palateWeight: 'Light-Medium • Glacial Mineral',
+        classification: 'discovery',
+        farming: 'Biodynamie & Bio',
+        isBio: true,
+        isMedal: false,
+        medalLabel: '',
+        priceBracket: '15_to_25',
+        priceLabel: '€14 – €24',
+        avgPrice: 18,
+        keywords: ['savoie', 'altesse', 'volcanic/mineral', 'citrus/stone fruit', 'biodynamic'],
+        whatToTaste: 'Roussette de Savoie Blanc & Mondeuse Vieilles Vignes',
+        baseInsight: 'Certified biodynamic alpine winemaking showcasing high-altitude floral Altesse whites and silky mountain reds.'
+      },
+      {
+        id: 'm-21',
+        name: 'Domaine de Poulvarel',
+        booth: 'M 21',
+        aisle: 'M',
+        aisleOrder: 1321,
+        zoneId: 'zone-4',
+        region: 'Vallée du Rhône / Languedoc',
+        appellations: ['IGP Coteaux du Pont du Gard', 'Costières de Nîmes'],
+        grapes: ['Grenache', 'Syrah', 'Roussanne'],
+        styles: ['jammy_reds', 'rich_whites'],
+        palateWeight: 'Medium • 100% Pure Grenache',
+        classification: 'discovery',
+        farming: 'Bio & HVE',
+        isBio: true,
+        isMedal: true,
+        medalLabel: '2026 Concours Gold',
+        priceBracket: 'under_15',
+        priceLabel: '€11 – €18',
+        avgPrice: 13,
+        keywords: ['100% grenache', 'grenache', 'pont du gard', 'costieres de nimes', 'red berry jam', 'silky tannins'],
+        whatToTaste: 'IGP Coteaux du Pont du Gard (100% Grenache) & Costières de Nîmes Rouge',
+        baseInsight: 'Ask specifically for their single-varietal 100% Grenache—pure, unadulterated jammy red fruit with a lush, round texture under €15.'
+      },
+      {
+        id: 'm-48',
+        name: 'Domaine La Suffrène',
+        booth: 'M 48',
+        aisle: 'M',
+        aisleOrder: 1348,
+        zoneId: 'zone-4',
+        region: 'Provence – Corse',
+        appellations: ['Bandol Rouge', 'Bandol Rosé'],
+        grapes: ['Mourvèdre', 'Grenache', 'Cinsault'],
+        styles: ['bold_reds'],
+        palateWeight: 'Full • Structured Bandol',
+        classification: 'classic',
+        farming: 'Bio',
+        isBio: true,
+        isMedal: false,
+        medalLabel: '',
+        priceBracket: 'over_25',
+        priceLabel: '€24 – €38',
+        avgPrice: 28,
+        keywords: ['bandol', 'mourvedre', 'provence', 'bold', 'spice & garrigue'],
+        whatToTaste: 'Bandol Rouge Tradition & Cuvée Les Lauves',
+        baseInsight: 'Benchmark coastal Mourvèdre built for the cellar—richly structured with dark spices, garrigue, and noble tannins.'
+      },
+      {
+        id: 'n-4',
+        name: 'Château Mangot – Château La Brande',
+        booth: 'N 4',
+        aisle: 'N',
+        aisleOrder: 1404,
+        zoneId: 'zone-4',
+        region: 'Bordeaux',
+        appellations: ['Castillon Côtes de Bordeaux', 'Saint-Émilion Grand Cru'],
+        grapes: ['Merlot', 'Cabernet Franc', 'Cabernet Sauvignon'],
+        styles: ['jammy_reds', 'bold_reds'],
+        palateWeight: 'Medium • Silky Biodynamic Merlot',
+        classification: 'classic',
+        farming: 'Biodynamie & Bio',
+        isBio: true,
+        isMedal: true,
+        medalLabel: '2026 Concours Gold',
+        priceBracket: '15_to_25',
+        priceLabel: '€17 – €28',
+        avgPrice: 21,
+        keywords: ['merlot', 'castillon', 'bordeaux', 'red berry jam', 'silky tannins', 'cherry', 'plum'],
+        whatToTaste: 'Castillon Côtes de Bordeaux Cuvée Todeschini',
+        baseInsight: 'Biodynamic Right Bank Merlot/Cabernet Franc bursting with vibrant red cherry and plum fruit, zero austerity, and remarkable mid-palate silkiness.'
+      },
+      {
+        id: 'n-33',
+        name: 'Domaine Jean-Louis Chavy',
+        booth: 'N 33',
+        aisle: 'N',
+        aisleOrder: 1433,
+        zoneId: 'zone-4',
+        region: 'Bourgogne',
+        appellations: ['Puligny-Montrachet', 'Bourgogne Blanc', 'Saint-Aubin 1er Cru'],
+        grapes: ['Chardonnay'],
+        styles: ['rich_whites', 'crisp_whites'],
+        palateWeight: 'Medium • Oaked White Burgundy',
+        classification: 'classic',
+        farming: 'HVE',
+        isBio: false,
+        isMedal: false,
+        medalLabel: '',
+        priceBracket: 'over_25',
+        priceLabel: '€26 – €65',
+        avgPrice: 42,
+        keywords: ['puligny-montrachet', 'chardonnay', 'burgundy', 'citrus/stone fruit', 'volcanic/mineral'],
+        whatToTaste: 'Bourgogne Chardonnay & Puligny-Montrachet',
+        baseInsight: 'Archetypal Côte de Beaune white Burgundy balancing toasted hazelnut barrel richness with crystalline limestone poise.'
+      },
+      {
+        id: 'n-61',
+        name: 'Château Léoville / Médoc Partner — Château Paloumey',
+        booth: 'N 61',
+        aisle: 'N',
+        aisleOrder: 1461,
+        zoneId: 'zone-4',
+        region: 'Bordeaux',
+        appellations: ['Haut-Médoc Cru Bourgeois Supérieur', 'Margaux', 'Moulis-en-Médoc'],
+        grapes: ['Cabernet Sauvignon', 'Merlot', 'Cabernet Franc'],
+        styles: ['bold_reds'],
+        palateWeight: 'Full • Classic Left Bank',
+        classification: 'classic',
+        farming: 'Bio',
+        isBio: true,
+        isMedal: true,
+        medalLabel: '2026 Concours Gold',
+        priceBracket: '15_to_25',
+        priceLabel: '€18 – €34',
+        avgPrice: 24,
+        keywords: ['haut-medoc', 'cabernet sauvignon', 'bordeaux', 'margaux', 'bold'],
+        whatToTaste: 'Haut-Médoc Cru Bourgeois & Margaux Les Ailes de Paloumey',
+        baseInsight: 'Certified organic Left Bank Cabernet Sauvignon offering classic cedar, cassis, and structured gravelly elegance.'
+      },
+      {
+        id: 'o-19',
+        name: 'Château Raymond-Lafon',
+        booth: 'O 19',
+        aisle: 'O',
+        aisleOrder: 1519,
+        zoneId: 'zone-4',
+        region: 'Bordeaux',
+        appellations: ['Sauternes'],
+        grapes: ['Sémillon', 'Sauvignon Blanc'],
+        styles: ['sweet_spirits'],
+        palateWeight: 'Rich Sweet • Botrytis Gold',
+        classification: 'classic',
+        farming: 'HVE',
+        isBio: false,
+        isMedal: true,
+        medalLabel: '2026 Concours Gold',
+        priceBracket: 'over_25',
+        priceLabel: '€28 – €49',
+        avgPrice: 36,
+        keywords: ['sauternes', 'sweet', 'citrus/stone fruit', 'semillon'],
+        whatToTaste: 'Sauternes Grand Vin (Half-bottles & 75cl)',
+        baseInsight: 'Neighboring Château d’Yquem—opulent candied apricot, saffron, and acacia honey balanced by vibrant acidity.'
+      },
+      {
+        id: 'o-44',
+        name: 'Domaine Cauhapé',
+        booth: 'O 44',
+        aisle: 'O',
+        aisleOrder: 1544,
+        zoneId: 'zone-4',
+        region: 'Sud-Ouest',
+        appellations: ['Jurançon Sec', 'Jurançon Moelleux', 'Vendanges Tardives'],
+        grapes: ['Gros Manseng', 'Petit Manseng'],
+        styles: ['rich_whites', 'sweet_spirits', 'crisp_whites'],
+        palateWeight: 'Medium-Full • Exotic Manseng',
+        classification: 'discovery',
+        farming: 'HVE',
+        isBio: false,
+        isMedal: true,
+        medalLabel: '2026 Concours Gold',
+        priceBracket: '15_to_25',
+        priceLabel: '€14 – €32',
+        avgPrice: 21,
+        keywords: ['jurancon', 'petit manseng', 'southwest', 'citrus/stone fruit', 'sweet'],
+        whatToTaste: 'Jurançon Sec Chant des Vignes & Ballet d’Octobre',
+        baseInsight: 'Pyrenean foothill Petit Manseng bursting with mango, pineapple, and electric citrus acidity in both dry and sweet styles.'
+      },
+      {
+        id: 'p-7',
+        name: 'Domaine de la Mordorée',
+        booth: 'P 7',
+        aisle: 'P',
+        aisleOrder: 1607,
+        zoneId: 'zone-4',
+        region: 'Vallée du Rhône',
+        appellations: ['Lirac', 'Châteauneuf-du-Pape', 'Côtes du Rhône', 'Tavel'],
+        grapes: ['Grenache', 'Syrah', 'Mourvèdre'],
+        styles: ['jammy_reds', 'bold_reds'],
+        palateWeight: 'Medium-Full • Opulent Velvety',
+        classification: 'classic',
+        farming: 'Biodynamie & Bio',
+        isBio: true,
+        isMedal: true,
+        medalLabel: '2026 Concours Gold',
+        priceBracket: '15_to_25',
+        priceLabel: '€16 – €45',
+        avgPrice: 24,
+        keywords: ['lirac', 'mordoree', 'grenache', 'chateauneuf', 'red berry jam', 'silky tannins', 'spice & garrigue'],
+        whatToTaste: 'Lirac La Dame Rousse, Lirac La Reine des Bois & Châteauneuf-du-Pape',
+        baseInsight: 'One of the Southern Rhône’s standout biodynamic estates—famed for explosive red-berry jam aromas and opulent, velvety richness.'
+      },
+      {
+        id: 'p-31',
+        name: 'Château de Laubade',
+        booth: 'P 31',
+        aisle: 'P',
+        aisleOrder: 1631,
+        zoneId: 'zone-4',
+        region: 'Sud-Ouest',
+        appellations: ['Bas-Armagnac', 'Floc de Gascogne'],
+        grapes: ['Ugni Blanc', 'Folle Blanche', 'Baco'],
+        styles: ['sweet_spirits'],
+        palateWeight: 'Digestif • Aged Bas-Armagnac',
+        classification: 'discovery',
+        farming: 'HVE',
+        isBio: false,
+        isMedal: true,
+        medalLabel: '2026 Concours Gold',
+        priceBracket: 'over_25',
+        priceLabel: '€26 – €65',
+        avgPrice: 38,
+        keywords: ['armagnac', 'bas-armagnac', 'floc de gascogne', 'spirits', 'digestif'],
+        whatToTaste: 'Bas-Armagnac VSOP, XO & Floc de Gascogne Blanc',
+        baseInsight: 'Premier Bas-Armagnac house offering silky, cacao-and-prune aged eaux-de-vie—an unforgettable finale to your salon tour.'
+      },
+      {
+        id: 'q-17',
+        name: 'Domaine de la Ville Rouge',
+        booth: 'Q 17',
+        aisle: 'Q',
+        aisleOrder: 1717,
+        zoneId: 'zone-4',
+        region: 'Vallée du Rhône',
+        appellations: ['Crozes-Hermitage', 'Saint-Joseph'],
+        grapes: ['Syrah', 'Marsanne'],
+        styles: ['jammy_reds', 'light_reds', 'rich_whites'],
+        palateWeight: 'Medium • Juicy Biodynamic Syrah',
+        classification: 'discovery',
+        farming: 'Biodynamie & Bio',
+        isBio: true,
+        isMedal: false,
+        medalLabel: '',
+        priceBracket: '15_to_25',
+        priceLabel: '€18 – €28',
+        avgPrice: 22,
+        keywords: ['syrah', 'crozes-hermitage', 'northern rhone', 'red berry jam', 'silky tannins', 'spice & garrigue'],
+        whatToTaste: 'Crozes-Hermitage Inspiration & Crozes-Hermitage Blanc',
+        baseInsight: 'Sébastien Girard’s biodynamic Crozes-Hermitage showcases juicy, vibrant red-berried Syrah with a supple, silky medium body.'
+      },
+      {
+        id: 'q-29',
+        name: 'Domaine Sylvain Pataille',
+        booth: 'Q 29',
+        aisle: 'Q',
+        aisleOrder: 1729,
+        zoneId: 'zone-4',
+        region: 'Bourgogne',
+        appellations: ['Marsannay Rouge', 'Marsannay Rosé', 'Bourgogne Aligoté'],
+        grapes: ['Pinot Noir', 'Aligoté'],
+        styles: ['light_reds', 'crisp_whites'],
+        palateWeight: 'Light-Medium • Electric Pinot Noir',
+        classification: 'discovery',
+        farming: 'Biodynamie & Bio',
+        isBio: true,
+        isMedal: false,
+        medalLabel: '',
+        priceBracket: 'over_25',
+        priceLabel: '€24 – €42',
+        avgPrice: 30,
+        keywords: ['pinot noir', 'marsannay', 'burgundy', 'aligote', 'volcanic/mineral'],
+        whatToTaste: 'Marsannay Rouge & Bourgogne Aligoté Clos du Roy',
+        baseInsight: 'Cult Côte de Nuits vigneron crafting electric, pure-fruited Pinot Noir and tension-filled old-vine Aligoté.'
+      },
+      {
+        id: 'q-48',
+        name: 'Domaine de la Rectorie',
+        booth: 'Q 48',
+        aisle: 'Q',
+        aisleOrder: 1748,
+        zoneId: 'zone-4',
+        region: 'Languedoc-Roussillon',
+        appellations: ['Banyuls', 'Banyuls Grand Cru', 'Collioure Rouge'],
+        grapes: ['Grenache Noir', 'Carignan'],
+        styles: ['sweet_spirits', 'bold_reds'],
+        palateWeight: 'Rich Fortified • Banyuls & Collioure',
+        classification: 'discovery',
+        farming: 'HVE',
+        isBio: false,
+        isMedal: true,
+        medalLabel: '2026 Concours Gold',
+        priceBracket: '15_to_25',
+        priceLabel: '€19 – €34',
+        avgPrice: 25,
+        keywords: ['banyuls', 'collioure', 'grenache', 'red berry jam', 'sweet', 'spice & garrigue'],
+        whatToTaste: 'Banyuls Thérèse Reig & Collioure Côté Mer',
+        baseInsight: 'Schist-slope coastal Grenache yielding lush, cacao-and-black-cherry Banyuls—sensational alongside dark chocolate.'
+      }
+    ];
+
+    // Exact 14-booth curated route IDs for the Jammy Red-Fruit & Silky Texture preset
+    const JAMMY_PRESET_IDS = [
+      'c-16', 'e-20', 'f-9', 'g-74',
+      'h-8', 'h-25',
+      'j-19', 'j-20', 'j-74', 'j-78',
+      'm-21', 'n-4', 'p-7', 'q-17'
+    ];
+
+    // =========================================================================
+    // 4-STEP QUESTIONNAIRE DEFINITIONS
+    // =========================================================================
+    const QUIZ_STEPS = [
+      {
+        step: 1,
+        title: 'What styles of wine or spirits do you usually enjoy?',
+        subtitle: 'Select all flavor profiles that appeal to you, tap quick flavor tags, or use the 1-tap preset below.',
+        options: [
+          {
+            id: 'jammy_reds',
+            title: 'Jammy & Richly Textured Medium-Bodied Reds',
+            desc: 'Lush red berry jam on nose & palate, medium-bodied, silky tannins (Grenache, Merlot, Gamay).',
+            icon: 'flame'
+          },
+          {
+            id: 'bold_reds',
+            title: 'Bold & Structured Reds',
+            desc: 'Deep dark fruit, spice, grip & cellar-worthy structure (Cabernet, Mourvèdre, Malbec).',
+            icon: 'shield'
+          },
+          {
+            id: 'light_reds',
+            title: 'Light & Juicy Reds',
+            desc: 'Vibrant red berries, floral lift, refreshing acidity & low tannins (Pinot Noir, Poulsard, Cab Franc).',
+            icon: 'feather'
+          },
+          {
+            id: 'crisp_whites',
+            title: 'Crisp & Mineral Whites',
+            desc: 'Zesty citrus, wet stone & saline freshness (Chablis, Sancerre, Muscadet, Dry Riesling).',
+            icon: 'droplets'
+          },
+          {
+            id: 'rich_whites',
+            title: 'Rich / Oaked Whites',
+            desc: 'Creamy, barrel-aged or savory complexity (White Burgundy, Jurançon, Jura Savagnin).',
+            icon: 'sun'
+          },
+          {
+            id: 'sparkling',
+            title: 'Sparkling (Champagne / Crémant)',
+            desc: 'Fine-beaded Champagne, Crémant d’Alsace, Crémant du Jura & Montlouis Pétillant.',
+            icon: 'sparkles'
+          },
+          {
+            id: 'sweet_spirits',
+            title: 'Sweet / Oxidative Wines & Spirits',
+            desc: 'Golden Sauternes, Banyuls, Rivesaltes Ambré & aged Bas-Armagnac.',
+            icon: 'award'
+          }
+        ],
+        flavorTags: [
+          'Red berry jam',
+          'Silky tannins',
+          'Volcanic/mineral',
+          'Citrus/stone fruit',
+          'Spice & garrigue'
+        ]
+      },
+      {
+        step: 2,
+        title: 'How do you want to balance classics vs. discoveries?',
+        subtitle: 'Choose between iconic benchmark appellations and under-the-radar regional gems.',
+        options: [
+          {
+            id: 'classics',
+            title: 'Mostly Classic Benchmarks',
+            desc: 'Iconic names like Châteauneuf-du-Pape, Saint-Émilion, Chablis, Sancerre & Champagne.',
+            icon: 'landmark'
+          },
+          {
+            id: 'balanced',
+            title: '50/50 Classics & Hidden Gems',
+            desc: 'Pair beloved benchmark estates with hidden-gem appellations sharing your favorite flavor profile.',
+            icon: 'scale'
+          },
+          {
+            id: 'discoveries',
+            title: 'Mostly Discoveries (Jura, Corsica, Southwest, Native Grapes)',
+            desc: 'Explore Jura, Savoie, Corsican Patrimonio, Cahors Malbec & single-varietal surprises.',
+            icon: 'gem'
+          },
+          {
+            id: 'no_preference',
+            title: 'Surprise Me / Balanced',
+            desc: 'Prioritize pure palate match regardless of appellation fame.',
+            icon: 'shuffle'
+          }
+        ]
+      },
+      {
+        step: 3,
+        title: 'Any preferences on farming, medals, or bottle budget?',
+        subtitle: 'Select any filters you want prioritized in your route ranking (pick multiple or keep flavor-first).',
+        options: [
+          {
+            id: 'bio',
+            title: 'Bio / Biodynamic Only',
+            desc: 'Certified organic (AB) or biodynamic (Demeter / Biodyvin) winemakers.',
+            icon: 'leaf'
+          },
+          {
+            id: 'medals',
+            title: '2026 Concours Medal Winners',
+            desc: 'Gold & Silver medal winners from the 2026 Vignerons Indépendants competition.',
+            icon: 'medal'
+          },
+          {
+            id: 'under_15',
+            title: 'Everyday Value (< €15)',
+            desc: 'High-value daily drinkers and case bargains under €15 per bottle.',
+            icon: 'tag'
+          },
+          {
+            id: '15_to_25',
+            title: 'Dinner Party Sweet Spot (€15–€25)',
+            desc: 'Artisanal cuvées and Crus in the €15–€25 sweet spot.',
+            icon: 'utensils'
+          },
+          {
+            id: 'over_25',
+            title: 'Cellar / Gift Bottles (€25+)',
+            desc: 'Flagship Châteauneuf-du-Pape, Grand Cru, Champagne & prestige bottles.',
+            icon: 'crown'
+          },
+          {
+            id: 'no_strict_filter',
+            title: 'No Strict Filter — Prioritize Flavor Profile',
+            desc: 'Focus 100% on matching your exact taste and texture preferences.',
+            icon: 'heart'
+          }
+        ]
+      },
+      {
+        step: 4,
+        title: 'What does your salon visit look like?',
+        subtitle: 'We’ll size your sequential Allée C → Q itinerary to fit your schedule.',
+        options: [
+          {
+            id: 'express_8',
+            title: 'Focused 8-Stop Express Route (2h)',
+            desc: 'High-impact 2-hour visit hitting your top 8 highest-scoring stands in aisle order.',
+            icon: 'zap'
+          },
+          {
+            id: 'balanced_14',
+            title: 'Balanced 14-Stop Route (Half-Day)',
+            desc: '4–5 hour tour balancing icons, discoveries, and a halfway gastronomy reset.',
+            icon: 'map'
+          },
+          {
+            id: 'deep_20',
+            title: 'Deep-Dive 20+ Stop Route (Full Day)',
+            desc: 'Full-day immersion across Allées C–Q with trolley/GEODIS case-buying hubs.',
+            icon: 'layers'
+          }
+        ]
+      }
+    ];
+
+    const STORAGE_KEY = 'carnet_degustation_2026_v3';
+
+    // =========================================================================
+    // APPLICATION STATE
+    // =========================================================================
+    let state = {
+      hasCompletedQuiz: false,
+      currentStep: 1,
+      activeTab: 'route',
+      answers: {
+        styles: ['jammy_reds'],
+        flavorTags: ['Red berry jam', 'Silky tannins'],
+        customText: '',
+        balance: 'no_preference',
+        filters: ['no_strict_filter'],
+        visitSize: 'balanced_14'
+      },
+      routeIds: [],
+      logs: {}, // { [id]: { tasted, rating, bottles, notes } }
+      activeZone: 'all',
+      activeRouteFilter: 'all'
+    };
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === 'object') {
+            state = {
+              ...state,
+              ...parsed,
+              answers: { ...state.answers, ...(parsed.answers || {}) },
+              logs: parsed.logs || {}
+            };
+          }
+        }
+      } catch (e) {
+        console.warn('localStorage load failed:', e);
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {
+        console.warn('localStorage save failed:', e);
+      }
+    }
+
+    function getLog(id) {
+      if (!state.logs[id]) {
+        state.logs[id] = { tasted: false, rating: 0, bottles: 0, notes: '' };
+      }
+      return state.logs[id];
+    }
+
+    // =========================================================================
+    // TOAST & MODAL HELPERS
+    // =========================================================================
+    let toastTimeout = null;
+    function showToast(msg) {
+      const banner = document.getElementById('toastBanner');
+      document.getElementById('toastText').textContent = msg;
+      banner.classList.remove('opacity-0', 'translate-y-2');
+      banner.classList.add('opacity-100', 'translate-y-0');
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        banner.classList.add('opacity-0', 'translate-y-2');
+        banner.classList.remove('opacity-100', 'translate-y-0');
+      }, 2200);
+    }
+
+    function openModal(id) {
+      const m = document.getElementById(id);
+      m.classList.remove('hidden');
+      m.classList.add('flex');
+      lucide.createIcons();
+    }
+
+    function closeModal(id) {
+      const m = document.getElementById(id);
+      m.classList.add('hidden');
+      m.classList.remove('flex');
+    }
+
+    // =========================================================================
+    // 4-STEP ONBOARDING QUESTIONNAIRE ENGINE
+    // =========================================================================
+    function startQuiz(keepExistingAnswers = false) {
+      state.hasCompletedQuiz = false;
+      state.currentStep = 1;
+      if (!keepExistingAnswers) {
+        state.answers = {
+          styles: ['jammy_reds'],
+          flavorTags: ['Red berry jam', 'Silky tannins'],
+          customText: '',
+          balance: 'no_preference',
+          filters: ['no_strict_filter'],
+          visitSize: 'balanced_14'
+        };
+      }
+      document.getElementById('quizView').classList.remove('hidden');
+      document.getElementById('dashboardView').classList.add('hidden');
+      document.getElementById('dashboardView').classList.remove('flex');
+      document.getElementById('headerRetakeBtn').classList.add('hidden');
+      document.getElementById('headerExportBtn').classList.add('hidden');
+      renderQuizStep();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function applyInstantJammyPreset() {
+      state.answers = {
+        styles: ['jammy_reds'],
+        flavorTags: ['Red berry jam', 'Silky tannins'],
+        customText: 'Red wine with lots of jammy, red fruit flavors on the nose, followed by more of the same on the palate. Medium-bodied and richly textured.',
+        balance: 'no_preference',
+        filters: ['no_strict_filter'],
+        visitSize: 'balanced_14'
+      };
+      state.routeIds = [...JAMMY_PRESET_IDS];
+      state.hasCompletedQuiz = true;
+      state.activeTab = 'route';
+      state.activeZone = 'all';
+      state.activeRouteFilter = 'all';
+      saveState();
+      showDashboard();
+      showToast('Loaded your 14-booth Jammy Red Fruit & Silky Reds route!');
+    }
+
+    function renderQuizStep() {
+      const stepCfg = QUIZ_STEPS[state.currentStep - 1];
+      const pct = state.currentStep * 25;
+
+      document.getElementById('quizStepCounter').textContent = `Step ${state.currentStep} of 4`;
+      document.getElementById('quizStepPercent').textContent = `${pct}% Complete`;
+      document.getElementById('quizProgressBar').style.width = `${pct}%`;
+
+      document.getElementById('quizBackBtn').disabled = state.currentStep === 1;
+
+      const nextLabel = document.getElementById('quizNextLabel');
+      const nextIcon = document.getElementById('quizNextIcon');
+      if (state.currentStep === 4) {
+        nextLabel.textContent = 'Generate My Personalized Route';
+        nextIcon.setAttribute('data-lucide', 'sparkles');
+      } else {
+        nextLabel.textContent = 'Next Question';
+        nextIcon.setAttribute('data-lucide', 'arrow-right');
+      }
+
+      const body = document.getElementById('quizStepBody');
+      body.classList.remove('animate-step');
+      void body.offsetWidth;
+      body.classList.add('animate-step');
+
+      let html = '';
+
+      if (stepCfg.step === 1) {
+        html += `
+          <!-- 1-Tap Instant Preset Callout -->
+          <div class="mb-5 p-3.5 rounded-xl bg-goldSoft border border-gold/45 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div class="flex items-start gap-2.5">
+              <i data-lucide="sparkles" class="w-4 h-4 text-gold shrink-0 mt-0.5"></i>
+              <div>
+                <span class="block text-xs font-bold text-charcoal">Saved Sommelier Profile Ready</span>
+                <span class="text-[11px] text-inkMuted">Jump straight into your curated 14-booth route for jammy, red-fruit, medium-bodied &amp; richly textured reds.</span>
+              </div>
+            </div>
+            <button
+              type="button"
+              onclick="applyInstantJammyPreset()"
+              class="shrink-0 px-3.5 py-2.5 rounded-xl bg-bordeaux hover:bg-bordeauxHover text-white text-xs font-semibold shadow-2xs transition cursor-pointer"
+            >
+              Instant Preset: Jammy Red Fruit &amp; Silky Reds (14 Booths) →
+            </button>
+          </div>
+        `;
+      }
+
+      html += `
+        <div class="mb-4">
+          <h3 class="font-serif text-2xl sm:text-[26px] font-bold text-charcoal leading-snug">${stepCfg.title}</h3>
+          <p class="text-xs sm:text-sm text-inkMuted mt-1">${stepCfg.subtitle}</p>
+        </div>
+      `;
+
+      if (stepCfg.step === 1) {
+        html += `
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            ${stepCfg.options.map(opt => {
+              const selected = state.answers.styles.includes(opt.id);
+              return `
+                <button
+                  type="button"
+                  onclick="toggleQuizStyle('${opt.id}')"
+                  class="text-left p-3.5 rounded-xl border transition flex items-start gap-3 cursor-pointer ${
+                    selected
+                      ? 'bg-bordeaux text-white border-bordeaux shadow-xs'
+                      : 'bg-ivory hover:bg-ivoryDeep/70 text-charcoal border-linen'
+                  }"
+                >
+                  <div class="w-8 h-8 rounded-lg flex items-center justify-center shrink-0 mt-0.5 ${
+                    selected ? 'bg-white/15 text-goldSoft' : 'bg-white text-bordeaux border border-linen'
+                  }">
+                    <i data-lucide="${opt.icon}" class="w-4 h-4"></i>
+                  </div>
+                  <div class="flex-1 min-w-0">
+                    <div class="flex items-center justify-between gap-2">
+                      <span class="font-semibold text-xs sm:text-sm leading-snug">${opt.title}</span>
+                      <i data-lucide="${selected ? 'check-circle-2' : 'circle'}" class="w-4 h-4 shrink-0 ${selected ? 'text-goldSoft' : 'text-linen'}"></i>
+                    </div>
+                    <p class="text-[11px] mt-1 leading-relaxed ${selected ? 'text-white/85' : 'text-inkMuted'}">${opt.desc}</p>
+                  </div>
+                </button>
+              `;
+            }).join('')}
+          </div>
+
+          <!-- Quick-Tap Flavor Tags -->
+          <div class="mt-4 pt-4 border-t border-linen space-y-2">
+            <span class="block text-xs font-semibold text-charcoal">Quick-tap flavor &amp; texture tags:</span>
+            <div class="flex flex-wrap gap-1.5">
+              ${stepCfg.flavorTags.map(tag => {
+                const active = (state.answers.flavorTags || []).includes(tag);
+                return `
+                  <button
+                    type="button"
+                    onclick="toggleFlavorTag('${tag}')"
+                    class="px-3 py-1.5 rounded-full text-xs font-medium border transition cursor-pointer ${
+                      active
+                        ? 'bg-charcoal text-white border-charcoal'
+                        : 'bg-ivory hover:bg-ivoryDeep text-charcoal border-linen'
+                    }"
+                  >
+                    ${active ? '✓ ' : '+ '}${tag}
+                  </button>
+                `;
+              }).join('')}
+            </div>
+          </div>
+
+          <!-- Custom Free-Text Input -->
+          <div class="mt-4 space-y-1.5">
+            <label for="customPalateTextarea" class="block text-xs font-semibold text-charcoal">
+              Custom palate note (optional):
+            </label>
+            <textarea
+              id="customPalateTextarea"
+              rows="2"
+              oninput="state.answers.customText = this.value"
+              placeholder="E.g., Lots of jammy red fruit on the nose, medium-bodied and richly textured..."
+              class="w-full p-3 rounded-xl bg-ivory border border-linen text-xs sm:text-sm text-charcoal placeholder:text-inkMuted/65 focus:outline-none focus:border-bordeaux transition"
+            >${escapeHtml(state.answers.customText || '')}</textarea>
+          </div>
+        `;
+      } else if (stepCfg.step === 2) {
+        html += `
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            ${stepCfg.options.map(opt => {
+              const selected = state.answers.balance === opt.id;
+              return `
+                <button
+                  type="button"
+                  onclick="state.answers.balance = '${opt.id}'; renderQuizStep();"
+                  class="text-left p-4 rounded-xl border transition flex items-start gap-3 cursor-pointer ${
+                    selected
+                      ? 'bg-bordeaux text-white border-bordeaux shadow-xs'
+                      : 'bg-ivory hover:bg-ivoryDeep/70 text-charcoal border-linen'
+                  }"
+                >
+                  <div class="w-9 h-9 rounded-lg flex items-center justify-center shrink-0 ${
+                    selected ? 'bg-white/15 text-goldSoft' : 'bg-white text-bordeaux border border-linen'
+                  }">
+                    <i data-lucide="${opt.icon}" class="w-4 h-4"></i>
+                  </div>
+                  <div class="flex-1">
+                    <div class="flex items-center justify-between gap-2">
+                      <span class="font-semibold text-sm">${opt.title}</span>
+                      <i data-lucide="${selected ? 'check-circle-2' : 'circle'}" class="w-4 h-4 shrink-0 ${selected ? 'text-goldSoft' : 'text-linen'}"></i>
+                    </div>
+                    <p class="text-xs mt-1 leading-relaxed ${selected ? 'text-white/85' : 'text-inkMuted'}">${opt.desc}</p>
+                  </div>
+                </button>
+              `;
+            }).join('')}
+          </div>
+        `;
+      } else if (stepCfg.step === 3) {
+        html += `
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            ${stepCfg.options.map(opt => {
+              const selected = state.answers.filters.includes(opt.id);
+              return `
+                <button
+                  type="button"
+                  onclick="toggleQuizFilter('${opt.id}')"
+                  class="text-left p-3.5 rounded-xl border transition flex items-start gap-3 cursor-pointer ${
+                    selected
+                      ? 'bg-bordeaux text-white border-bordeaux shadow-xs'
+                      : 'bg-ivory hover:bg-ivoryDeep/70 text-charcoal border-linen'
+                  }"
+                >
+                  <div class="w-8 h-8 rounded-lg flex items-center justify-center shrink-0 mt-0.5 ${
+                    selected ? 'bg-white/15 text-goldSoft' : 'bg-white text-gold border border-linen'
+                  }">
+                    <i data-lucide="${opt.icon}" class="w-4 h-4"></i>
+                  </div>
+                  <div class="flex-1">
+                    <div class="flex items-center justify-between gap-2">
+                      <span class="font-semibold text-xs sm:text-sm">${opt.title}</span>
+                      <i data-lucide="${selected ? 'check-circle-2' : 'circle'}" class="w-4 h-4 shrink-0 ${selected ? 'text-goldSoft' : 'text-linen'}"></i>
+                    </div>
+                    <p class="text-[11px] mt-1 leading-relaxed ${selected ? 'text-white/85' : 'text-inkMuted'}">${opt.desc}</p>
+                  </div>
+                </button>
+              `;
+            }).join('')}
+          </div>
+        `;
+      } else if (stepCfg.step === 4) {
+        html += `
+          <div class="grid grid-cols-1 gap-3">
+            ${stepCfg.options.map(opt => {
+              const selected = state.answers.visitSize === opt.id;
+              return `
+                <button
+                  type="button"
+                  onclick="state.answers.visitSize = '${opt.id}'; renderQuizStep();"
+                  class="text-left p-4 rounded-xl border transition flex items-center gap-3.5 cursor-pointer ${
+                    selected
+                      ? 'bg-bordeaux text-white border-bordeaux shadow-xs'
+                      : 'bg-ivory hover:bg-ivoryDeep/70 text-charcoal border-linen'
+                  }"
+                >
+                  <div class="w-10 h-10 rounded-xl flex items-center justify-center shrink-0 ${
+                    selected ? 'bg-white/15 text-goldSoft' : 'bg-white text-bordeaux border border-linen'
+                  }">
+                    <i data-lucide="${opt.icon}" class="w-5 h-5"></i>
+                  </div>
+                  <div class="flex-1">
+                    <div class="flex items-center justify-between gap-2">
+                      <span class="font-serif text-lg font-bold">${opt.title}</span>
+                      <i data-lucide="${selected ? 'check-circle-2' : 'circle'}" class="w-5 h-5 shrink-0 ${selected ? 'text-goldSoft' : 'text-linen'}"></i>
+                    </div>
+                    <p class="text-xs mt-0.5 leading-relaxed ${selected ? 'text-white/85' : 'text-inkMuted'}">${opt.desc}</p>
+                  </div>
+                </button>
+              `;
+            }).join('')}
+          </div>
+        `;
+      }
+
+      body.innerHTML = html;
+      lucide.createIcons();
+    }
+
+    function toggleQuizStyle(styleId) {
+      let arr = [...state.answers.styles];
+      if (arr.includes(styleId)) {
+        arr = arr.filter(x => x !== styleId);
+      } else {
+        arr.push(styleId);
+      }
+      if (arr.length === 0) arr = ['jammy_reds'];
+      state.answers.styles = arr;
+      renderQuizStep();
+    }
+
+    function toggleFlavorTag(tag) {
+      let tags = [...(state.answers.flavorTags || [])];
+      if (tags.includes(tag)) {
+        tags = tags.filter(t => t !== tag);
+      } else {
+        tags.push(tag);
+      }
+      state.answers.flavorTags = tags;
+      renderQuizStep();
+    }
+
+    function toggleQuizFilter(filterId) {
+      let arr = [...state.answers.filters];
+      if (filterId === 'no_strict_filter') {
+        arr = ['no_strict_filter'];
+      } else {
+        arr = arr.filter(x => x !== 'no_strict_filter');
+        if (arr.includes(filterId)) {
+          arr = arr.filter(x => x !== filterId);
+        } else {
+          arr.push(filterId);
+        }
+      }
+      if (arr.length === 0) arr = ['no_strict_filter'];
+      state.answers.filters = arr;
+      renderQuizStep();
+    }
+
+    function prevQuizStep() {
+      if (state.currentStep > 1) {
+        state.currentStep--;
+        renderQuizStep();
+      }
+    }
+
+    function nextQuizStep() {
+      if (state.currentStep < 4) {
+        state.currentStep++;
+        renderQuizStep();
+      } else {
+        generatePersonalizedRoute();
+      }
+    }
+
+    // =========================================================================
+    // PERSONALIZED ROUTE SCORING & SEQUENTIAL AISLE ORDERING (C -> Q)
+    // =========================================================================
+    function generatePersonalizedRoute() {
+      const { styles, flavorTags, customText, balance, filters, visitSize } = state.answers;
+      const targetCount = visitSize === 'express_8' ? 8 : visitSize === 'deep_20' ? 20 : 14;
+
+      // Exact match shortcut for the user's signature Jammy Red Fruit profile
+      const isPureJammyBalanced =
+        styles.length === 1 &&
+        styles[0] === 'jammy_reds' &&
+        filters.includes('no_strict_filter') &&
+        (balance === 'no_preference' || balance === 'balanced') &&
+        targetCount === 14;
+
+      if (isPureJammyBalanced) {
+        state.routeIds = [...JAMMY_PRESET_IDS];
+        state.hasCompletedQuiz = true;
+        state.activeTab = 'route';
+        state.activeZone = 'all';
+        state.activeRouteFilter = 'all';
+        saveState();
+        showDashboard();
+        showToast('Built your 14-booth Allée C → Q tasting route!');
+        return;
+      }
+
+      const searchBlob = [
+        ...(flavorTags || []),
+        customText || ''
+      ].join(' ').toLowerCase();
+
+      const scored = EXHIBITORS_DB.map(ex => {
+        let score = 0;
+
+        // 1. Primary Style Match
+        const styleMatches = ex.styles.filter(s => styles.includes(s)).length;
+        if (styleMatches > 0) {
+          score += 50 + (styleMatches - 1) * 14;
+        } else {
+          score -= 18;
+        }
+
+        // 2. Flavor Tags & Custom Text Match
+        if (searchBlob.trim()) {
+          ex.keywords.forEach(kw => {
+            if (searchBlob.includes(kw)) score += 9;
+          });
+        }
+
+        // 3. Classics vs Discoveries Balance
+        if (balance === 'classics' && ex.classification === 'classic') score += 16;
+        if (balance === 'discoveries' && ex.classification === 'discovery') score += 16;
+        if (balance === 'balanced' || balance === 'no_preference') score += 8;
+
+        // 4. Farming, Medals & Budget Preferences
+        if (!filters.includes('no_strict_filter')) {
+          if (filters.includes('bio') && ex.isBio) score += 15;
+          if (filters.includes('medals') && ex.isMedal) score += 15;
+          if (filters.includes('under_15') && ex.priceBracket === 'under_15') score += 15;
+          if (filters.includes('15_to_25') && ex.priceBracket === '15_to_25') score += 15;
+          if (filters.includes('over_25') && ex.priceBracket === 'over_25') score += 15;
+        }
+
+        return { ex, score };
+      });
+
+      scored.sort((a, b) => {
+        if (b.score !== a.score) return b.score - a.score;
+        return a.ex.aisleOrder - b.ex.aisleOrder;
+      });
+
+      const selected = scored.slice(0, targetCount).map(item => item.ex);
+      selected.sort((a, b) => a.aisleOrder - b.aisleOrder);
+
+      state.routeIds = selected.map(ex => ex.id);
+      state.hasCompletedQuiz = true;
+      state.activeTab = 'route';
+      state.activeZone = 'all';
+      state.activeRouteFilter = 'all';
+      saveState();
+
+      showDashboard();
+      showToast(`Built your ${selected.length}-stop Allée C → Q tasting route!`);
+    }
+
+    function buildTailoredWhyNote(ex) {
+      const { styles, filters } = state.answers;
+      const highlights = [];
+
+      if (styles.includes('jammy_reds') && ex.styles.includes('jammy_reds')) {
+        highlights.push('Matches your jammy red-fruit & silky texture profile');
+      } else if (styles.includes('bold_reds') && ex.styles.includes('bold_reds')) {
+        highlights.push('Delivers the structured depth you enjoy');
+      } else if (styles.includes('light_reds') && ex.styles.includes('light_reds')) {
+        highlights.push('Vibrant, juicy red-berry lift');
+      } else if (styles.includes('crisp_whites') && ex.styles.includes('crisp_whites')) {
+        highlights.push('Crisp mineral precision');
+      } else if (styles.includes('rich_whites') && ex.styles.includes('rich_whites')) {
+        highlights.push('Richly textured white palate');
+      } else if (styles.includes('sparkling') && ex.styles.includes('sparkling')) {
+        highlights.push('Festive fine-beaded bubbles');
+      } else if (styles.includes('sweet_spirits') && ex.styles.includes('sweet_spirits')) {
+        highlights.push('Luscious sweet/fortified finale');
+      }
+
+      if (filters.includes('bio') && ex.isBio) highlights.push(`Certified ${ex.farming}`);
+      if (filters.includes('medals') && ex.isMedal) highlights.push(ex.medalLabel);
+      if (filters.includes('under_15') && ex.priceBracket === 'under_15') highlights.push(`Great value (${ex.priceLabel})`);
+
+      const prefix = highlights.length > 0 ? `<strong class="text-bordeaux">${highlights.join(' • ')}:</strong> ` : '';
+      return `${prefix}${ex.baseInsight}`;
+    }
+
+    // =========================================================================
+    // COMPANION DASHBOARD & 4-TAB NAVIGATION
+    // =========================================================================
+    function showDashboard() {
+      document.getElementById('quizView').classList.add('hidden');
+      document.getElementById('dashboardView').classList.remove('hidden');
+      document.getElementById('dashboardView').classList.add('flex');
+      document.getElementById('headerRetakeBtn').classList.remove('hidden');
+      document.getElementById('headerExportBtn').classList.remove('hidden');
+
+      switchTab(state.activeTab || 'route');
+    }
+
+    function switchTab(tabName) {
+      state.activeTab = tabName;
+      saveState();
+
+      ['route', 'explore', 'cellar', 'info'].forEach(t => {
+        const panel = document.getElementById(`tabPanel-${t}`);
+        if (t === tabName) panel.classList.remove('hidden');
+        else panel.classList.add('hidden');
+      });
+
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        const isTarget = btn.getAttribute('data-tab') === tabName;
+        if (isTarget) {
+          btn.classList.add('bg-bordeaux', 'text-white');
+          btn.classList.remove('text-inkMuted', 'hover:bg-ivoryDeep', 'hover:text-charcoal');
+        } else {
+          btn.classList.remove('bg-bordeaux', 'text-white');
+          btn.classList.add('text-inkMuted', 'hover:bg-ivoryDeep', 'hover:text-charcoal');
+        }
+      });
+
+      refreshAllViews();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function getActiveRouteBooths() {
+      return state.routeIds
+        .map(id => EXHIBITORS_DB.find(ex => ex.id === id))
+        .filter(Boolean)
+        .sort((a, b) => a.aisleOrder - b.aisleOrder);
+    }
+
+    function updateLiveCounters() {
+      const booths = getActiveRouteBooths();
+      let tasted = 0;
+      let favs = 0;
+      let totalBottles = 0;
+      let totalSpend = 0;
+
+      // Count tasted & favorites on route; count bottles across ALL exhibitors
+      booths.forEach(b => {
+        const log = getLog(b.id);
+        if (log.tasted) tasted++;
+        if (log.rating >= 4) favs++;
+      });
+
+      EXHIBITORS_DB.forEach(ex => {
+        const log = getLog(ex.id);
+        if (log.bottles > 0) {
+          totalBottles += log.bottles;
+          totalSpend += log.bottles * ex.avgPrice;
+        }
+      });
+
+      document.getElementById('statTasted').textContent = tasted;
+      document.getElementById('statTotalStops').textContent = booths.length;
+      document.getElementById('statFavorites').textContent = favs;
+      document.getElementById('statBottles').textContent = totalBottles;
+      document.getElementById('statSpend').textContent = `(~€${totalSpend})`;
+      document.querySelectorAll('.tabRouteCount').forEach(el => { el.textContent = booths.length; });
+
+      const pct = booths.length > 0 ? Math.round((tasted / booths.length) * 100) : 0;
+      document.getElementById('routePctText').textContent = `${pct}% Route Done`;
+      document.getElementById('routePctBar').style.width = `${pct}%`;
+
+      const trolleyAlert = document.getElementById('trolleyAlert');
+      if (totalBottles >= 6) trolleyAlert.classList.remove('hidden');
+      else trolleyAlert.classList.add('hidden');
+    }
+
+    function renderRouteSummaryBanner() {
+      const booths = getActiveRouteBooths();
+      document.getElementById('bannerStopCount').textContent = booths.length;
+
+      if (booths.length > 0) {
+        document.getElementById('bannerAisleSpan').textContent = `Allée ${booths[0].aisle} → ${booths[booths.length - 1].aisle}`;
+      }
+
+      const styleLabelsMap = {
+        jammy_reds: 'Jammy & Silky Reds',
+        bold_reds: 'Bold & Structured Reds',
+        light_reds: 'Light & Juicy Reds',
+        crisp_whites: 'Crisp Mineral Whites',
+        rich_whites: 'Rich / Oaked Whites',
+        sparkling: 'Sparkling',
+        sweet_spirits: 'Sweet & Spirits'
+      };
+      const balanceLabelsMap = {
+        classics: 'Mostly Classics',
+        balanced: '50/50 Classics & Gems',
+        discoveries: 'Discoveries Focus',
+        no_preference: 'Balanced Mix'
+      };
+      const filterLabelsMap = {
+        bio: 'Bio / Biodynamic',
+        medals: '2026 Medalists',
+        under_15: '< €15 Value',
+        '15_to_25': '€15–€25',
+        over_25: '€25+ Cellar',
+        no_strict_filter: 'Flavor-First Priority'
+      };
+
+      const pills = [
+        ...state.answers.styles.map(s => styleLabelsMap[s] || s),
+        ...(state.answers.flavorTags || []),
+        balanceLabelsMap[state.answers.balance],
+        ...state.answers.filters.map(f => filterLabelsMap[f] || f)
+      ].filter(Boolean);
+
+      document.getElementById('activeProfilePills').innerHTML = pills.map(label => `
+        <span class="px-2.5 py-1 rounded-full bg-goldSoft border border-gold/30 text-[11px] font-medium text-charcoal">
+          ${escapeHtml(label)}
+        </span>
+      `).join('');
+
+      const noteEl = document.getElementById('customNoteDisplay');
+      if (state.answers.customText && state.answers.customText.trim()) {
+        noteEl.textContent = `Palate Note: "${state.answers.customText.trim()}"`;
+        noteEl.classList.remove('hidden');
+      } else {
+        noteEl.classList.add('hidden');
+      }
+    }
+
+    function renderAisleFilters() {
+      const booths = getActiveRouteBooths();
+      const zones = [
+        { id: 'all', label: `All Stops (${booths.length})` },
+        { id: 'zone-1', label: `Aisles C–G (${booths.filter(b => b.zoneId === 'zone-1').length})` },
+        { id: 'zone-2', label: `Aisles H–I (${booths.filter(b => b.zoneId === 'zone-2').length})` },
+        { id: 'zone-3', label: `Aisles J–L + Hub (${booths.filter(b => b.zoneId === 'zone-3').length})` },
+        { id: 'zone-4', label: `Aisles M–Q (${booths.filter(b => b.zoneId === 'zone-4').length})` }
+      ];
+
+      document.getElementById('zoneTabsContainer').innerHTML = zones.map(z => {
+        const active = state.activeZone === z.id;
+        return `
+          <button
+            type="button"
+            onclick="state.activeZone = '${z.id}'; renderRouteTab();"
+            class="shrink-0 px-3.5 py-2 rounded-xl text-xs font-semibold border transition cursor-pointer ${
+              active
+                ? 'bg-bordeaux text-white border-bordeaux shadow-2xs'
+                : 'bg-white text-charcoal border-linen hover:border-bordeaux/40'
+            }"
+          >
+            ${z.label}
+          </button>
+        `;
+      }).join('');
+
+      const quickFilters = [
+        { id: 'all', label: 'All' },
+        { id: 'must_hit', label: 'Must-Hit (4–5★ / Gold)' },
+        { id: 'untasted', label: 'Untasted' },
+        { id: 'bio', label: 'Bio-Biodyn' },
+        { id: 'tasted', label: 'Tasted ✓' }
+      ];
+
+      document.getElementById('statusFilterContainer').innerHTML = quickFilters.map(f => {
+        const active = state.activeRouteFilter === f.id;
+        return `
+          <button
+            type="button"
+            onclick="state.activeRouteFilter = '${f.id}'; renderRouteTab();"
+            class="shrink-0 px-3 py-1.5 rounded-xl text-xs font-medium border transition cursor-pointer ${
+              active
+                ? 'bg-charcoal text-white border-charcoal'
+                : 'bg-white text-inkMuted border-linen hover:text-charcoal'
+            }"
+          >
+            ${f.label}
+          </button>
+        `;
+      }).join('');
+    }
+
+    function renderRouteTab() {
+      renderRouteSummaryBanner();
+      renderAisleFilters();
+
+      const allRouteBooths = getActiveRouteBooths();
+      const filtered = allRouteBooths.filter(b => {
+        const log = getLog(b.id);
+        if (state.activeZone !== 'all' && b.zoneId !== state.activeZone) return false;
+        if (state.activeRouteFilter === 'must_hit' && !(log.rating >= 4 || b.isMedal)) return false;
+        if (state.activeRouteFilter === 'untasted' && log.tasted) return false;
+        if (state.activeRouteFilter === 'tasted' && !log.tasted) return false;
+        if (state.activeRouteFilter === 'bio' && !b.isBio) return false;
+        return true;
+      });
+
+      const container = document.getElementById('routeCardsContainer');
+      const emptyState = document.getElementById('routeEmptyState');
+
+      if (filtered.length === 0) {
+        container.innerHTML = '';
+        emptyState.classList.remove('hidden');
+        lucide.createIcons();
+        return;
+      }
+
+      emptyState.classList.add('hidden');
+      let html = '';
+      let insertedHub = false;
+
+      filtered.forEach(b => {
+        const seqIndex = allRouteBooths.findIndex(item => item.id === b.id) + 1;
+        const log = getLog(b.id);
+
+        if (!insertedHub && b.zoneId === 'zone-3' && state.activeZone === 'all' && state.activeRouteFilter === 'all') {
+          insertedHub = true;
+          html += `
+            <div class="rounded-2xl bg-gradient-to-r from-goldSoft via-white to-goldSoft border border-gold/45 p-4 sm:p-5 shadow-card">
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div class="flex items-start gap-3">
+                  <div class="w-10 h-10 rounded-xl bg-gold/15 text-gold flex items-center justify-center shrink-0 mt-0.5">
+                    <i data-lucide="utensils" class="w-5 h-5"></i>
+                  </div>
+                  <div>
+                    <span class="font-mono text-[10px] uppercase tracking-widest font-bold text-gold">Halfway Palate Reset &amp; Logistics Hub • Allée J</span>
+                    <h4 class="font-serif text-lg sm:text-xl font-bold text-charcoal mt-0.5">Terroir Food Break + Free Trolley / GEODIS Drop-Off</h4>
+                    <p class="text-xs text-inkMuted mt-1 leading-relaxed">
+                      Refresh your palate with Brittany oysters, Saint-Nectaire cheese &amp; water. Buying cases? Grab a <strong>free trolley for 1h30</strong> or book <strong>GEODIS home delivery</strong> at the end of <strong>Allée J</strong>.
+                    </p>
+                  </div>
+                </div>
+                <button
+                  type="button"
+                  onclick="switchTab('info')"
+                  class="shrink-0 self-start sm:self-center px-3.5 py-2 rounded-xl bg-white hover:bg-ivoryDeep border border-gold/40 text-xs font-semibold text-charcoal transition cursor-pointer"
+                >
+                  Salon Map →
+                </button>
+              </div>
+            </div>
+          `;
+        }
+
+        const isDiscovery = b.classification === 'discovery';
+        const classBadge = isDiscovery
+          ? `<span class="px-2 py-0.5 rounded-md bg-goldSoft border border-gold/40 text-[11px] font-semibold text-charcoal">✦ Discovery Gem</span>`
+          : `<span class="px-2 py-0.5 rounded-md bg-bordeaux/8 border border-bordeaux/20 text-[11px] font-semibold text-bordeaux">◆ Classic Benchmark</span>`;
+
+        const medalBadge = b.isMedal
+          ? `<span class="px-2 py-0.5 rounded-md bg-amber-50 border border-amber-300/70 text-[11px] font-semibold text-amber-900">🏅 ${b.medalLabel}</span>`
+          : '';
+
+        const starsHtml = [1, 2, 3, 4, 5].map(star => {
+          const active = star <= (log.rating || 0);
+          return `
+            <button
+              type="button"
+              onclick="setBoothRating('${b.id}', ${star})"
+              aria-label="Rate ${star} stars"
+              class="p-1.5 rounded-lg hover:bg-gold/10 transition cursor-pointer ${active ? 'text-gold' : 'text-linen hover:text-gold/60'}"
+            >
+              <svg class="w-4 h-4 ${active ? 'fill-current' : ''}" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none">
+                <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+              </svg>
+            </button>
+          `;
+        }).join('');
+
+        html += `
+          <article class="bg-white border ${log.tasted ? 'border-emerald-700/40' : 'border-linen'} rounded-2xl shadow-card hover:shadow-cardHover transition-all duration-200 overflow-hidden">
+            <div class="p-4 sm:p-6">
+              <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-3.5">
+                <div class="flex items-start gap-3.5">
+                  <div class="shrink-0 flex flex-col items-center justify-center min-w-[74px] sm:min-w-[82px] py-2.5 px-2 rounded-xl ${log.tasted ? 'bg-emerald-800 text-white' : 'bg-bordeaux text-white'} shadow-2xs">
+                    <span class="font-mono text-[9px] uppercase tracking-widest opacity-80">STAND</span>
+                    <span class="font-mono text-lg sm:text-xl font-bold tracking-tight leading-tight">${b.booth}</span>
+                    <span class="font-mono text-[9px] opacity-80 mt-0.5">STOP #${String(seqIndex).padStart(2, '0')}</span>
+                  </div>
+
+                  <div class="space-y-1">
+                    <div class="flex flex-wrap items-center gap-1.5">
+                      ${classBadge}
+                      <span class="px-2 py-0.5 rounded-md bg-ivoryDeep border border-linen text-[11px] font-medium text-inkMuted">${b.farming}</span>
+                      ${medalBadge}
+                      <span class="px-2 py-0.5 rounded-md bg-ivory border border-linen font-mono text-[11px] font-semibold text-charcoal">${b.priceLabel}</span>
+                    </div>
+
+                    <h3 class="font-serif text-2xl sm:text-[26px] font-bold text-charcoal leading-tight">
+                      ${b.name}
+                    </h3>
+
+                    <p class="text-xs font-semibold text-bordeaux">
+                      ${b.region} <span class="text-inkMuted font-normal">• ${b.appellations.join(', ')}</span>
+                    </p>
+                  </div>
+                </div>
+
+                <button
+                  type="button"
+                  onclick="toggleBoothTasted('${b.id}')"
+                  class="self-end sm:self-start shrink-0 inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl border text-xs font-semibold transition cursor-pointer ${
+                    log.tasted
+                      ? 'bg-emerald-800 border-emerald-800 text-white shadow-2xs'
+                      : 'bg-ivory hover:bg-bordeaux/5 border-bordeaux/35 text-bordeaux'
+                  }"
+                >
+                  <i data-lucide="${log.tasted ? 'check-circle-2' : 'circle'}" class="w-4 h-4"></i>
+                  <span>${log.tasted ? 'Tasted ✓' : 'Mark Tasted'}</span>
+                </button>
+              </div>
+
+              <div class="mt-4 pt-3.5 border-t border-linen/70 space-y-2">
+                <div class="flex flex-wrap items-center gap-1.5">
+                  <span class="font-mono text-[10px] uppercase tracking-wider font-bold text-inkMuted">What to Taste:</span>
+                  <span class="px-2.5 py-1 rounded-lg bg-bordeaux/8 text-bordeaux font-semibold text-xs">
+                    ${b.whatToTaste}
+                  </span>
+                  <span class="px-2 py-0.5 rounded-md bg-ivoryDeep text-[11px] font-mono text-inkMuted">${b.palateWeight}</span>
+                </div>
+
+                <p class="text-xs sm:text-sm text-charcoal/90 leading-relaxed">
+                  ${buildTailoredWhyNote(b)}
+                </p>
+              </div>
+
+              <!-- Interactive Star Rating, Bottle Counter & Personal Note -->
+              <div class="mt-4 pt-3.5 border-t border-linen/70 bg-ivory/75 -mx-4 sm:-mx-6 -mb-4 sm:-mb-6 px-4 sm:px-6 py-3.5 flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+                <div class="flex flex-wrap items-center gap-4">
+                  <div>
+                    <span class="block font-mono text-[9px] uppercase tracking-wider font-bold text-inkMuted mb-0.5">Rating</span>
+                    <div class="inline-flex items-center bg-white border border-linen rounded-xl px-1">
+                      ${starsHtml}
+                    </div>
+                  </div>
+
+                  <div>
+                    <span class="block font-mono text-[9px] uppercase tracking-wider font-bold text-inkMuted mb-0.5">Cart (~€${b.avgPrice}/btl)</span>
+                    <div class="inline-flex items-center bg-white border border-linen rounded-xl p-0.5">
+                      <button
+                        type="button"
+                        onclick="stepBottles('${b.id}', -1)"
+                        aria-label="Remove bottle"
+                        class="w-8 h-8 rounded-lg hover:bg-ivoryDeep text-charcoal font-bold flex items-center justify-center transition cursor-pointer"
+                      >−</button>
+                      <span class="w-9 text-center font-mono font-bold text-xs text-charcoal">${log.bottles || 0}</span>
+                      <button
+                        type="button"
+                        onclick="stepBottles('${b.id}', 1)"
+                        aria-label="Add bottle"
+                        class="w-8 h-8 rounded-lg bg-bordeaux/10 hover:bg-bordeaux/20 text-bordeaux font-bold flex items-center justify-center transition cursor-pointer"
+                      >+</button>
+                      <button
+                        type="button"
+                        onclick="stepBottles('${b.id}', 6)"
+                        class="ml-1 px-2 h-8 rounded-lg bg-goldSoft hover:bg-gold/25 text-charcoal font-mono text-[10px] font-semibold transition cursor-pointer"
+                      >+6 Case</button>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="flex-1 lg:max-w-sm">
+                  <span class="block font-mono text-[9px] uppercase tracking-wider font-bold text-inkMuted mb-0.5">Personal Tasting Notes</span>
+                  <input
+                    type="text"
+                    value="${escapeHtml(log.notes || '')}"
+                    oninput="updateBoothNote('${b.id}', this.value)"
+                    placeholder="Cuvée name, price, aromas..."
+                    class="w-full px-3 py-2 rounded-xl bg-white border border-linen text-xs text-charcoal placeholder:text-inkMuted/60 focus:outline-none focus:border-bordeaux transition"
+                  />
+                </div>
+              </div>
+            </div>
+          </article>
+        `;
+      });
+
+      container.innerHTML = html;
+      lucide.createIcons();
+    }
+
+    // =========================================================================
+    // TAB 2: EXPLORE ALL DIRECTORY
+    // =========================================================================
+    function handleExploreFilter() {
+      const q = (document.getElementById('exploreSearchInput').value || '').trim().toLowerCase();
+      const regionVal = document.getElementById('exploreRegionSelect').value;
+      const certVal = document.getElementById('exploreCertSelect').value;
+
+      const list = EXHIBITORS_DB.filter(ex => {
+        if (regionVal !== 'all' && !ex.region.includes(regionVal)) return false;
+        if (certVal === 'bio' && !ex.isBio) return false;
+        if (certVal === 'medal' && !ex.isMedal) return false;
+        if (certVal === 'under_15' && ex.priceBracket !== 'under_15') return false;
+        if (q) {
+          const hay = [
+            ex.name, ex.booth, `stand ${ex.booth}`, ex.region,
+            ...ex.appellations, ...ex.grapes, ex.whatToTaste
+          ].join(' ').toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      }).sort((a, b) => a.aisleOrder - b.aisleOrder);
+
+      const container = document.getElementById('exploreCardsContainer');
+      container.innerHTML = list.map(ex => {
+        const inRoute = state.routeIds.includes(ex.id);
+        return `
+          <div class="bg-white border border-linen rounded-2xl p-4 shadow-card flex flex-col justify-between gap-3">
+            <div class="space-y-2">
+              <div class="flex items-start justify-between gap-2">
+                <div class="flex items-center gap-2.5">
+                  <span class="px-2.5 py-1 rounded-lg bg-bordeaux text-white font-mono text-xs font-bold shrink-0">
+                    ${ex.booth}
+                  </span>
+                  <div>
+                    <h3 class="font-serif text-lg font-bold text-charcoal leading-tight">${ex.name}</h3>
+                    <p class="text-[11px] font-semibold text-bordeaux">${ex.region} • ${ex.appellations.join(', ')}</p>
+                  </div>
+                </div>
+              </div>
+
+              <div class="flex flex-wrap gap-1.5 text-[11px]">
+                <span class="px-2 py-0.5 rounded-md bg-ivoryDeep border border-linen text-inkMuted">${ex.farming}</span>
+                <span class="px-2 py-0.5 rounded-md bg-ivory border border-linen font-mono font-semibold text-charcoal">${ex.priceLabel}</span>
+                ${ex.isMedal ? `<span class="px-2 py-0.5 rounded-md bg-amber-50 border border-amber-300/70 text-amber-900 font-semibold">🏅 ${ex.medalLabel}</span>` : ''}
+              </div>
+
+              <p class="text-xs text-charcoal/90 leading-relaxed">${ex.baseInsight}</p>
+            </div>
+
+            <div class="pt-2.5 border-t border-linen/70 flex items-center justify-between gap-2">
+              <span class="text-[11px] text-inkMuted truncate"><strong>Taste:</strong> ${ex.whatToTaste}</span>
+              <button
+                type="button"
+                onclick="toggleInRoute('${ex.id}')"
+                class="shrink-0 px-3 py-2 rounded-xl text-xs font-semibold border transition cursor-pointer ${
+                  inRoute
+                    ? 'bg-emerald-800 border-emerald-800 text-white'
+                    : 'bg-ivory hover:bg-bordeaux hover:text-white border-bordeaux/35 text-bordeaux'
+                }"
+              >
+                ${inRoute ? '✓ In My Route' : '+ Add to Route'}
+              </button>
+            </div>
+          </div>
+        `;
+      }).join('');
+      lucide.createIcons();
+    }
+
+    function toggleInRoute(id) {
+      if (state.routeIds.includes(id)) {
+        state.routeIds = state.routeIds.filter(x => x !== id);
+        showToast('Removed from My Route');
+      } else {
+        state.routeIds.push(id);
+        showToast('Added to My Route (sorted by aisle)');
+      }
+      saveState();
+      refreshAllViews();
+    }
+
+    // =========================================================================
+    // TAB 3: CELLAR & BUDGET TRACKER
+    // =========================================================================
+    function renderCellarTab() {
+      const ordered = EXHIBITORS_DB
+        .filter(ex => getLog(ex.id).bottles > 0)
+        .sort((a, b) => a.aisleOrder - b.aisleOrder);
+
+      let totalBottles = 0;
+      let totalSpend = 0;
+      ordered.forEach(ex => {
+        const count = getLog(ex.id).bottles;
+        totalBottles += count;
+        totalSpend += count * ex.avgPrice;
+      });
+
+      document.getElementById('cellarTotalBottles').textContent = totalBottles;
+      document.getElementById('cellarTotalCases').textContent = (totalBottles / 6).toFixed(1);
+      document.getElementById('cellarTotalSpend').textContent = `€${totalSpend}`;
+
+      const container = document.getElementById('cellarItemsContainer');
+      if (ordered.length === 0) {
+        container.innerHTML = `
+          <div class="bg-white border border-linen rounded-2xl p-8 text-center shadow-card">
+            <div class="w-12 h-12 rounded-full bg-goldSoft text-gold flex items-center justify-center mx-auto mb-3">
+              <i data-lucide="shopping-bag" class="w-6 h-6"></i>
+            </div>
+            <h3 class="font-serif text-xl font-bold text-charcoal mb-1">Your Cellar Cart is Empty</h3>
+            <p class="text-xs text-inkMuted max-w-md mx-auto mb-4">Use the <strong>+</strong> or <strong>+6 Case</strong> buttons on any booth card in <em>My Route</em> to tally bottles and track your salon budget.</p>
+            <button type="button" onclick="switchTab('route')" class="px-4 py-2.5 rounded-xl bg-bordeaux text-white text-xs font-semibold hover:bg-bordeauxHover transition cursor-pointer">
+              Back to My Route
+            </button>
+          </div>
+        `;
+        lucide.createIcons();
+        return;
+      }
+
+      container.innerHTML = ordered.map(ex => {
+        const log = getLog(ex.id);
+        const subtotal = log.bottles * ex.avgPrice;
+        return `
+          <div class="bg-white border border-linen rounded-2xl p-4 shadow-card flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div class="flex items-start gap-3">
+              <span class="px-2.5 py-1.5 rounded-xl bg-bordeaux text-white font-mono text-xs font-bold shrink-0">
+                ${ex.booth}
+              </span>
+              <div>
+                <h4 class="font-serif text-lg font-bold text-charcoal">${ex.name}</h4>
+                <p class="text-xs text-inkMuted">${ex.region} • ${ex.whatToTaste} (~€${ex.avgPrice}/btl)</p>
+                ${log.notes ? `<p class="text-xs italic text-bordeaux mt-1">“${escapeHtml(log.notes)}”</p>` : ''}
+              </div>
+            </div>
+
+            <div class="flex items-center justify-between sm:justify-end gap-4 pt-2 sm:pt-0 border-t sm:border-t-0 border-linen">
+              <div class="inline-flex items-center bg-ivory border border-linen rounded-xl p-0.5">
+                <button type="button" onclick="stepBottles('${ex.id}', -1)" class="w-8 h-8 rounded-lg hover:bg-ivoryDeep font-bold cursor-pointer">−</button>
+                <span class="w-9 text-center font-mono font-bold text-xs">${log.bottles}</span>
+                <button type="button" onclick="stepBottles('${ex.id}', 1)" class="w-8 h-8 rounded-lg bg-bordeaux/10 text-bordeaux font-bold cursor-pointer">+</button>
+              </div>
+              <div class="text-right min-w-[70px]">
+                <span class="block font-mono font-bold text-sm text-charcoal">~€${subtotal}</span>
+                <span class="block font-mono text-[10px] text-inkMuted">${(log.bottles / 6).toFixed(1)} cases</span>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+      lucide.createIcons();
+    }
+
+    // =========================================================================
+    // MUTATIONS & EXPORT
+    // =========================================================================
+    function toggleBoothTasted(id) {
+      const log = getLog(id);
+      log.tasted = !log.tasted;
+      saveState();
+      refreshAllViews();
+      const ex = EXHIBITORS_DB.find(item => item.id === id);
+      showToast(log.tasted ? `Marked Stand ${ex.booth} as tasted` : `Unmarked Stand ${ex.booth}`);
+    }
+
+    function setBoothRating(id, rating) {
+      const log = getLog(id);
+      log.rating = log.rating === rating ? 0 : rating;
+      if (log.rating > 0) log.tasted = true;
+      saveState();
+      refreshAllViews();
+    }
+
+    function stepBottles(id, delta) {
+      const log = getLog(id);
+      const next = Math.max(0, (log.bottles || 0) + delta);
+      log.bottles = next;
+      if (next > 0) log.tasted = true;
+      saveState();
+      refreshAllViews();
+      if (delta > 0) showToast(`Cart updated: ${next} bottle${next === 1 ? '' : 's'}`);
+    }
+
+    function updateBoothNote(id, value) {
+      const log = getLog(id);
+      log.notes = value;
+      saveState();
+    }
+
+    function resetRouteFilters() {
+      state.activeZone = 'all';
+      state.activeRouteFilter = 'all';
+      renderRouteTab();
+    }
+
+    function refreshAllViews() {
+      updateLiveCounters();
+      if (state.activeTab === 'route') renderRouteTab();
+      if (state.activeTab === 'explore') handleExploreFilter();
+      if (state.activeTab === 'cellar') renderCellarTab();
+      lucide.createIcons();
+    }
+
+    function buildChecklistText() {
+      const booths = getActiveRouteBooths();
+      let tasted = 0;
+      let totalBottles = 0;
+      let totalSpend = 0;
+
+      EXHIBITORS_DB.forEach(ex => {
+        const log = getLog(ex.id);
+        if (log.bottles > 0) {
+          totalBottles += log.bottles;
+          totalSpend += log.bottles * ex.avgPrice;
+        }
+      });
+
+      const lines = booths.map((b, i) => {
+        const log = getLog(b.id);
+        if (log.tasted) tasted++;
+        const check = log.tasted ? '[x]' : '[ ]';
+        const stars = log.rating > 0 ? ` | Rating: ${'★'.repeat(log.rating)}` : '';
+        const btlStr = log.bottles > 0 ? ` | Cart: ${log.bottles} btl(s) (~€${log.bottles * b.avgPrice})` : '';
+        const noteStr = log.notes && log.notes.trim() ? `\n    Notes: ${log.notes.trim()}` : '';
+        return `${check} #${String(i + 1).padStart(2, '0')} [Stand ${b.booth}] ${b.name} (${b.region} — ${b.appellations.join(', ')})\n    Taste: ${b.whatToTaste} (${b.priceLabel})${stars}${btlStr}${noteStr}`;
+      });
+
+      return [
+        '48e SALON DES VINS DES VIGNERONS INDÉPENDANTS — PARIS 2026',
+        'Paris Expo Porte de Versailles • Pavillon 7.2 • Dec 10–13, 2026',
+        `Route Progress: ${tasted}/${booths.length} Tasted | Total Cart: ${totalBottles} Bottles (${(totalBottles / 6).toFixed(1)} cases, ~€${totalSpend})`,
+        '========================================================================',
+        '',
+        ...lines
+      ].join('\n');
+    }
+
+    function openExportModal() {
+      document.getElementById('exportTextarea').value = buildChecklistText();
+      document.getElementById('copyChecklistBtnText').textContent = 'Copy Checklist';
+      openModal('exportModal');
+    }
+
+    async function copyItineraryClipboard() {
+      const text = document.getElementById('exportTextarea').value;
+      try {
+        await navigator.clipboard.writeText(text);
+      } catch (e) {
+        const area = document.getElementById('exportTextarea');
+        area.select();
+        document.execCommand('copy');
+      }
+      document.getElementById('copyChecklistBtnText').textContent = 'Copied!';
+      showToast('Route checklist copied to clipboard');
+    }
+
+    function downloadItineraryFile(format) {
+      let content = '';
+      let mime = 'text/plain';
+      let filename = 'salon-vignerons-2026-route.txt';
+
+      if (format === 'json') {
+        const booths = getActiveRouteBooths();
+        content = JSON.stringify({
+          event: '48e Salon des Vins des Vignerons Indépendants 2026',
+          exportedAt: new Date().toISOString(),
+          preferences: state.answers,
+          route: booths.map((b, idx) => ({
+            stop: idx + 1,
+            booth: b.booth,
+            name: b.name,
+            region: b.region,
+            appellations: b.appellations,
+            whatToTaste: b.whatToTaste,
+            priceLabel: b.priceLabel,
+            log: getLog(b.id)
+          }))
+        }, null, 2);
+        mime = 'application/json';
+        filename = 'salon-vignerons-2026-route.json';
+      } else {
+        content = buildChecklistText();
+      }
+
+      const blob = new Blob([content], { type: mime });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast(`Downloaded ${filename}`);
+    }
+
+    function executeFullReset() {
+      localStorage.removeItem(STORAGE_KEY);
+      state.logs = {};
+      closeModal('clearConfirmModal');
+      startQuiz(false);
+      showToast('All preferences & tasting logs cleared');
+    }
+
+    ['exportModal', 'clearConfirmModal'].forEach(id => {
+      document.getElementById(id).addEventListener('click', function (e) {
+        if (e.target === this) closeModal(id);
+      });
+    });
+
+    // =========================================================================
+    // INITIALIZE APP
+    // =========================================================================
+    window.addEventListener('DOMContentLoaded', () => {
+      loadState();
+      if (state.hasCompletedQuiz && state.routeIds.length > 0) {
+        showDashboard();
+      } else {
+        startQuiz(true);
+      }
+    });
+  </script>
+</body>
+</html>
